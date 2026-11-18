@@ -1,0 +1,75 @@
+ESS PDF EXTRACTION SUMMARY
+============================================================
+Document ID: CPI_c5d3cb52bb5f
+Original filename: 1.Inflation Report Nov, EFY 2017 final.pdf
+Dataset: CPI
+Reporting period: None 
+Extraction status: completed_with_warnings
+Extractor version: 1.0
+Started: 2026-11-18 05:04:20
+Finished: 2026-11-18 05:04:24
+Duration (seconds): 4.457
+
+PDF
+------------------------------------------------------------
+Path: C:\Users\Administrator\Documents\Main Folder\ESS\New folder\data\raw\CPI\c5d3cb52bb5ffcb8df1b151ca1f76d5446b4d68a3487c6d309122ca53d71980d.pdf
+File exists: True
+Opened successfully: True
+Pages: 12
+Pages with text: 12
+Empty pages: none
+Image-only pages: none
+Tables detected: 16
+Tables with data rows: 15
+Total text characters: 13811
+Has extractable text: True
+Likely scanned/image-only: False
+
+WARNINGS (14)
+------------------------------------------------------------
+- Page 1 table 1: Single-column table may be a text block rather than a statistical table.
+- Page 2 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 3 table 1: Single-column table may be a text block rather than a statistical table.
+- Page 5 table 1: Single-column table may be a text block rather than a statistical table.
+- Page 6 table 1: Single-column table may be a text block rather than a statistical table.
+- Page 6 table 2: Only one row was detected; it is preserved as the header row.
+- Page 6 table 2: Header row contains empty cells; original blanks were preserved.
+- Page 7 table 1: Single-column table may be a text block rather than a statistical table.
+- Page 8 table 1: Single-column table may be a text block rather than a statistical table.
+- Page 8 table 2: Header row contains empty cells; original blanks were preserved.
+- Page 9 table 1: Single-column table may be a text block rather than a statistical table.
+- Page 10 table 1: Single-column table may be a text block rather than a statistical table.
+- Page 11 table 1: Single-column table may be a text block rather than a statistical table.
+- Page 12 table 1: Header row contains empty cells; original blanks were preserved.
+
+ERRORS (0)
+------------------------------------------------------------
+- None
+
+TABLES
+------------------------------------------------------------
+- page 1, table 1: 5 row(s) x 1 column(s) -> tables/page_0001_table_001.csv
+- page 2, table 1: 28 row(s) x 6 column(s) -> tables/page_0002_table_001.csv
+- page 3, table 1: 2 row(s) x 1 column(s) -> tables/page_0003_table_001.csv
+- page 4, table 1: 12 row(s) x 4 column(s) -> tables/page_0004_table_001.csv
+- page 5, table 1: 2 row(s) x 1 column(s) -> tables/page_0005_table_001.csv
+- page 5, table 2: 14 row(s) x 2 column(s) -> tables/page_0005_table_002.csv
+- page 6, table 1: 2 row(s) x 1 column(s) -> tables/page_0006_table_001.csv
+- page 6, table 2: 1 row(s) x 2 column(s) -> tables/page_0006_table_002.csv
+- page 7, table 1: 2 row(s) x 1 column(s) -> tables/page_0007_table_001.csv
+- page 7, table 2: 14 row(s) x 3 column(s) -> tables/page_0007_table_002.csv
+- page 8, table 1: 2 row(s) x 1 column(s) -> tables/page_0008_table_001.csv
+- page 8, table 2: 15 row(s) x 3 column(s) -> tables/page_0008_table_002.csv
+- page 9, table 1: 2 row(s) x 1 column(s) -> tables/page_0009_table_001.csv
+- page 10, table 1: 2 row(s) x 1 column(s) -> tables/page_0010_table_001.csv
+- page 11, table 1: 2 row(s) x 1 column(s) -> tables/page_0011_table_001.csv
+- page 12, table 1: 6 row(s) x 2 column(s) -> tables/page_0012_table_001.csv
+
+OUTPUT FILES
+------------------------------------------------------------
+Metadata: C:\Users\Administrator\Documents\Main Folder\ESS\New folder\data\processed\CPI_c5d3cb52bb5f\extraction_metadata.json
+Text JSON: C:\Users\Administrator\Documents\Main Folder\ESS\New folder\data\processed\CPI_c5d3cb52bb5f\text.json
+Table index: C:\Users\Administrator\Documents\Main Folder\ESS\New folder\data\processed\CPI_c5d3cb52bb5f\tables_index.csv
+Tables directory: C:\Users\Administrator\Documents\Main Folder\ESS\New folder\data\processed\CPI_c5d3cb52bb5f\tables
+
+OCR was not performed. Missing values and headers were not invented.

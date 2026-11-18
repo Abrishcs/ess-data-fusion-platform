@@ -1,0 +1,521 @@
+{
+  "extractor_version": "1.0",
+  "document": {
+    "id": "CPI_3c38829f163b",
+    "filename": "1.Inflation Report Mar, EFY 2017 final.pdf",
+    "dataset": "CPI",
+    "year": null,
+    "period": null,
+    "checksum": "3c38829f163ba96b68bbc3e7201526f1eac38271d0706c7ff8e998de011808a3",
+    "disk_path": "C:\\Users\\Administrator\\Documents\\Main Folder\\ESS\\New folder\\data\\raw\\CPI\\3c38829f163ba96b68bbc3e7201526f1eac38271d0706c7ff8e998de011808a3.pdf",
+    "size": 884909,
+    "source": "Manual upload",
+    "source_url": "",
+    "retrieved_at": "",
+    "status": "registered"
+  },
+  "status": "completed_with_warnings",
+  "started_at": "2026-11-18 05:00:42",
+  "finished_at": "2026-11-18 05:01:06",
+  "duration_seconds": 24.141,
+  "pdf": {
+    "path": "C:\\Users\\Administrator\\Documents\\Main Folder\\ESS\\New folder\\data\\raw\\CPI\\3c38829f163ba96b68bbc3e7201526f1eac38271d0706c7ff8e998de011808a3.pdf",
+    "file_exists": true,
+    "opened": true,
+    "page_count": 12,
+    "file_size_bytes": 884909
+  },
+  "summary": {
+    "pages_processed": 12,
+    "pages_with_text": 12,
+    "empty_pages": [],
+    "image_only_pages": [],
+    "table_count": 16,
+    "tables_with_data": 16,
+    "total_text_chars": 13516,
+    "has_extractable_text": true,
+    "likely_scanned": false
+  },
+  "tables": [
+    {
+      "global_table_number": 1,
+      "page_number": 1,
+      "table_number": 1,
+      "csv_file": "tables/page_0001_table_001.csv",
+      "csv_path": "C:\\Users\\Administrator\\Documents\\Main Folder\\ESS\\New folder\\data\\processed\\CPI_3c38829f163b\\tables\\page_0001_table_001.csv",
+      "row_count": 5,
+      "data_row_count": 4,
+      "column_count": 1,
+      "header_original": [
+        "Issue No. 21/2017 March EFY2017"
+      ],
+      "header_is_empty": false,
+      "ragged_rows": false,
+      "row_lengths": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "potential_continuation": false,
+      "warnings": [
+        "Single-column table may be a text block rather than a statistical table."
+      ]
+    },
+    {
+      "global_table_number": 2,
+      "page_number": 2,
+      "table_number": 1,
+      "csv_file": "tables/page_0002_table_001.csv",
+      "csv_path": "C:\\Users\\Administrator\\Documents\\Main Folder\\ESS\\New folder\\data\\processed\\CPI_3c38829f163b\\tables\\page_0002_table_001.csv",
+      "row_count": 28,
+      "data_row_count": 27,
+      "column_count": 5,
+      "header_original": [
+        "Issue No. 21/2017 Page 2",
+        null,
+        null,
+        null,
+        null
+      ],
+      "header_is_empty": false,
+      "ragged_rows": false,
+      "row_lengths": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "potential_continuation": false,
+      "warnings": [
+        "Header row contains empty cells; original blanks were preserved."
+      ]
+    },
+    {
+      "global_table_number": 3,
+      "page_number": 3,
+      "table_number": 1,
+      "csv_file": "tables/page_0003_table_001.csv",
+      "csv_path": "C:\\Users\\Administrator\\Documents\\Main Folder\\ESS\\New folder\\data\\processed\\CPI_3c38829f163b\\tables\\page_0003_table_001.csv",
+      "row_count": 2,
+      "data_row_count": 1,
+      "column_count": 1,
+      "header_original": [
+        "Issue No. 21/2017 Page 3"
+      ],
+      "header_is_empty": false,
+      "ragged_rows": false,
+      "row_lengths": [
+        1,
+        1
+      ],
+      "potential_continuation": false,
+      "warnings": [
+        "Single-column table may be a text block rather than a statistical table."
+      ]
+    },
+    {
+      "global_table_number": 4,
+      "page_number": 4,
+      "table_number": 1,
+      "csv_file": "tables/page_0004_table_001.csv",
+      "csv_path": "C:\\Users\\Administrator\\Documents\\Main Folder\\ESS\\New folder\\data\\processed\\CPI_3c38829f163b\\tables\\page_0004_table_001.csv",
+      "row_count": 2,
+      "data_row_count": 1,
+      "column_count": 1,
+      "header_original": [
+        "Issue No. 21/2017 Page 4"
+      ],
+      "header_is_empty": false,
+      "ragged_rows": false,
+      "row_lengths": [
+        1,
+        1
+      ],
+      "potential_continuation": false,
+      "warnings": [
+        "Single-column table may be a text block rather than a statistical table."
+      ]
+    },
+    {
+      "global_table_number": 5,
+      "page_number": 4,
+      "table_number": 2,
+      "csv_file": "tables/page_0004_table_002.csv",
+      "csv_path": "C:\\Users\\Administrator\\Documents\\Main Folder\\ESS\\New folder\\data\\processed\\CPI_3c38829f163b\\tables\\page_0004_table_002.csv",
+      "row_count": 13,
+      "data_row_count": 12,
+      "column_count": 4,
+      "header_original": [
+        "CPI Items",
+        "Items Wight in\nCPI (%)",
+        "% change on Year-on-Year\nInflation March EFY2016\ncompared with March\nEFY2017",
+        "% change in Month-to-\nMonth inflation July\nEFY2017 compared to\nMarch EFY2017"
+      ],
+      "header_is_empty": false,
+      "ragged_rows": false,
+      "row_lengths": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "potential_continuation": false,
+      "warnings": []
+    },
+    {
+      "global_table_number": 6,
+      "page_number": 5,
+      "table_number": 1,
+      "csv_file": "tables/page_0005_table_001.csv",
+      "csv_path": "C:\\Users\\Administrator\\Documents\\Main Folder\\ESS\\New folder\\data\\processed\\CPI_3c38829f163b\\tables\\page_0005_table_001.csv",
+      "row_count": 2,
+      "data_row_count": 1,
+      "column_count": 1,
+      "header_original": [
+        "Issue No. 21/2017 Page 5"
+      ],
+      "header_is_empty": false,
+      "ragged_rows": false,
+      "row_lengths": [
+        1,
+        1
+      ],
+      "potential_continuation": false,
+      "warnings": [
+        "Single-column table may be a text block rather than a statistical table."
+      ]
+    },
+    {
+      "global_table_number": 7,
+      "page_number": 5,
+      "table_number": 2,
+      "csv_file": "tables/page_0005_table_002.csv",
+      "csv_path": "C:\\Users\\Administrator\\Documents\\Main Folder\\ESS\\New folder\\data\\processed\\CPI_3c38829f163b\\tables\\page_0005_table_002.csv",
+      "row_count": 14,
+      "data_row_count": 13,
+      "column_count": 2,
+      "header_original": [
+        "Month",
+        "General month-to-month inflation"
+      ],
+      "header_is_empty": false,
+      "ragged_rows": false,
+      "row_lengths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "potential_continuation": false,
+      "warnings": []
+    },
+    {
+      "global_table_number": 8,
+      "page_number": 6,
+      "table_number": 1,
+      "csv_file": "tables/page_0006_table_001.csv",
+      "csv_path": "C:\\Users\\Administrator\\Documents\\Main Folder\\ESS\\New folder\\data\\processed\\CPI_3c38829f163b\\tables\\page_0006_table_001.csv",
+      "row_count": 2,
+      "data_row_count": 1,
+      "column_count": 1,
+      "header_original": [
+        "Issue No. 21/2017 Page 6"
+      ],
+      "header_is_empty": false,
+      "ragged_rows": false,
+      "row_lengths": [
+        1,
+        1
+      ],
+      "potential_continuation": false,
+      "warnings": [
+        "Single-column table may be a text block rather than a statistical table."
+      ]
+    },
+    {
+      "global_table_number": 9,
+      "page_number": 7,
+      "table_number": 1,
+      "csv_file": "tables/page_0007_table_001.csv",
+      "csv_path": "C:\\Users\\Administrator\\Documents\\Main Folder\\ESS\\New folder\\data\\processed\\CPI_3c38829f163b\\tables\\page_0007_table_001.csv",
+      "row_count": 2,
+      "data_row_count": 1,
+      "column_count": 1,
+      "header_original": [
+        "Page 7"
+      ],
+      "header_is_empty": false,
+      "ragged_rows": false,
+      "row_lengths": [
+        1,
+        1
+      ],
+      "potential_continuation": false,
+      "warnings": [
+        "Single-column table may be a text block rather than a statistical table."
+      ]
+    },
+    {
+      "global_table_number": 10,
+      "page_number": 7,
+      "table_number": 2,
+      "csv_file": "tables/page_0007_table_002.csv",
+      "csv_path": "C:\\Users\\Administrator\\Documents\\Main Folder\\ESS\\New folder\\data\\processed\\CPI_3c38829f163b\\tables\\page_0007_table_002.csv",
+      "row_count": 14,
+      "data_row_count": 13,
+      "column_count": 3,
+      "header_original": [
+        "Month",
+        "12 Months moving Average\nOverall CPI",
+        "12-Month Moving Average\noverall Inflation"
+      ],
+      "header_is_empty": false,
+      "ragged_rows": false,
+      "row_lengths": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "potential_continuation": false,
+      "warnings": []
+    },
+    {
+      "global_table_number": 11,
+      "page_number": 8,
+      "table_number": 1,
+      "csv_file": "tables/page_0008_table_001.csv",
+      "csv_path": "C:\\Users\\Administrator\\Documents\\Main Folder\\ESS\\New folder\\data\\processed\\CPI_3c38829f163b\\tables\\page_0008_table_001.csv",
+      "row_count": 2,
+      "data_row_count": 1,
+      "column_count": 1,
+      "header_original": [
+        "Issue No. 21/2017 Page 8"
+      ],
+      "header_is_empty": false,
+      "ragged_rows": false,
+      "row_lengths": [
+        1,
+        1
+      ],
+      "potential_continuation": false,
+      "warnings": [
+        "Single-column table may be a text block rather than a statistical table."
+      ]
+    },
+    {
+      "global_table_number": 12,
+      "page_number": 8,
+      "table_number": 2,
+      "csv_file": "tables/page_0008_table_002.csv",
+      "csv_path": "C:\\Users\\Administrator\\Documents\\Main Folder\\ESS\\New folder\\data\\processed\\CPI_3c38829f163b\\tables\\page_0008_table_002.csv",
+      "row_count": 15,
+      "data_row_count": 14,
+      "column_count": 3,
+      "header_original": [
+        "Table 5: 12-month moving average Food and Non-Food Inflation rate (March EFY2016 - March EFY2017)\nBaseline: Dec, EFY2009= 100",
+        null,
+        null
+      ],
+      "header_is_empty": false,
+      "ragged_rows": false,
+      "row_lengths": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "potential_continuation": false,
+      "warnings": [
+        "Header row contains empty cells; original blanks were preserved."
+      ]
+    },
+    {
+      "global_table_number": 13,
+      "page_number": 9,
+      "table_number": 1,
+      "csv_file": "tables/page_0009_table_001.csv",
+      "csv_path": "C:\\Users\\Administrator\\Documents\\Main Folder\\ESS\\New folder\\data\\processed\\CPI_3c38829f163b\\tables\\page_0009_table_001.csv",
+      "row_count": 2,
+      "data_row_count": 1,
+      "column_count": 1,
+      "header_original": [
+        "Issue No. 21/2017 Page 9"
+      ],
+      "header_is_empty": false,
+      "ragged_rows": false,
+      "row_lengths": [
+        1,
+        1
+      ],
+      "potential_continuation": false,
+      "warnings": [
+        "Single-column table may be a text block rather than a statistical table."
+      ]
+    },
+    {
+      "global_table_number": 14,
+      "page_number": 10,
+      "table_number": 1,
+      "csv_file": "tables/page_0010_table_001.csv",
+      "csv_path": "C:\\Users\\Administrator\\Documents\\Main Folder\\ESS\\New folder\\data\\processed\\CPI_3c38829f163b\\tables\\page_0010_table_001.csv",
+      "row_count": 2,
+      "data_row_count": 1,
+      "column_count": 1,
+      "header_original": [
+        "Issue No. 21/2017 Page 10"
+      ],
+      "header_is_empty": false,
+      "ragged_rows": false,
+      "row_lengths": [
+        1,
+        1
+      ],
+      "potential_continuation": false,
+      "warnings": [
+        "Single-column table may be a text block rather than a statistical table."
+      ]
+    },
+    {
+      "global_table_number": 15,
+      "page_number": 11,
+      "table_number": 1,
+      "csv_file": "tables/page_0011_table_001.csv",
+      "csv_path": "C:\\Users\\Administrator\\Documents\\Main Folder\\ESS\\New folder\\data\\processed\\CPI_3c38829f163b\\tables\\page_0011_table_001.csv",
+      "row_count": 2,
+      "data_row_count": 1,
+      "column_count": 1,
+      "header_original": [
+        "Issue No. 21/2017 Page 11"
+      ],
+      "header_is_empty": false,
+      "ragged_rows": false,
+      "row_lengths": [
+        1,
+        1
+      ],
+      "potential_continuation": false,
+      "warnings": [
+        "Single-column table may be a text block rather than a statistical table."
+      ]
+    },
+    {
+      "global_table_number": 16,
+      "page_number": 12,
+      "table_number": 1,
+      "csv_file": "tables/page_0012_table_001.csv",
+      "csv_path": "C:\\Users\\Administrator\\Documents\\Main Folder\\ESS\\New folder\\data\\processed\\CPI_3c38829f163b\\tables\\page_0012_table_001.csv",
+      "row_count": 6,
+      "data_row_count": 5,
+      "column_count": 2,
+      "header_original": [
+        "",
+        "Issue No. 21/2017\nPage 12"
+      ],
+      "header_is_empty": false,
+      "ragged_rows": false,
+      "row_lengths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "potential_continuation": false,
+      "warnings": [
+        "Header row contains empty cells; original blanks were preserved."
+      ]
+    }
+  ],
+  "warnings": [
+    "Page 1 table 1: Single-column table may be a text block rather than a statistical table.",
+    "Page 2 table 1: Header row contains empty cells; original blanks were preserved.",
+    "Page 3 table 1: Single-column table may be a text block rather than a statistical table.",
+    "Page 4 table 1: Single-column table may be a text block rather than a statistical table.",
+    "Page 5 table 1: Single-column table may be a text block rather than a statistical table.",
+    "Page 6 table 1: Single-column table may be a text block rather than a statistical table.",
+    "Page 7 table 1: Single-column table may be a text block rather than a statistical table.",
+    "Page 8 table 1: Single-column table may be a text block rather than a statistical table.",
+    "Page 8 table 2: Header row contains empty cells; original blanks were preserved.",
+    "Page 9 table 1: Single-column table may be a text block rather than a statistical table.",
+    "Page 10 table 1: Single-column table may be a text block rather than a statistical table.",
+    "Page 11 table 1: Single-column table may be a text block rather than a statistical table.",
+    "Page 12 table 1: Header row contains empty cells; original blanks were preserved."
+  ],
+  "errors": [],
+  "outputs": {
+    "output_dir": "C:\\Users\\Administrator\\Documents\\Main Folder\\ESS\\New folder\\data\\processed\\CPI_3c38829f163b",
+    "metadata_json": "C:\\Users\\Administrator\\Documents\\Main Folder\\ESS\\New folder\\data\\processed\\CPI_3c38829f163b\\extraction_metadata.json",
+    "text_json": "C:\\Users\\Administrator\\Documents\\Main Folder\\ESS\\New folder\\data\\processed\\CPI_3c38829f163b\\text.json",
+    "tables_dir": "C:\\Users\\Administrator\\Documents\\Main Folder\\ESS\\New folder\\data\\processed\\CPI_3c38829f163b\\tables",
+    "table_index_csv": "C:\\Users\\Administrator\\Documents\\Main Folder\\ESS\\New folder\\data\\processed\\CPI_3c38829f163b\\tables_index.csv",
+    "summary_txt": "C:\\Users\\Administrator\\Documents\\Main Folder\\ESS\\New folder\\data\\processed\\CPI_3c38829f163b\\summary.txt"
+  }
+}

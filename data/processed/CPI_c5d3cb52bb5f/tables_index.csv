@@ -1,0 +1,17 @@
+﻿global_table_number,page_number,table_number,csv_file,row_count,data_row_count,column_count,header_original,potential_continuation,warnings
+1,1,1,tables/page_0001_table_001.csv,5,4,1,"[""Issue No. 17/2017 November EFY2017""]",False,Single-column table may be a text block rather than a statistical table.
+2,2,1,tables/page_0002_table_001.csv,28,27,6,"[""Page 2\nIssue No. 17/2017"", null, null, null, null, null]",False,Header row contains empty cells; original blanks were preserved.
+3,3,1,tables/page_0003_table_001.csv,2,1,1,"[""Issue No. 17/2017 Page 3""]",False,Single-column table may be a text block rather than a statistical table.
+4,4,1,tables/page_0004_table_001.csv,12,11,4,"[""CPI Items"", ""Items Wight in CPI\n(%)"", ""% change on Year-on-Year Infla-\ntion November EFY2016 com-\npared with November EFY2017"", ""% change in Month-to-\nMonth inflation July\nEFY2017 compared to No-\nvember EFY2017""]",False,
+5,5,1,tables/page_0005_table_001.csv,2,1,1,"[""Issue No. 17/2017 Page 5""]",False,Single-column table may be a text block rather than a statistical table.
+6,5,2,tables/page_0005_table_002.csv,14,13,2,"[""Month"", ""General month-to-month inflation""]",False,
+7,6,1,tables/page_0006_table_001.csv,2,1,1,"[""Issue No. 17/2017 Page 6""]",False,Single-column table may be a text block rather than a statistical table.
+8,6,2,tables/page_0006_table_002.csv,1,0,2,"["""", ""Fig 2: Food and Non-Food Inflation (%, Month-to-Month), November EFY2016 - November EFY2017""]",False,Only one row was detected; it is preserved as the header row. | Header row contains empty cells; original blanks were preserved.
+9,7,1,tables/page_0007_table_001.csv,2,1,1,"[""Page 7""]",False,Single-column table may be a text block rather than a statistical table.
+10,7,2,tables/page_0007_table_002.csv,14,13,3,"[""Month"", ""12 Months moving Average\nOverall CPI"", ""12-Month Moving Average\noverall Inflation""]",False,
+11,8,1,tables/page_0008_table_001.csv,2,1,1,"[""Issue No. 17/2017 Page 8""]",False,Single-column table may be a text block rather than a statistical table.
+12,8,2,tables/page_0008_table_002.csv,15,14,3,"[""Table 5: 12-month moving average Food and Non-Food Inflation rate (November EFY2016 - November EFY2017)\nBaseline: Dec, EFY2009= 100"", null, null]",False,Header row contains empty cells; original blanks were preserved.
+13,9,1,tables/page_0009_table_001.csv,2,1,1,"[""Issue No. 17/2017 Page 9""]",False,Single-column table may be a text block rather than a statistical table.
+14,10,1,tables/page_0010_table_001.csv,2,1,1,"[""Issue No. 17/2017 Page 10""]",False,Single-column table may be a text block rather than a statistical table.
+15,11,1,tables/page_0011_table_001.csv,2,1,1,"[""Issue No. 17/2017 Page 11""]",False,Single-column table may be a text block rather than a statistical table.
+16,12,1,tables/page_0012_table_001.csv,6,5,2,"["""", ""Issue No. 17/2017\nPage 12""]",False,Header row contains empty cells; original blanks were preserved.

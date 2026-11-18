@@ -3,3 +3,7 @@ pandas>=2.0
 pdfplumber>=0.11
 openpyxl>=3.1
 plotly>=5.18
+# Test-only PDF/image fixture generation for src/test_extractor.py and
+# src/test_extraction_ui.py.
+fpdf2>=2.7
+Pillow>=10
