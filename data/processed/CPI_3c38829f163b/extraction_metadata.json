@@ -15,9 +15,9 @@
     "status": "registered"
   },
   "status": "completed_with_warnings",
-  "started_at": "2026-11-18 05:00:42",
-  "finished_at": "2026-11-18 05:01:06",
-  "duration_seconds": 24.141,
+  "started_at": "2026-11-18 05:52:29",
+  "finished_at": "2026-11-18 05:52:32",
+  "duration_seconds": 3.354,
   "pdf": {
     "path": "C:\\Users\\Administrator\\Documents\\Main Folder\\ESS\\New folder\\data\\raw\\CPI\\3c38829f163ba96b68bbc3e7201526f1eac38271d0706c7ff8e998de011808a3.pdf",
     "file_exists": true,

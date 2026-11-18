@@ -1,0 +1,486 @@
+{
+  "name": "CPI harmonization mapping",
+  "version": "1.0.0",
+  "mapping_version": "1.0.0",
+  "dataset": "CPI",
+  "description": "Dataset-specific mapping for the clean tabular CPI extracts available in the March EFY2017 Inflation Report. The configuration maps only headers and values that are explicitly present in the extracted CSV files. It does not infer missing years, repair truncated OCR labels, convert calendars, or create a CPI-AgSS classification bridge.",
+  "unmatched_value_behavior": "blank",
+  "cross_dataset_bridge": {
+    "available": false,
+    "note": "No documented CPI-AgSS classification bridge is included. CPI and AgSS are harmonized separately; records remain unmatched where no documented bridge exists."
+  },
+  "limitations": [
+    "Month-only period labels are deliberately left unmatched because the year is not explicit in the extracted row. No year or sequence is inferred.",
+    "CPI item labels that are truncated or malformed in the extracted text (for example 'Major Food and Non-Alcoholic Bever- ge components', 'read and Cereals', 'estaurants and Hotels', 'Housing, Water, Electricity, Gas and Other uels' and 'urnishings, Household Equipment and outine Maintenance of the House') are deliberately left unmatched rather than repaired by guessing.",
+    "Only tables whose headers match a configured profile are harmonized. Prose blocks and malformed tables remain unmatched and are reported.",
+    "No CPI-AgSS join, commodity equivalence, calendar conversion or final data fusion is performed."
+  ],
+  "profiles": [
+    {
+      "id": "cpi_month_to_month",
+      "description": "Monthly general month-to-month inflation table (extracted table 7 in the March EFY2017 CPI report).",
+      "source_schema": {
+        "columns": [
+          "Month",
+          "General month-to-month inflation"
+        ],
+        "header_row_index": 0,
+        "exact_columns": true
+      },
+      "target_schema": {
+        "columns": [
+          {
+            "name": "period_label",
+            "type": "period",
+            "required": true,
+            "description": "Explicit month and Ethiopian fiscal year in the form 'Month EFYyyyy'. Month-only source rows are left blank and flagged."
+          },
+          {
+            "name": "calendar",
+            "type": "text",
+            "required": true,
+            "description": "Calendar declared by the explicit period rule."
+          },
+          {
+            "name": "general_month_to_month_inflation",
+            "type": "number",
+            "required": true,
+            "unit": "percent",
+            "description": "General month-to-month inflation as published, in percent."
+          }
+        ]
+      },
+      "period_rules": [
+        {
+          "id": "cpi_period_explicit_m2m",
+          "rule": "CPI-PER-M2M",
+          "calendar": "Ethiopian",
+          "calendar_target": "calendar",
+          "description": "Explicit labels found in the extracted table. Month-only rows are not given a year.",
+          "explicit_values": [
+            {
+              "source": "MarchEFY 2016",
+              "target": "March EFY2016",
+              "rule": "CPI-PER-M2M-001"
+            },
+            {
+              "source": "March-EFY 2017",
+              "target": "March EFY2017",
+              "rule": "CPI-PER-M2M-002"
+            },
+            {
+              "source": "March EFY2016",
+              "target": "March EFY2016",
+              "rule": "CPI-PER-M2M-003"
+            },
+            {
+              "source": "March EFY2017",
+              "target": "March EFY2017",
+              "rule": "CPI-PER-M2M-004"
+            }
+          ]
+        }
+      ],
+      "unit_rules": [
+        {
+          "id": "cpi_percent_asis_m2m",
+          "rule": "CPI-UNIT-M2M-PERCENT",
+          "source_unit": "percent",
+          "target_unit": "percent",
+          "factor": "1",
+          "description": "Values are already published in percent; no scaling."
+        }
+      ],
+      "value_mappings": [],
+      "column_mappings": [
+        {
+          "source": "Month",
+          "target": "period_label",
+          "transform": "period",
+          "period_rule": "cpi_period_explicit_m2m",
+          "rule": "CPI-M2M-COL-PERIOD",
+          "notes": "Only explicit period labels are standardized; month-only rows remain unmatched."
+        },
+        {
+          "source": "General month-to-month inflation",
+          "target": "general_month_to_month_inflation",
+          "transform": "number",
+          "unit_rule": "cpi_percent_asis_m2m",
+          "rule": "CPI-M2M-COL-INFLATION",
+          "notes": "Numeric formatting is normalized; the original string is preserved."
+        }
+      ]
+    },
+    {
+      "id": "cpi_12m_overall",
+      "description": "12-month moving average of the overall CPI and overall inflation (extracted table 10 in the March EFY2017 CPI report).",
+      "source_schema": {
+        "columns": [
+          "Month",
+          "12 Months moving Average Overall CPI",
+          "12-Month Moving Average overall Inflation"
+        ],
+        "header_row_index": 0,
+        "exact_columns": true
+      },
+      "target_schema": {
+        "columns": [
+          {
+            "name": "period_label",
+            "type": "period",
+            "required": true,
+            "description": "Explicit month and Ethiopian fiscal year. Month-only source rows are left blank and flagged."
+          },
+          {
+            "name": "calendar",
+            "type": "text",
+            "required": true,
+            "description": "Calendar declared by the explicit period rule."
+          },
+          {
+            "name": "overall_cpi_index",
+            "type": "number",
+            "required": true,
+            "unit": "index points",
+            "description": "Overall CPI index value as published. The index base year is not inferred from the extracted header."
+          },
+          {
+            "name": "overall_inflation_12m_average",
+            "type": "number",
+            "required": true,
+            "unit": "percent",
+            "description": "12-month moving average overall inflation as published, in percent."
+          }
+        ]
+      },
+      "period_rules": [
+        {
+          "id": "cpi_period_explicit_m12",
+          "rule": "CPI-PER-M12",
+          "calendar": "Ethiopian",
+          "calendar_target": "calendar",
+          "description": "Explicit labels found in the extracted table. Month-only rows are not given a year.",
+          "explicit_values": [
+            {
+              "source": "March-EFY2016",
+              "target": "March EFY2016",
+              "rule": "CPI-PER-M12-001"
+            },
+            {
+              "source": "March-EFY2017",
+              "target": "March EFY2017",
+              "rule": "CPI-PER-M12-002"
+            },
+            {
+              "source": "March EFY2016",
+              "target": "March EFY2016",
+              "rule": "CPI-PER-M12-003"
+            },
+            {
+              "source": "March EFY2017",
+              "target": "March EFY2017",
+              "rule": "CPI-PER-M12-004"
+            }
+          ]
+        }
+      ],
+      "unit_rules": [
+        {
+          "id": "cpi_index_asis_m12",
+          "rule": "CPI-UNIT-M12-INDEX",
+          "source_unit": "index points",
+          "target_unit": "index points",
+          "factor": "1",
+          "description": "Index values are kept on the published scale; no rebasing is performed."
+        },
+        {
+          "id": "cpi_percent_asis_m12",
+          "rule": "CPI-UNIT-M12-PERCENT",
+          "source_unit": "percent",
+          "target_unit": "percent",
+          "factor": "1",
+          "description": "Values are already published in percent; no scaling."
+        }
+      ],
+      "value_mappings": [],
+      "column_mappings": [
+        {
+          "source": "Month",
+          "target": "period_label",
+          "transform": "period",
+          "period_rule": "cpi_period_explicit_m12",
+          "rule": "CPI-M12-COL-PERIOD",
+          "notes": "Only explicit period labels are standardized; month-only rows remain unmatched."
+        },
+        {
+          "source": "12 Months moving Average Overall CPI",
+          "target": "overall_cpi_index",
+          "transform": "number",
+          "unit_rule": "cpi_index_asis_m12",
+          "rule": "CPI-M12-COL-INDEX",
+          "notes": "Index values are preserved on the published scale."
+        },
+        {
+          "source": "12-Month Moving Average overall Inflation",
+          "target": "overall_inflation_12m_average",
+          "transform": "number",
+          "unit_rule": "cpi_percent_asis_m12",
+          "rule": "CPI-M12-COL-INFLATION",
+          "notes": "Numeric formatting is normalized; the original string is preserved."
+        }
+      ]
+    },
+    {
+      "id": "cpi_12m_food_nonfood",
+      "description": "12-month moving average food and non-food inflation (extracted table 12 in the March EFY2017 CPI report). The extracted title row is before the header row.",
+      "source_schema": {
+        "columns": [
+          "Month",
+          "12-month moving average Food Inflation",
+          "12-month moving average Non-Food Inflation"
+        ],
+        "header_row_index": 1,
+        "exact_columns": true
+      },
+      "target_schema": {
+        "columns": [
+          {
+            "name": "period_label",
+            "type": "period",
+            "required": true,
+            "description": "Explicit month and Ethiopian fiscal year. Month-only source rows are left blank and flagged."
+          },
+          {
+            "name": "calendar",
+            "type": "text",
+            "required": true,
+            "description": "Calendar declared by the explicit period rule."
+          },
+          {
+            "name": "food_inflation_12m_average",
+            "type": "number",
+            "required": true,
+            "unit": "percent",
+            "description": "12-month moving average food inflation as published, in percent."
+          },
+          {
+            "name": "nonfood_inflation_12m_average",
+            "type": "number",
+            "required": true,
+            "unit": "percent",
+            "description": "12-month moving average non-food inflation as published, in percent."
+          }
+        ]
+      },
+      "period_rules": [
+        {
+          "id": "cpi_period_explicit_fnf",
+          "rule": "CPI-PER-FNF",
+          "calendar": "Ethiopian",
+          "calendar_target": "calendar",
+          "description": "Explicit labels found in the extracted table. Month-only rows are not given a year.",
+          "explicit_values": [
+            {
+              "source": "March-EFY2016",
+              "target": "March EFY2016",
+              "rule": "CPI-PER-FNF-001"
+            },
+            {
+              "source": "March-EFY2017",
+              "target": "March EFY2017",
+              "rule": "CPI-PER-FNF-002"
+            },
+            {
+              "source": "March EFY2016",
+              "target": "March EFY2016",
+              "rule": "CPI-PER-FNF-003"
+            },
+            {
+              "source": "March EFY2017",
+              "target": "March EFY2017",
+              "rule": "CPI-PER-FNF-004"
+            }
+          ]
+        }
+      ],
+      "unit_rules": [
+        {
+          "id": "cpi_percent_asis_fnf",
+          "rule": "CPI-UNIT-FNF-PERCENT",
+          "source_unit": "percent",
+          "target_unit": "percent",
+          "factor": "1",
+          "description": "Values are already published in percent; no scaling."
+        }
+      ],
+      "value_mappings": [],
+      "column_mappings": [
+        {
+          "source": "Month",
+          "target": "period_label",
+          "transform": "period",
+          "period_rule": "cpi_period_explicit_fnf",
+          "rule": "CPI-FNF-COL-PERIOD",
+          "notes": "Only explicit period labels are standardized; month-only rows remain unmatched."
+        },
+        {
+          "source": "12-month moving average Food Inflation",
+          "target": "food_inflation_12m_average",
+          "transform": "number",
+          "unit_rule": "cpi_percent_asis_fnf",
+          "rule": "CPI-FNF-COL-FOOD",
+          "notes": "Numeric formatting is normalized; the original string is preserved."
+        },
+        {
+          "source": "12-month moving average Non-Food Inflation",
+          "target": "nonfood_inflation_12m_average",
+          "transform": "number",
+          "unit_rule": "cpi_percent_asis_fnf",
+          "rule": "CPI-FNF-COL-NONFOOD",
+          "notes": "Numeric formatting is normalized; the original string is preserved."
+        }
+      ]
+    },
+    {
+      "id": "cpi_item_inflation",
+      "description": "CPI item weights and inflation changes (extracted table 5 in the March EFY2017 CPI report). Only safe label-formatting mappings are configured; truncated or malformed labels remain unmatched.",
+      "source_schema": {
+        "columns": [
+          "CPI Items",
+          "Items Wight in CPI (%)",
+          "% change on Year-on-Year Inflation March EFY2016 compared with March EFY2017",
+          "% change in Month-to- Month inflation July EFY2017 compared to March EFY2017"
+        ],
+        "header_row_index": 0,
+        "exact_columns": true
+      },
+      "target_schema": {
+        "columns": [
+          {
+            "name": "item_standard",
+            "type": "category",
+            "required": true,
+            "description": "Standardized CPI item label. Only configured formatting/identity mappings are applied; no commodity equivalence is inferred."
+          },
+          {
+            "name": "item_weight_pct",
+            "type": "number",
+            "required": true,
+            "unit": "percent",
+            "description": "Item weight in the CPI basket, in percent."
+          },
+          {
+            "name": "yoy_inflation_pct",
+            "type": "number",
+            "required": true,
+            "unit": "percent",
+            "description": "Year-on-year inflation change as published, in percent."
+          },
+          {
+            "name": "month_to_month_inflation_pct",
+            "type": "number",
+            "required": true,
+            "unit": "percent",
+            "description": "Month-to-month inflation change as published, in percent."
+          }
+        ]
+      },
+      "period_rules": [],
+      "unit_rules": [
+        {
+          "id": "cpi_percent_asis_item",
+          "rule": "CPI-UNIT-ITEM-PERCENT",
+          "source_unit": "percent",
+          "target_unit": "percent",
+          "factor": "1",
+          "description": "Values are already published in percent; no scaling."
+        }
+      ],
+      "value_mappings": [
+        {
+          "target": "item_standard",
+          "classification": "CPI item label formatting (configured; not an official ESS classification bridge)",
+          "rule": "CPI-ITEM-VALUE-MAP",
+          "description": "Formatting-only and identity mappings for labels that are fully legible in the extraction. Truncated labels are intentionally omitted.",
+          "values": [
+            {
+              "source": "Vegetables",
+              "target": "Vegetables",
+              "rule": "CPI-ITEM-VALUE-002",
+              "notes": "Identity mapping for a fully legible label."
+            },
+            {
+              "source": "Other-Food products",
+              "target": "Other Food Products",
+              "rule": "CPI-ITEM-VALUE-003",
+              "notes": "Punctuation/spacing formatting only."
+            },
+            {
+              "source": "Non-Alcoholic Beverage",
+              "target": "Non-Alcoholic Beverage",
+              "rule": "CPI-ITEM-VALUE-004",
+              "notes": "Identity mapping for a fully legible label."
+            },
+            {
+              "source": "Meat",
+              "target": "Meat",
+              "rule": "CPI-ITEM-VALUE-005",
+              "notes": "Identity mapping for a fully legible label."
+            },
+            {
+              "source": "Major Non-Food Components",
+              "target": "Major Non-Food Components",
+              "rule": "CPI-ITEM-VALUE-006",
+              "notes": "Identity mapping for a fully legible label."
+            },
+            {
+              "source": "Clothing and Footwear",
+              "target": "Clothing and Footwear",
+              "rule": "CPI-ITEM-VALUE-007",
+              "notes": "Identity mapping for a fully legible label."
+            },
+            {
+              "source": "Alcoholic Beverages and Tobacco",
+              "target": "Alcoholic Beverages and Tobacco",
+              "rule": "CPI-ITEM-VALUE-008",
+              "notes": "Identity mapping for a fully legible label."
+            }
+          ]
+        }
+      ],
+      "column_mappings": [
+        {
+          "source": "CPI Items",
+          "target": "item_standard",
+          "transform": "category",
+          "rule": "CPI-ITEM-COL-ITEM",
+          "notes": "Only configured labels are standardized; all others remain unmatched with the original text preserved."
+        },
+        {
+          "source": "Items Wight in CPI (%)",
+          "target": "item_weight_pct",
+          "transform": "number",
+          "unit_rule": "cpi_percent_asis_item",
+          "rule": "CPI-ITEM-COL-WEIGHT",
+          "notes": "The source header typo 'Wight' is preserved in the original column; the standardized target is documented here."
+        },
+        {
+          "source": "% change on Year-on-Year Inflation March EFY2016 compared with March EFY2017",
+          "target": "yoy_inflation_pct",
+          "transform": "number",
+          "unit_rule": "cpi_percent_asis_item",
+          "rule": "CPI-ITEM-COL-YOY",
+          "notes": "Numeric formatting is normalized; the original string is preserved."
+        },
+        {
+          "source": "% change in Month-to- Month inflation July EFY2017 compared to March EFY2017",
+          "target": "month_to_month_inflation_pct",
+          "transform": "number",
+          "unit_rule": "cpi_percent_asis_item",
+          "rule": "CPI-ITEM-COL-M2M",
+          "notes": "Numeric formatting is normalized; the original string is preserved."
+        }
+      ]
+    }
+  ]
+}

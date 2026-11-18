@@ -38,11 +38,15 @@ Public API
 ``read_table_rows(csv_path, max_rows=None)``
     Read a saved table CSV for preview without changing its values.
 
+``classify_pdf_bytes(pdf_bytes)``
+    Lightweight registration-time PDF classification without full extraction.
+
 The processed root can be redirected for tests with ``ESS_PROCESSED_DIR``.
 """
 
 import csv
 import hashlib
+import io
 import json
 import os
 import pathlib
@@ -96,6 +100,40 @@ TABLE_INDEX_COLUMNS = [
 def processed_root():
     """Return the configured persistent extraction output root."""
     return _PROCESSED_ROOT
+
+
+def classify_pdf_bytes(pdf_bytes):
+    """Classify raw PDF bytes without running full text/table extraction.
+
+    Returns one of ``"Digital"``, ``"Likely Scanned"``, or ``"Unknown"``.
+    This is deliberately a lightweight registration-time signal.  The full
+    extraction pass remains the authoritative source of page and table data.
+
+    The first five pages are sampled so registration stays fast for large
+    reports.  A PDF with text on a later page only may therefore be reported
+    as ``"Likely Scanned"`` or ``"Unknown"`` until extraction is run.
+    """
+    if not isinstance(pdf_bytes, (bytes, bytearray)) or not pdf_bytes:
+        return "Unknown"
+    try:
+        with pdfplumber.open(io.BytesIO(bytes(pdf_bytes))) as pdf:
+            if not pdf.pages:
+                return "Unknown"
+            has_images = False
+            for page in pdf.pages[:5]:
+                try:
+                    if (page.extract_text() or "").strip():
+                        return "Digital"
+                except Exception:
+                    pass
+                try:
+                    if page.images:
+                        has_images = True
+                except Exception:
+                    pass
+            return "Likely Scanned" if has_images else "Unknown"
+    except Exception:
+        return "Unknown"
 
 
 def _now():

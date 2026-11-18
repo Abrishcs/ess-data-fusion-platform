@@ -1,0 +1,14 @@
+document_id,original_filename,dataset,source_page,source_table,source_global_table,source_csv,table_profile,mapping_version,source_row_number,source_csv_row,transformation_status,review_status,original::Month,original::General month-to-month inflation,period_label,calendar,general_month_to_month_inflation,general_month_to_month_inflation__unit
+CPI_3c38829f163b,"1.Inflation Report Mar, EFY 2017 final.pdf",CPI,5,2,7,tables/page_0005_table_002.csv,cpi_month_to_month,1.0.0,1,2,transformed,ok,MarchEFY 2016,4.0,March EFY2016,Ethiopian,4,percent
+CPI_3c38829f163b,"1.Inflation Report Mar, EFY 2017 final.pdf",CPI,5,2,7,tables/page_0005_table_002.csv,cpi_month_to_month,1.0.0,2,3,partial,period_year_not_explicit,April,-0.7,,,-0.7,percent
+CPI_3c38829f163b,"1.Inflation Report Mar, EFY 2017 final.pdf",CPI,5,2,7,tables/page_0005_table_002.csv,cpi_month_to_month,1.0.0,3,4,partial,period_year_not_explicit,May,0.5,,,0.5,percent
+CPI_3c38829f163b,"1.Inflation Report Mar, EFY 2017 final.pdf",CPI,5,2,7,tables/page_0005_table_002.csv,cpi_month_to_month,1.0.0,4,5,partial,period_year_not_explicit,June,0.9,,,0.9,percent
+CPI_3c38829f163b,"1.Inflation Report Mar, EFY 2017 final.pdf",CPI,5,2,7,tables/page_0005_table_002.csv,cpi_month_to_month,1.0.0,5,6,partial,period_year_not_explicit,July,1.5,,,1.5,percent
+CPI_3c38829f163b,"1.Inflation Report Mar, EFY 2017 final.pdf",CPI,5,2,7,tables/page_0005_table_002.csv,cpi_month_to_month,1.0.0,6,7,partial,period_year_not_explicit,August,1.2,,,1.2,percent
+CPI_3c38829f163b,"1.Inflation Report Mar, EFY 2017 final.pdf",CPI,5,2,7,tables/page_0005_table_002.csv,cpi_month_to_month,1.0.0,7,8,partial,period_year_not_explicit,September,2.4,,,2.4,percent
+CPI_3c38829f163b,"1.Inflation Report Mar, EFY 2017 final.pdf",CPI,5,2,7,tables/page_0005_table_002.csv,cpi_month_to_month,1.0.0,8,9,partial,period_year_not_explicit,October,0.9,,,0.9,percent
+CPI_3c38829f163b,"1.Inflation Report Mar, EFY 2017 final.pdf",CPI,5,2,7,tables/page_0005_table_002.csv,cpi_month_to_month,1.0.0,9,10,partial,period_year_not_explicit,November,-0.8,,,-0.8,percent
+CPI_3c38829f163b,"1.Inflation Report Mar, EFY 2017 final.pdf",CPI,5,2,7,tables/page_0005_table_002.csv,cpi_month_to_month,1.0.0,10,11,partial,period_year_not_explicit,December,0.8,,,0.8,percent
+CPI_3c38829f163b,"1.Inflation Report Mar, EFY 2017 final.pdf",CPI,5,2,7,tables/page_0005_table_002.csv,cpi_month_to_month,1.0.0,11,12,partial,period_year_not_explicit,January,0.6,,,0.6,percent
+CPI_3c38829f163b,"1.Inflation Report Mar, EFY 2017 final.pdf",CPI,5,2,7,tables/page_0005_table_002.csv,cpi_month_to_month,1.0.0,12,13,partial,period_year_not_explicit,February,0.5,,,0.5,percent
+CPI_3c38829f163b,"1.Inflation Report Mar, EFY 2017 final.pdf",CPI,5,2,7,tables/page_0005_table_002.csv,cpi_month_to_month,1.0.0,13,14,transformed,ok,March-EFY 2017,2.7,March EFY2017,Ethiopian,2.7,percent

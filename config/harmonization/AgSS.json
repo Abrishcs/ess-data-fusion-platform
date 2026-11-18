@@ -1,0 +1,19 @@
+{
+  "name": "AgSS harmonization mapping (template only)",
+  "version": "0.1.0",
+  "mapping_version": "0.1.0",
+  "dataset": "AgSS",
+  "description": "Template-only AgSS mapping configuration. No verified AgSS extraction sample or documented AgSS schema/classification mapping was available when Task 05 was completed. No source columns, target columns, value mappings, period rules or unit rules are invented here. Until a verified AgSS extraction and documented mapping are supplied, every AgSS table is reported as unmatched with review status.",
+  "unmatched_value_behavior": "blank",
+  "cross_dataset_bridge": {
+    "available": false,
+    "note": "No documented CPI-AgSS classification bridge is included. AgSS is never joined to CPI or treated as equivalent."
+  },
+  "limitations": [
+    "No real AgSS extraction output exists in data/processed, and no AgSS PDF is registered, so no AgSS table profile can be verified.",
+    "No AgSS source/target schema, value mapping, period rule, unit rule or classification mapping has been invented.",
+    "Every AgSS table will be left unmatched until a documented AgSS mapping configuration is supplied.",
+    "No CPI-AgSS join, commodity equivalence, calendar conversion or final data fusion is performed."
+  ],
+  "profiles": []
+}
