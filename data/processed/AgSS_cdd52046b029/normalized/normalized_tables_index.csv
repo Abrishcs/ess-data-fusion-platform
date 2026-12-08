@@ -1,0 +1,92 @@
+﻿page_number,kind,region,table_title,row_count,column_count,value_cells,missing_cells,completeness_pct,csv_file
+25,core_crop_4col,Tigray Region,"Table 5 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0025_4col.csv
+26,core_crop_4col,North -Western Tigray,"Table 5.1 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0026_4col.csv
+27,core_crop_4col,Central Tigray,"Table 5.2 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0027_4col.csv
+28,core_crop_4col,Eastern Tigray,"Table 5.3 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0028_4col.csv
+29,core_crop_4col,Southern Tigray,"Table 5.4 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0029_4col.csv
+30,core_crop_4col,Western Tigray,"Table 5.5 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0030_4col.csv
+31,core_crop_4col,South-East Tigray,"Table 5.6 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0031_4col.csv
+32,core_crop_4col,Afar Region,"Table 6 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0032_4col.csv
+33,core_crop_4col,Zone_1 (Awsi Resu),"Table 6.1 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,6,97.5,tables/page_0033_4col.csv
+34,core_crop_4col,Zone_2 (Kelbet Resu),"Table 6.2 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0034_4col.csv
+35,core_crop_4col,Zone_3 (Gebi Resu),"Table 6.3 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0035_4col.csv
+36,core_crop_4col,Zone_4 (Fenti Resu),"Table 6.4 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0036_4col.csv
+37,core_crop_4col,Zone_5 (Hari Resu),"Table 6.5 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0037_4col.csv
+38,core_crop_4col,Amhara Region,"Table 7 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0038_4col.csv
+39,core_crop_4col,North Gondar,"Table 7.1 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0039_4col.csv
+40,core_crop_4col,South Gondar,"Table 7.2 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0040_4col.csv
+41,core_crop_4col,North Wollo,"Table 7.3 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0041_4col.csv
+42,core_crop_4col,South Wollo,"Table 7.4 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0042_4col.csv
+43,core_crop_4col,North Shewa,"Table 7.5 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0043_4col.csv
+44,core_crop_4col,East Gojam,"Table 7.6 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0044_4col.csv
+45,core_crop_4col,West Gojjam,"Table 7.7 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0045_4col.csv
+46,core_crop_4col,Waghemra,"Table 7.8 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0046_4col.csv
+47,core_crop_4col,Awi,"Table 7.9 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",59,6,236,7,97.03,tables/page_0047_4col.csv
+48,core_crop_4col,Oromo Nationality Zone,"Table 7.10 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0048_4col.csv
+49,core_crop_4col,Central Gondar Zone,"Table 7.11 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0049_4col.csv
+50,core_crop_4col,West Gondar Zone,"Table 7.12 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0050_4col.csv
+51,core_crop_4col,Oromia Region,"Table 8 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0051_4col.csv
+52,core_crop_4col,West Welega,"Table 8.1 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0052_4col.csv
+53,core_crop_4col,East Welega,"Table 8.2 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0053_4col.csv
+54,core_crop_4col,Ilu Ababora,"Table 8.3 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0054_4col.csv
+55,core_crop_4col,Jimma,"Table 8.4 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0055_4col.csv
+56,core_crop_4col,West Shewa,"Table 8.5 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0056_4col.csv
+57,core_crop_4col,North Shewa,"Table 8.6 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0057_4col.csv
+58,core_crop_4col,East Shewa,"Table 8.7 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0058_4col.csv
+59,core_crop_4col,Arsi,"Table 8.8 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0059_4col.csv
+60,core_crop_4col,West Harerge,"Table 8.9 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0060_4col.csv
+61,core_crop_4col,East Harerge,"Table 8.10 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0061_4col.csv
+62,core_crop_4col,Bale,"Table 8.11 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0062_4col.csv
+63,core_crop_4col,Borena,"Table 8.12 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0063_4col.csv
+64,core_crop_4col,South-West Shewa,"Table 8.13 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0064_4col.csv
+65,core_crop_4col,Guji,"Table 8.14 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0065_4col.csv
+66,core_crop_4col,West Guji,"Table 8.15 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0066_4col.csv
+67,core_crop_4col,Kelem Wellega,"Table 8.16 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0067_4col.csv
+68,core_crop_4col,Horo Guduru Wollega,"Table 8.17 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0068_4col.csv
+69,core_crop_4col,West Arsi,"Table 8.18 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0069_4col.csv
+70,core_crop_4col,Buno Bedele,"Table 8.19 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0070_4col.csv
+71,core_crop_4col,Finfinne Zuria Special Zone,"Table 8.20 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0071_4col.csv
+72,core_crop_4col,East Bale,"Table 8.21 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,6,97.5,tables/page_0072_4col.csv
+73,core_crop_4col,Somali Region,"Table 9 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0073_4col.csv
+74,core_crop_4col,Siti,"Table 9.1 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0074_4col.csv
+75,core_crop_4col,Fafan,"Table 9.2 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,6,97.5,tables/page_0075_4col.csv
+76,core_crop_4col,Jerer,"Table 9.3 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21(2013 E.C) Meher Season",60,6,240,6,97.5,tables/page_0076_4col.csv
+77,core_crop_4col,Erer,"Table 9.4 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0077_4col.csv
+78,core_crop_4col,Korahe,"Table 9.5 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,6,97.5,tables/page_0078_4col.csv
+79,core_crop_4col,Shebele,"Table 9.6 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0079_4col.csv
+80,core_crop_4col,Liben,"Table 9.7 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0080_4col.csv
+81,core_crop_4col,Dawa,"Table 9.8 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0081_4col.csv
+82,core_crop_4col,Dollo,"Table 9.9 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0082_4col.csv
+83,core_crop_4col,Afdear,"Table 9.10 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0083_4col.csv
+84,core_crop_4col,Nogob,"Table 9.11 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0084_4col.csv
+85,core_crop_4col,Benishangul-Gumuz Region,"Table 10 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0085_4col.csv
+86,core_crop_4col,Metekel,"Table 10.1 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0086_4col.csv
+87,core_crop_4col,Asosa,"Table 10.2 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0087_4col.csv
+88,core_crop_4col,Kemashi,"Table 10.3 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0088_4col.csv
+89,core_crop_4col,Mao Komo,"Table 10.4 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0089_4col.csv
+90,core_crop_4col,S.N.N.P. Region,"Table 11 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0090_4col.csv
+91,core_crop_4col,Guraghe,"Table 11.1 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0091_4col.csv
+92,core_crop_4col,Hadiya,"Table 11.2 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0092_4col.csv
+93,core_crop_4col,Kembata - Tembaro,"Table 11.3 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0093_4col.csv
+94,core_crop_4col,Gedio,"Table 11.4 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0094_4col.csv
+95,core_crop_4col,Wolayita,"Table 11.5 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0095_4col.csv
+96,core_crop_4col,South Omo,"Table 11.6 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0096_4col.csv
+97,core_crop_4col,Shaka,"Table 11.7 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0097_4col.csv
+98,core_crop_4col,Keffa,"Table 11.8 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0098_4col.csv
+99,core_crop_4col,Gamo Gofa,"Table 11.9 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0099_4col.csv
+100,core_crop_4col,Bench - Maji,"Table 11.10 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0100_4col.csv
+101,core_crop_4col,Yem Special Woreda,"Table 11.11 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0101_4col.csv
+102,core_crop_4col,Dawro,"Table 11.12 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0102_4col.csv
+103,core_crop_4col,Basketo Special Woreda,"Table 11.13 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0103_4col.csv
+104,core_crop_4col,Konta Special Woreda,"Table 11.14 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0104_4col.csv
+105,core_crop_4col,Siltie,"Table 11.15 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0105_4col.csv
+106,core_crop_4col,Halaba Zone,"Table 11.16 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0106_4col.csv
+107,core_crop_4col,Segen People’s Zone,"Table 11.17 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0107_4col.csv
+108,core_crop_4col,Sidama,"Table 12 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0108_4col.csv
+109,core_crop_4col,Gambella Region,"Table 13 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,6,97.5,tables/page_0109_4col.csv
+110,core_crop_4col,Agnuwak,"Table 13.1 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,6,97.5,tables/page_0110_4col.csv
+111,core_crop_4col,Nuware,"Table 13.2 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,6,97.5,tables/page_0111_4col.csv
+112,core_crop_4col,Mejenger,"Table 13.3 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0112_4col.csv
+113,core_crop_4col,Itang Special Woreda,"Table 13.4 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,6,97.5,tables/page_0113_4col.csv
+114,core_crop_4col,Harari,"Table 14 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0114_4col.csv
+115,core_crop_4col,Dire Dawa,"Table 15 - Area, Production and Yield of Crops for Private Peasant Holdings for 2020/21 (2013 E.C) Meher Season",60,6,240,7,97.08,tables/page_0115_4col.csv

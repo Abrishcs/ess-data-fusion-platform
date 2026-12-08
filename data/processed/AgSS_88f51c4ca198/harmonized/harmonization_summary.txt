@@ -1,0 +1,203 @@
+ESS Data Harmonization Report
+============================================================
+Document ID : AgSS_88f51c4ca198
+Filename    : The 2014 EC Meher Season Report on Area and Production of Major Crops_Final.pdf
+Dataset     : AgSS
+Table source: normalized_core
+Started at  : 2026-11-19T07:49:44.066459+00:00
+Finished at : 2026-11-19T07:49:45.252104+00:00
+Extraction  : completed_with_warnings
+
+OVERALL STATUS: Harmonized with Review Items
+
+Mapping configuration
+----------------------------------------
+  Name            : AgSS 2014 Meher normalized core crop mapping
+  Version         : 1.0.0
+  Mapping version : 1.0.0
+  Dataset         : AgSS
+  Path            : C:\Users\Administrator\Documents\Main Folder\ESS\New folder\config\harmonization\AgSS.json
+  SHA-256         : 7f253d913230e4df102e9f1b2ebecc87dc7269ef71930651bd8994419f933853
+  Normalized source : C:\Users\Administrator\Documents\Main Folder\ESS\New folder\data\processed\AgSS_88f51c4ca198\normalized\normalization_report.json
+
+Harmonization counts
+----------------------------------------
+  Tables in source        : 97
+  Tables matched          : 97
+  Tables harmonized       : 97
+  Tables skipped          : 0
+  Data rows processed     : 5820
+  Target cells            : 59520
+  Successfully mapped     : 44244
+  Unmatched values        : 14607
+  Missing source cells    : 669
+  Non-numeric values      : 14607
+  Cells needing review    : 15276
+  Values changed          : 29588
+  Rows with unmatched     : 3972
+  Rows needing review     : 4364
+
+Note: printed '-' and '*' markers are preserved but left blank in
+numeric targets and counted as review items. They are not zero.
+
+Harmonized tables
+----------------------------------------
+  Table 1 (page 24, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 396  | unmatched: 197  | review cells: 204
+  Table 2 (page 25, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 374  | unmatched: 221  | review cells: 226
+  Table 3 (page 26, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 370  | unmatched: 222  | review cells: 230
+  Table 4 (page 27, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 365  | unmatched: 230  | review cells: 235
+  Table 5 (page 28, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 362  | unmatched: 233  | review cells: 238
+  Table 6 (page 29, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 394  | unmatched: 186  | review cells: 206
+  Table 7 (page 30, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 575  | unmatched: 18  | review cells: 25
+  Table 8 (page 31, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 469  | unmatched: 124  | review cells: 131
+  Table 9 (page 32, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 468  | unmatched: 125  | review cells: 132
+  Table 10 (page 33, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 475  | unmatched: 118  | review cells: 125
+  Table 11 (page 34, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 496  | unmatched: 97  | review cells: 104
+  Table 12 (page 35, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 476  | unmatched: 118  | review cells: 124
+  Table 13 (page 36, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 455  | unmatched: 138  | review cells: 145
+  Table 14 (page 37, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 472  | unmatched: 121  | review cells: 128
+  Table 15 (page 38, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 468  | unmatched: 125  | review cells: 132
+  Table 16 (page 39, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 453  | unmatched: 140  | review cells: 147
+  Table 17 (page 40, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 453  | unmatched: 140  | review cells: 147
+  Table 18 (page 41, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 460  | unmatched: 133  | review cells: 140
+  Table 19 (page 42, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 413  | unmatched: 180  | review cells: 187
+  Table 20 (page 43, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 585  | unmatched: 8  | review cells: 15
+  Table 21 (page 44, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 491  | unmatched: 103  | review cells: 109
+  Table 22 (page 45, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 460  | unmatched: 133  | review cells: 140
+  Table 23 (page 46, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 482  | unmatched: 111  | review cells: 118
+  Table 24 (page 47, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 499  | unmatched: 94  | review cells: 101
+  Table 25 (page 48, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 430  | unmatched: 163  | review cells: 170
+  Table 26 (page 49, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 449  | unmatched: 144  | review cells: 151
+  Table 27 (page 50, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 412  | unmatched: 181  | review cells: 188
+  Table 28 (page 51, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 441  | unmatched: 152  | review cells: 159
+  Table 29 (page 52, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 474  | unmatched: 119  | review cells: 126
+  Table 30 (page 53, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 442  | unmatched: 151  | review cells: 158
+  Table 31 (page 54, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 437  | unmatched: 156  | review cells: 163
+  Table 32 (page 55, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 381  | unmatched: 214  | review cells: 219
+  Table 33 (page 56, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 480  | unmatched: 113  | review cells: 120
+  Table 34 (page 57, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 419  | unmatched: 174  | review cells: 181
+  Table 35 (page 58, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 408  | unmatched: 185  | review cells: 192
+  Table 36 (page 59, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 437  | unmatched: 156  | review cells: 163
+  Table 37 (page 60, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 439  | unmatched: 154  | review cells: 161
+  Table 38 (page 61, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 422  | unmatched: 171  | review cells: 178
+  Table 39 (page 62, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 496  | unmatched: 97  | review cells: 104
+  Table 40 (page 63, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 439  | unmatched: 154  | review cells: 161
+  Table 41 (page 64, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 421  | unmatched: 172  | review cells: 179
+  Table 42 (page 65, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 386  | unmatched: 207  | review cells: 214
+  Table 43 (page 66, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 373  | unmatched: 219  | review cells: 227
+  Table 44 (page 67, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 372  | unmatched: 223  | review cells: 228
+  Table 45 (page 68, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 363  | unmatched: 232  | review cells: 237
+  Table 46 (page 69, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 360  | unmatched: 235  | review cells: 240
+  Table 47 (page 70, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 360  | unmatched: 234  | review cells: 240
+  Table 48 (page 71, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 376  | unmatched: 217  | review cells: 224
+  Table 49 (page 72, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 360  | unmatched: 235  | review cells: 240
+  Table 50 (page 73, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 360  | unmatched: 234  | review cells: 240
+  Table 51 (page 74, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 360  | unmatched: 234  | review cells: 240
+  Table 52 (page 75, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 360  | unmatched: 235  | review cells: 240
+  Table 53 (page 76, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 360  | unmatched: 234  | review cells: 240
+  Table 54 (page 77, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 488  | unmatched: 105  | review cells: 112
+  Table 55 (page 78, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 435  | unmatched: 158  | review cells: 165
+  Table 56 (page 79, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 448  | unmatched: 145  | review cells: 152
+  Table 57 (page 80, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 404  | unmatched: 189  | review cells: 196
+  Table 58 (page 81, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 473  | unmatched: 120  | review cells: 127
+  Table 59 (page 82, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 565  | unmatched: 28  | review cells: 35
+  Table 60 (page 83, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 455  | unmatched: 138  | review cells: 145
+  Table 61 (page 84, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 472  | unmatched: 121  | review cells: 128
+  Table 62 (page 85, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 476  | unmatched: 117  | review cells: 124
+  Table 63 (page 86, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 430  | unmatched: 163  | review cells: 170
+  Table 64 (page 87, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 469  | unmatched: 124  | review cells: 131
+  Table 65 (page 88, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 450  | unmatched: 143  | review cells: 150
+  Table 66 (page 89, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 449  | unmatched: 144  | review cells: 151
+  Table 67 (page 90, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 466  | unmatched: 127  | review cells: 134
+  Table 68 (page 91, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 475  | unmatched: 118  | review cells: 125
+  Table 69 (page 92, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 449  | unmatched: 144  | review cells: 151
+  Table 70 (page 93, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 489  | unmatched: 104  | review cells: 111
+  Table 71 (page 94, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 477  | unmatched: 116  | review cells: 123
+  Table 72 (page 95, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 478  | unmatched: 115  | review cells: 122
+  Table 73 (page 96, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 459  | unmatched: 134  | review cells: 141
+  Table 74 (page 97, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 468  | unmatched: 125  | review cells: 132
+  Table 75 (page 98, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 466  | unmatched: 127  | review cells: 134
+  Table 76 (page 99, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 457  | unmatched: 136  | review cells: 143
+  Table 77 (page 100, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 466  | unmatched: 127  | review cells: 134
+  Table 78 (page 101, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 414  | unmatched: 179  | review cells: 186
+  Table 79 (page 102, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 449  | unmatched: 144  | review cells: 151
+  Table 80 (page 103, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 418  | unmatched: 175  | review cells: 182
+  Table 81 (page 104, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 399  | unmatched: 195  | review cells: 201
+  Table 82 (page 105, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 373  | unmatched: 218  | review cells: 227
+  Table 83 (page 106, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 412  | unmatched: 182  | review cells: 188
+  Table 84 (page 107, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 373  | unmatched: 221  | review cells: 227
+  Table 85 (page 108, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 474  | unmatched: 119  | review cells: 126
+  Table 86 (page 109, table 1) → Harmonized with Review Items  | profile: agss_core_4col  | rows: 60  | mapped cells: 414  | unmatched: 178  | review cells: 186
+  Table 87 (page 115, table 1) → Harmonized  | profile: agss_core_6col  | rows: 60  | mapped cells: 720  | unmatched: 0  | review cells: 0
+  Table 88 (page 116, table 1) → Harmonized with Review Items  | profile: agss_core_6col  | rows: 60  | mapped cells: 431  | unmatched: 289  | review cells: 289
+  Table 89 (page 117, table 1) → Harmonized with Review Items  | profile: agss_core_6col  | rows: 60  | mapped cells: 702  | unmatched: 18  | review cells: 18
+  Table 90 (page 118, table 1) → Harmonized with Review Items  | profile: agss_core_6col  | rows: 60  | mapped cells: 714  | unmatched: 6  | review cells: 6
+  Table 91 (page 119, table 1) → Harmonized with Review Items  | profile: agss_core_6col  | rows: 60  | mapped cells: 510  | unmatched: 210  | review cells: 210
+  Table 92 (page 120, table 1) → Harmonized with Review Items  | profile: agss_core_6col  | rows: 60  | mapped cells: 682  | unmatched: 38  | review cells: 38
+  Table 93 (page 121, table 1) → Harmonized with Review Items  | profile: agss_core_6col  | rows: 60  | mapped cells: 708  | unmatched: 12  | review cells: 12
+  Table 94 (page 122, table 1) → Harmonized with Review Items  | profile: agss_core_6col  | rows: 60  | mapped cells: 597  | unmatched: 123  | review cells: 123
+  Table 95 (page 123, table 1) → Harmonized with Review Items  | profile: agss_core_6col  | rows: 60  | mapped cells: 546  | unmatched: 174  | review cells: 174
+  Table 96 (page 124, table 1) → Harmonized with Review Items  | profile: agss_core_6col  | rows: 60  | mapped cells: 515  | unmatched: 129  | review cells: 205
+  Table 97 (page 125, table 1) → Harmonized with Review Items  | profile: agss_core_6col  | rows: 60  | mapped cells: 501  | unmatched: 219  | review cells: 219
+
+Unmatched values (first 20)
+----------------------------------------
+  page 24, table 1, row 3, target production_quintals: '*' — not_numeric
+  page 24, table 1, row 3, target yield_quintals_per_hectare: '*' — not_numeric
+  page 24, table 1, row 4, target number_of_holders: '*' — not_numeric
+  page 24, table 1, row 4, target area_hectares: '*' — not_numeric
+  page 24, table 1, row 4, target production_quintals: '*' — not_numeric
+  page 24, table 1, row 4, target yield_quintals_per_hectare: '*' — not_numeric
+  page 24, table 1, row 5, target number_of_holders: '*' — not_numeric
+  page 24, table 1, row 5, target area_hectares: '*' — not_numeric
+  page 24, table 1, row 5, target production_quintals: '*' — not_numeric
+  page 24, table 1, row 5, target yield_quintals_per_hectare: '*' — not_numeric
+  page 24, table 1, row 8, target number_of_holders: '-' — not_numeric
+  page 24, table 1, row 8, target area_hectares: '-' — not_numeric
+  page 24, table 1, row 8, target production_quintals: '-' — not_numeric
+  page 24, table 1, row 8, target yield_quintals_per_hectare: '-' — not_numeric
+  page 24, table 1, row 9, target number_of_holders: '-' — not_numeric
+  page 24, table 1, row 9, target area_hectares: '-' — not_numeric
+  page 24, table 1, row 9, target production_quintals: '-' — not_numeric
+  page 24, table 1, row 9, target yield_quintals_per_hectare: '-' — not_numeric
+  page 24, table 1, row 10, target number_of_holders: '-' — not_numeric
+  page 24, table 1, row 10, target area_hectares: '-' — not_numeric
+  ... and 14587 more (see harmonization_report.json / mapping_log.csv).
+
+Warnings (first 20)
+----------------------------------------
+  Extraction completed with 209 warning(s); the original warning text is listed in 'extraction_warnings'.
+
+Quality assessment linkage
+----------------------------------------
+  Available : True
+  Status    : Poor
+  Report    : C:\Users\Administrator\Documents\Main Folder\ESS\New folder\data\processed\AgSS_88f51c4ca198\quality\quality_report.json
+
+Limitations
+----------------------------------------
+  - CPI and AgSS are harmonized separately. No cross-dataset join, forced common schema, or commodity equivalence is performed.
+  - No CPI–AgSS classification bridge is included or applied. Records remain unmatched where no documented bridge exists.
+  - No calendar conversion is performed. Period standardization is limited to explicitly configured labels; years are never inferred.
+  - Unit conversion is limited to numerical factors declared in the mapping configuration. No unit is assumed.
+  - Harmonization preserves extracted source values but does not modify the original PDFs, extraction CSVs, extraction metadata or quality reports.
+  - A mapping configuration may explicitly use a separately published normalized core-table set. This does not replace or alter the official raw quality report.
+  - Harmonized output is not a fused dataset and does not authorize fusion.
+  - Verified only for the 2014 E.C. Meher report. The year, period label and calendar are constant fields tied to that document.
+  - The normalized tables preserve aggregate rows such as 'Grain Crops' and 'Cereals'. They are not dropped, relabelled or classified.
+  - Printed '-' and '*' markers are preserved in the original columns. Numeric targets leave them blank and flag them for review; they are never converted to zero.
+  - Only the 4-column and 6-column normalized core crop-table headers are matched. Summary tables, appendices and forms remain in raw extraction and are not harmonized.
+  - No CPI-AgSS classification, unit, geography or period bridge is included. No fusion is authorized.
+  - The official raw quality report is not replaced by the separate normalized core completeness measure.
+
+Output files
+----------------------------------------
+  output_dir : C:\Users\Administrator\Documents\Main Folder\ESS\New folder\data\processed\AgSS_88f51c4ca198\harmonized
+  harmonized_tables_dir : C:\Users\Administrator\Documents\Main Folder\ESS\New folder\data\processed\AgSS_88f51c4ca198\harmonized\harmonized_tables
+  harmonization_report_json : C:\Users\Administrator\Documents\Main Folder\ESS\New folder\data\processed\AgSS_88f51c4ca198\harmonized\harmonization_report.json
+  mapping_log_csv : C:\Users\Administrator\Documents\Main Folder\ESS\New folder\data\processed\AgSS_88f51c4ca198\harmonized\mapping_log.csv
+  harmonization_summary_txt : C:\Users\Administrator\Documents\Main Folder\ESS\New folder\data\processed\AgSS_88f51c4ca198\harmonized\harmonization_summary.txt
+
+NOTE: Original extraction files, quality reports and PDFs are not modified.
+NOTE: No CPI–AgSS join, forced common schema or commodity equivalence is performed.
+NOTE: Unmatched values remain unmatched; they are not guessed.

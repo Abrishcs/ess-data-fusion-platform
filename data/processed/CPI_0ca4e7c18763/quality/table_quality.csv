@@ -1,0 +1,18 @@
+global_table_number,page_number,table_number,csv_file,row_count,data_row_count,column_count,completeness_pct,total_cells,missing_cells,structural_ok,duplicate_row_count,potential_duplicate_count,dtype_issue_count,issue_count,overall_status
+1,1,1,tables/page_0001_table_001.csv,3,2,2,50.0,4,2,True,0,0,0,4,Poor
+2,2,1,tables/page_0002_table_001.csv,27,26,6,58.3,156,65,True,1,0,3,10,Poor
+3,3,1,tables/page_0003_table_001.csv,4,3,1,66.7,3,1,True,0,0,0,4,Needs Review
+4,4,1,tables/page_0004_table_001.csv,3,2,1,50.0,2,1,True,0,0,0,4,Poor
+5,4,2,tables/page_0004_table_002.csv,13,12,4,100.0,48,0,True,0,0,0,0,Good
+6,5,1,tables/page_0005_table_001.csv,3,2,1,50.0,2,1,True,0,0,0,4,Poor
+7,5,2,tables/page_0005_table_002.csv,14,13,2,100.0,26,0,True,0,0,0,0,Good
+8,6,1,tables/page_0006_table_001.csv,2,1,1,100.0,1,0,True,0,0,0,2,Needs Review
+9,7,1,tables/page_0007_table_001.csv,3,2,1,50.0,2,1,True,0,0,0,4,Poor
+10,7,2,tables/page_0007_table_002.csv,14,13,3,100.0,39,0,True,0,0,0,0,Good
+11,8,1,tables/page_0008_table_001.csv,3,2,1,50.0,2,1,True,0,0,0,4,Poor
+12,8,2,tables/page_0008_table_002.csv,15,14,3,100.0,42,0,True,0,0,2,4,Needs Review
+13,9,1,tables/page_0009_table_001.csv,3,2,1,50.0,2,1,True,0,0,0,4,Poor
+14,10,1,tables/page_0010_table_001.csv,3,2,1,50.0,2,1,True,0,0,0,4,Poor
+15,11,1,tables/page_0011_table_001.csv,3,2,1,50.0,2,1,True,0,0,0,4,Poor
+16,12,1,tables/page_0012_table_001.csv,3,2,1,50.0,2,1,True,0,0,0,4,Poor
+17,13,1,tables/page_0013_table_001.csv,7,6,2,33.3,12,8,True,0,0,0,5,Poor

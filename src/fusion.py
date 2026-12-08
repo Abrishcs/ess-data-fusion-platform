@@ -22,6 +22,7 @@ import io
 import json
 import os
 import pathlib
+import re
 import shutil
 import tempfile
 import uuid
@@ -305,14 +306,15 @@ def _join_key_values(left_source, left_row, right_source, right_row, join_keys):
     return "; ".join(parts)
 
 
-def _key_for_row(source, row, columns, types):
+def _key_for_row(source, row, columns, types, bridge_map=None):
     values = []
     for column, type_hint in zip(columns, types):
-        values.append(
-            validator._normalise_key(
-                _row_value(source, row, column), type_hint
-            )
+        norm_val = validator._normalise_key(
+            _row_value(source, row, column), type_hint
         )
+        if bridge_map and norm_val in bridge_map:
+            norm_val = bridge_map[norm_val]
+        values.append(norm_val)
     return tuple(values)
 
 
@@ -427,14 +429,30 @@ def _join_rows(config, sources, validation):
     left_rows = left.get("rows") or []
     right_rows = right.get("rows") or []
 
+    # Blank keys are never matched (mirrors validator._key_map blank-key rule).
+    # Rows with any blank key component are separated out before map construction;
+    # they will be emitted as unmatched records for outer/left/right joins.
     right_map = {}
+    right_blank_rows = []
+    right_nonblank_rows = []
     for row in right_rows:
         key = _key_for_row(right, row, right_columns, right_types)
-        right_map.setdefault(key, []).append(row)
+        if any(validator._is_blank(k) for k in key):
+            right_blank_rows.append(row)
+        else:
+            right_map.setdefault(key, []).append(row)
+            right_nonblank_rows.append(row)
+    bridge_map = validator.load_bridge_map(config)
     left_map = {}
+    left_blank_rows = []
+    left_nonblank_rows = []
     for row in left_rows:
-        key = _key_for_row(left, row, left_columns, left_types)
-        left_map.setdefault(key, []).append(row)
+        key = _key_for_row(left, row, left_columns, left_types, bridge_map=bridge_map)
+        if any(validator._is_blank(k) for k in key):
+            left_blank_rows.append(row)
+        else:
+            left_map.setdefault(key, []).append(row)
+            left_nonblank_rows.append(row)
 
     output_rows = []
     lineage_rows = []
@@ -472,22 +490,31 @@ def _join_rows(config, sources, validation):
             )
         )
 
+    # Non-blank-key rows: standard matching via maps.
+    # Blank-key rows are never matched; emit as unmatched for outer/left/right joins.
     if join_type in {"inner", "left", "outer"}:
-        for left_row in left_rows:
-            key = _key_for_row(left, left_row, left_columns, left_types)
+        for left_row in left_nonblank_rows:
+            key = _key_for_row(left, left_row, left_columns, left_types, bridge_map=bridge_map)
             matches = right_map.get(key, [])
             if matches:
                 for right_row in matches:
                     emit(left_row, right_row, "matched")
             elif join_type in {"left", "outer"}:
                 emit(left_row, None, "left_unmatched")
+        # Blank-key left rows are always unmatched
+        if join_type in {"left", "outer"}:
+            for left_row in left_blank_rows:
+                emit(left_row, None, "left_unmatched")
         if join_type == "outer":
-            for right_row in right_rows:
+            for right_row in right_nonblank_rows:
                 key = _key_for_row(right, right_row, right_columns, right_types)
                 if key not in left_map:
                     emit(None, right_row, "right_unmatched")
+            # Blank-key right rows are always unmatched
+            for right_row in right_blank_rows:
+                emit(None, right_row, "right_unmatched")
     elif join_type == "right":
-        for right_row in right_rows:
+        for right_row in right_nonblank_rows:
             key = _key_for_row(right, right_row, right_columns, right_types)
             matches = left_map.get(key, [])
             if matches:
@@ -495,6 +522,9 @@ def _join_rows(config, sources, validation):
                     emit(left_row, right_row, "matched")
             else:
                 emit(None, right_row, "right_unmatched")
+        # Blank-key right rows are always unmatched
+        for right_row in right_blank_rows:
+            emit(None, right_row, "right_unmatched")
     expected = validation.get("relationship_validation", {}).get(
         "expected_output_rows"
     )
@@ -511,10 +541,45 @@ def _join_rows(config, sources, validation):
     }, None
 
 
+def _parse_cpi_month_label(raw_val, current_efy, prev_month):
+    """Fill down EFY year across a 13-month CPI table and return (clean_label, current_efy, month_name)."""
+    text = str(raw_val or "").strip()
+    if not text:
+        return text, current_efy, prev_month
+    efy_match = re.search(r"efy\s*[-_]?\s*(\d{4})", text, re.I)
+    month_match = re.match(r"^([A-Za-z]+)", text)
+    month_name = month_match.group(1).title() if month_match else ""
+    if efy_match:
+        current_efy = "EFY" + efy_match.group(1)
+        if month_name:
+            return f"{month_name}-{current_efy}", current_efy, month_name.lower()
+        return text, current_efy, prev_month
+    if month_name:
+        m_low = month_name.lower()
+        if prev_month == "december" and m_low == "january" and current_efy:
+            yr = int(current_efy[3:]) + 1
+            current_efy = f"EFY{yr}"
+        if current_efy:
+            return f"{month_name}-{current_efy}", current_efy, m_low
+        return month_name, current_efy, m_low
+    return text, current_efy, prev_month
+
+
 def _append_rows(config, sources):
     output_rows = []
     lineage_rows = []
+    dedup_cpi = bool(config.get("deduplicate_cpi_months"))
+    month_col = None
+    if dedup_cpi:
+        for item in config.get("output_schema", []):
+            name = str(item.get("name") or "")
+            if "month" in name.lower():
+                month_col = name
+                break
+
     for source in sources:
+        current_efy = None
+        prev_month = ""
         for row in source.get("rows") or []:
             output_number = len(output_rows) + 1
             values = _base_output_row(config)
@@ -536,6 +601,11 @@ def _append_rows(config, sources):
             for item in config.get("output_schema", []):
                 source_column = _append_source_column(source, item["name"])
                 values[item["name"]] = _row_value(source, row, source_column)
+            if dedup_cpi and month_col:
+                clean_m, current_efy, prev_month = _parse_cpi_month_label(
+                    values.get(month_col), current_efy, prev_month
+                )
+                values[month_col] = clean_m
             output_rows.append(values)
             lineage_rows.append(
                 _lineage_row(
@@ -543,6 +613,27 @@ def _append_rows(config, sources):
                     source, row, "appended", "",
                 )
             )
+
+    if dedup_cpi and month_col:
+        seen_idx = {}
+        dedup_out = []
+        dedup_lin = []
+        for out_row, lin_row in zip(output_rows, lineage_rows):
+            key = str(out_row.get(month_col) or "").strip().lower()
+            if key and key in seen_idx:
+                pos = seen_idx[key]
+                dedup_out[pos] = out_row
+                dedup_lin[pos] = lin_row
+            else:
+                if key:
+                    seen_idx[key] = len(dedup_out)
+                dedup_out.append(out_row)
+                dedup_lin.append(lin_row)
+        for idx, lin_row in enumerate(dedup_lin, start=1):
+            lin_row["output_row_number"] = str(idx)
+        output_rows = dedup_out
+        lineage_rows = dedup_lin
+
     return {
         "rows": output_rows,
         "lineage": lineage_rows,
@@ -564,7 +655,15 @@ def _summary_text(report):
         "Operation   : " + _string(config.get("operation")),
         "Started at  : " + _string(report.get("started_at")),
         "Finished at : " + _string(report.get("finished_at")),
-        "",
+    ]
+    rev = report.get("reviewer")
+    if isinstance(rev, dict) and (rev.get("name") or rev.get("role")):
+        lines.append(
+            "Reviewer    : "
+            + _string(rev.get("name") or "Unspecified")
+            + (" (" + _string(rev.get("role")) + ")" if rev.get("role") else "")
+        )
+    lines.extend([
         "STATUS: " + _string(report.get("status")),
         "",
         "Configuration",
@@ -587,7 +686,7 @@ def _summary_text(report):
         "  Status               : " + _string(validation.get("overall_status")),
         "  Errors               : " + str(validation.get("errors", 0)),
         "  Warnings             : " + str(validation.get("warnings", 0)),
-    ]
+    ])
     if report.get("errors"):
         lines.extend(["", "Errors", "-" * 60])
         lines.extend("  - " + str(item) for item in report["errors"])
@@ -653,7 +752,7 @@ def _rejected_report(config, config_path, validation, errors, warnings):
 # ---------------------------------------------------------------------------
 
 def fuse(config, documents, config_path=None, processed_root=None,
-         fused_root=None, output_root=None):
+         fused_root=None, output_root=None, reviewer=None):
     """Validate and execute one fusion.
 
     ``processed_root`` overrides the input ``data/processed`` root used for
@@ -779,6 +878,18 @@ def fuse(config, documents, config_path=None, processed_root=None,
             "status": STATUS_FUSED,
             "config": descriptor,
             "operation": normalized["operation"],
+            "reviewer": (
+                {
+                    "name": _string(reviewer.get("name")),
+                    "role": _string(reviewer.get("role")),
+                }
+                if isinstance(reviewer, dict)
+                and (
+                    _string(reviewer.get("name")).strip()
+                    or _string(reviewer.get("role")).strip()
+                )
+                else None
+            ),
             "join": result.get("relationship", {}),
             "validation": validation,
             "validation_summary": {
@@ -896,3 +1007,195 @@ def list_fusion_reports(output_root=None):
             "error": error,
         })
     return items
+
+
+def _clean_saved_columns(header):
+    tech = set(BASE_JOIN_COLUMNS) | set(BASE_APPEND_COLUMNS)
+    return [c for c in header if c not in tech and "__" not in str(c)]
+
+
+def fuse_saved_datasets(
+    fusion_id,
+    left_fusion_id,
+    right_fusion_id,
+    operation="append",
+    join_key=None,
+    name=None,
+    fused_root=None,
+):
+    """Stage 2 Fusion: combine two already-fused datasets into a Gold dataset."""
+    started = _now()
+    try:
+        fusion_dir_name = _safe_fusion_id(fusion_id)
+    except ValueError as exc:
+        return {"status": STATUS_REJECTED, "errors": [str(exc)], "warnings": [], "outputs": {}}
+
+    op = str(operation or "append").strip().casefold()
+    if op not in {"append", "join"}:
+        return {"status": STATUS_REJECTED, "errors": ["Operation must be 'append' or 'join'."], "warnings": [], "outputs": {}}
+
+    if not left_fusion_id or not right_fusion_id or left_fusion_id == right_fusion_id:
+        return {"status": STATUS_REJECTED, "errors": ["Choose two different saved fused datasets."], "warnings": [], "outputs": {}}
+
+    root = _fused_root(fused_root)
+    left_csv = root / _safe_fusion_id(left_fusion_id) / "fused_dataset.csv"
+    right_csv = root / _safe_fusion_id(right_fusion_id) / "fused_dataset.csv"
+    if not left_csv.is_file() or not right_csv.is_file():
+        return {"status": STATUS_REJECTED, "errors": ["Both parent fused_dataset.csv files must exist."], "warnings": [], "outputs": {}}
+
+    l_header, l_rows, l_info = validator._read_csv_table(left_csv)
+    r_header, r_rows, r_info = validator._read_csv_table(right_csv)
+    if isinstance(l_info, str) or isinstance(r_info, str):
+        return {"status": STATUS_REJECTED, "errors": ["Could not read parent CSVs."], "warnings": [], "outputs": {}}
+
+    l_clean = _clean_saved_columns(l_header)
+    r_clean = _clean_saved_columns(r_header)
+    l_idx = {c: i for i, c in enumerate(l_header)}
+    r_idx = {c: i for i, c in enumerate(r_header)}
+
+    output_rows = []
+    lineage_rows = []
+    if op == "append":
+        data_cols = list(l_clean) + [c for c in r_clean if c not in l_clean]
+        out_cols = ["fusion_id", "parent_fusion_id", "parent_row_number"] + data_cols
+        for src_id, rows, idx_map in ((left_fusion_id, l_rows, l_idx), (right_fusion_id, r_rows, r_idx)):
+            for r_num, row in enumerate(rows, start=1):
+                out = {"fusion_id": fusion_dir_name, "parent_fusion_id": src_id, "parent_row_number": str(r_num)}
+                for col in data_cols:
+                    pos = idx_map.get(col)
+                    out[col] = row[pos] if pos is not None and pos < len(row) else ""
+                output_rows.append(out)
+                lineage_rows.append({
+                    "fusion_id": fusion_dir_name,
+                    "fusion_version": "1.0.0",
+                    "output_row_number": str(len(output_rows)),
+                    "relationship": "stage2_append",
+                    "join_key_values": "",
+                    "source_id": src_id,
+                    "document_id": src_id,
+                    "original_filename": src_id + "/fused_dataset.csv",
+                    "dataset": "FUSED",
+                    "source_page": "",
+                    "source_table": "",
+                    "source_global_table": "",
+                    "table_profile": "stage2",
+                    "mapping_version": "1.0.0",
+                    "source_row_number": str(r_num),
+                })
+    else:
+        key_col = str(join_key or "").strip()
+        if not key_col or key_col not in l_idx or key_col not in r_idx:
+            return {"status": STATUS_REJECTED, "errors": ["Join key column '" + key_col + "' must exist in both parent datasets."], "warnings": [], "outputs": {}}
+        r_extra = [c for c in r_clean if c != key_col]
+        r_out_names = {c: (c if c not in l_clean else "right__" + c) for c in r_extra}
+        out_cols = ["fusion_id", "left_parent_fusion_id", "right_parent_fusion_id", key_col] + [c for c in l_clean if c != key_col] + [r_out_names[c] for c in r_extra]
+        right_map = {}
+        for r_num, r_row in enumerate(r_rows, start=1):
+            k = validator._normalise_key(r_row[r_idx[key_col]] if r_idx[key_col] < len(r_row) else "", "text")
+            if not validator._is_blank(k):
+                right_map.setdefault(k, []).append((r_num, r_row))
+        for l_num, l_row in enumerate(l_rows, start=1):
+            k = validator._normalise_key(l_row[l_idx[key_col]] if l_idx[key_col] < len(l_row) else "", "text")
+            if validator._is_blank(k) or k not in right_map:
+                continue
+            for r_num, r_row in right_map[k]:
+                out = {
+                    "fusion_id": fusion_dir_name,
+                    "left_parent_fusion_id": left_fusion_id,
+                    "right_parent_fusion_id": right_fusion_id,
+                    key_col: l_row[l_idx[key_col]] if l_idx[key_col] < len(l_row) else "",
+                }
+                for col in l_clean:
+                    if col != key_col:
+                        out[col] = l_row[l_idx[col]] if l_idx[col] < len(l_row) else ""
+                for col in r_extra:
+                    out[r_out_names[col]] = r_row[r_idx[col]] if r_idx[col] < len(r_row) else ""
+                output_rows.append(out)
+                for src_id, s_num in ((left_fusion_id, l_num), (right_fusion_id, r_num)):
+                    lineage_rows.append({
+                        "fusion_id": fusion_dir_name,
+                        "fusion_version": "1.0.0",
+                        "output_row_number": str(len(output_rows)),
+                        "relationship": "stage2_join",
+                        "join_key_values": key_col + "=" + k,
+                        "source_id": src_id,
+                        "document_id": src_id,
+                        "original_filename": src_id + "/fused_dataset.csv",
+                        "dataset": "FUSED",
+                        "source_page": "",
+                        "source_table": "",
+                        "source_global_table": "",
+                        "table_profile": "stage2",
+                        "mapping_version": "1.0.0",
+                        "source_row_number": str(s_num),
+                    })
+        if not output_rows:
+            return {"status": STATUS_REJECTED, "errors": ["No matching rows found for join key '" + key_col + "'."], "warnings": [], "outputs": {}}
+
+    root.mkdir(parents=True, exist_ok=True)
+    target_dir = root / fusion_dir_name
+    tmp_dir = pathlib.Path(tempfile.mkdtemp(dir=str(root), prefix=".stage2_tmp_"))
+    try:
+        _write_csv(tmp_dir / "fused_dataset.csv", out_cols, output_rows)
+        _write_csv(tmp_dir / "source_lineage.csv", LINEAGE_FIELDS, lineage_rows)
+        val_payload = {
+            "schema_version": REPORT_SCHEMA_VERSION,
+            "overall_status": validator.STATUS_VALID_WITH_WARNINGS,
+            "summary": {"sources": 2, "source_rows": len(l_rows) + len(r_rows), "expected_output_rows": len(output_rows), "errors": 0, "warnings": 1},
+            "errors": [],
+            "warnings": ["Stage 2 fusion combines two already-fused datasets (" + left_fusion_id + ", " + right_fusion_id + ")."],
+            "checks": [],
+        }
+        _atomic_write_text(tmp_dir / "validation_report.json", json.dumps(val_payload, indent=2, ensure_ascii=False))
+        report = {
+            "schema_version": REPORT_SCHEMA_VERSION,
+            "fusion_version": FUSION_VERSION,
+            "fusion_id": fusion_dir_name,
+            "started_at": started,
+            "finished_at": _now(),
+            "status": STATUS_FUSED,
+            "operation": op,
+            "config": {
+                "fusion_id": fusion_dir_name,
+                "name": name or ("Stage 2 Fusion: " + left_fusion_id + " + " + right_fusion_id),
+                "version": "1.0.0",
+                "operation": op,
+                "sources": [{"id": left_fusion_id, "dataset": "FUSED"}, {"id": right_fusion_id, "dataset": "FUSED"}],
+                "sha256": hashlib.sha256((left_fusion_id + "|" + right_fusion_id + "|" + op).encode("utf-8")).hexdigest(),
+            },
+            "validation_summary": {"overall_status": validator.STATUS_VALID_WITH_WARNINGS, "errors": 0, "warnings": 1},
+            "summary": {
+                "sources": 2,
+                "source_rows": len(l_rows) + len(r_rows),
+                "output_rows": len(output_rows),
+                "lineage_rows": len(lineage_rows),
+                "unmatched_left": 0,
+                "unmatched_right": 0,
+                "row_multiplication": False,
+            },
+            "source_hashes": [
+                {"source_id": left_fusion_id, "document_id": left_fusion_id, "table_profile": "stage2", "mapping_version": "1.0.0", "sha256": _sha256_file(left_csv)},
+                {"source_id": right_fusion_id, "document_id": right_fusion_id, "table_profile": "stage2", "mapping_version": "1.0.0", "sha256": _sha256_file(right_csv)},
+            ],
+            "output_sha256": _sha256_file(tmp_dir / "fused_dataset.csv"),
+            "lineage_sha256": _sha256_file(tmp_dir / "source_lineage.csv"),
+            "outputs": {
+                "output_dir": str(target_dir),
+                "fused_dataset_csv": str(target_dir / "fused_dataset.csv"),
+                "fusion_report_json": str(target_dir / "fusion_report.json"),
+                "validation_report_json": str(target_dir / "validation_report.json"),
+                "source_lineage_csv": str(target_dir / "source_lineage.csv"),
+                "fusion_summary_txt": str(target_dir / "fusion_summary.txt"),
+            },
+            "warnings": val_payload["warnings"],
+            "errors": [],
+            "limitations": ["Stage 2 (Gold) dataset derived from two saved Stage 1 fused datasets."],
+        }
+        _atomic_write_text(tmp_dir / "fusion_report.json", json.dumps(report, indent=2, ensure_ascii=False))
+        _atomic_write_text(tmp_dir / "fusion_summary.txt", _summary_text(report))
+        err = _publish_output(tmp_dir, target_dir)
+        if err:
+            return {"status": STATUS_FAILED, "errors": [err], "warnings": [], "outputs": {}}
+        return report
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)

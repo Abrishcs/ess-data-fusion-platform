@@ -4,12 +4,23 @@ Fusion is **configuration-driven**. The engine never guesses a join key from
 matching column names, and it never joins CPI and AgSS without a documented
 cross-dataset bridge.
 
-There is currently **no active fusion configuration in this directory**.
-The real March EFY2017 CPI publication has harmonized tables, but AgSS has no
-verified extraction or documented classification/unit/geography/period bridge.
-The March CPI harmonized tables also contain month-only rows with blank
-`period_label`/`calendar` keys. A period-based real fusion would therefore fail
-missing-key and unmatched-record checks, so a real fusion is not authorized.
+A same-dataset CPI append configuration is present:
+`CPI_12m_overall_mar_nov_efy2017.json`. It appends the harmonized
+`cpi_12m_overall` table from the March and November EFY2017 CPI reports.
+It is available for validation and reviewer authorization; it does not join
+CPI to AgSS.
+
+There is still **no CPI-AgSS fusion configuration**. AgSS now has a separate
+normalized-core harmonized output, but its official raw quality is **Poor**,
+so the validator rejects it as a fusion source. No documented CPI-AgSS
+classification/unit/geography/period bridge exists. The normalized core
+completeness measure (97.28%) is separate and does not override the official
+quality verdict for fusion. The CPI harmonized tables also contain month-only
+rows with blank `period_label`/`calendar` keys. The CPI append configuration
+does not use period keys; it preserves the printed month label in
+`source_month` and leaves the standardized period blank. A period-based join
+would still fail missing-key and unmatched-record checks, so no CPI-AgSS
+fusion is authorized.
 
 The Approval screen stays locked until a configuration in this directory
 validates successfully and a reviewer explicitly authorizes it.

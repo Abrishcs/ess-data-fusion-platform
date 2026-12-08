@@ -1,0 +1,53 @@
+﻿1,2,3,,4,,,,5,6,7
+"Household
+ID","Name of Household
+Head","Is there
+Agricultural
+Holder in
+The
+Household?
+Yes = 1
+No = 2",,"Agricultural
+Holder
+ID
+(Within the
+Household)",,,,Holder’s Name,"Agricultural
+Household
+ID
+(If code 1 is
+filled in col. 3)","Selection
+Order
+(For
+sampled
+HHs)"
+,,,code,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,

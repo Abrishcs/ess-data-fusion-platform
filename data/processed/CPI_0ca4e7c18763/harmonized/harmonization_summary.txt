@@ -1,0 +1,135 @@
+ESS Data Harmonization Report
+============================================================
+Document ID : CPI_0ca4e7c18763
+Filename    : CPI_2026-01_consumer-price-index-january-2026.pdf
+Dataset     : CPI
+Table source: raw_extraction
+Started at  : 2026-12-08T05:54:55.196225+00:00
+Finished at : 2026-12-08T05:54:55.218727+00:00
+Extraction  : completed_with_warnings
+
+OVERALL STATUS: Harmonized with Review Items
+
+Mapping configuration
+----------------------------------------
+  Name            : CPI harmonization mapping
+  Version         : 1.0.0
+  Mapping version : 1.0.0
+  Dataset         : CPI
+  Path            : C:\Users\Administrator\Documents\Main Folder\ESS\New folder\config\harmonization\CPI.json
+  SHA-256         : 22dad135bc19f3bdcb9e56b2e04df668334b45fd53dc6da0ce6ac31d139582a2
+
+Harmonization counts
+----------------------------------------
+  Tables in source        : 17
+  Tables matched          : 2
+  Tables harmonized       : 2
+  Tables skipped          : 15
+  Data rows processed     : 26
+  Target cells            : 65
+  Successfully mapped     : 39
+  Unmatched values        : 26
+  Missing source cells    : 0
+  Non-numeric values      : 0
+  Cells needing review    : 26
+  Values changed          : 4
+  Rows with unmatched     : 26
+  Rows needing review     : 26
+
+Harmonized tables
+----------------------------------------
+  Table 7 (page 5, table 2) → Harmonized with Review Items  | profile: cpi_month_to_month  | rows: 13  | mapped cells: 13  | unmatched: 13  | review cells: 13
+  Table 10 (page 7, table 2) → Harmonized with Review Items  | profile: cpi_12m_overall  | rows: 13  | mapped cells: 26  | unmatched: 13  | review cells: 13
+
+Skipped / unmatched tables
+----------------------------------------
+  Table 1 (page 1, table 1) [no_mapping_profile] No configured table profile matched this header. cpi_month_to_month: The configured source columns were not all found. | cpi_12m_overall: The configured source columns were not all found. | cpi_12m_food_nonfood: The configured source columns were not all found. | cpi_item_inflation: The configured source columns were not all found.
+  Table 2 (page 2, table 1) [no_mapping_profile] No configured table profile matched this header. cpi_month_to_month: The configured source columns were not all found. | cpi_12m_overall: The configured source columns were not all found. | cpi_12m_food_nonfood: The configured source columns were not all found. | cpi_item_inflation: The configured source columns were not all found.
+  Table 3 (page 3, table 1) [no_mapping_profile] No configured table profile matched this header. cpi_month_to_month: The configured source columns were not all found. | cpi_12m_overall: The configured source columns were not all found. | cpi_12m_food_nonfood: The configured source columns were not all found. | cpi_item_inflation: The configured source columns were not all found.
+  Table 4 (page 4, table 1) [no_mapping_profile] No configured table profile matched this header. cpi_month_to_month: The configured source columns were not all found. | cpi_12m_overall: The configured source columns were not all found. | cpi_12m_food_nonfood: The configured source columns were not all found. | cpi_item_inflation: The configured source columns were not all found.
+  Table 5 (page 4, table 2) [no_mapping_profile] No configured table profile matched this header. cpi_month_to_month: The configured source columns were not all found. | cpi_12m_overall: The configured source columns were not all found. | cpi_12m_food_nonfood: The configured source columns were not all found. | cpi_item_inflation: The configured source columns were not all found.
+  Table 6 (page 5, table 1) [no_mapping_profile] No configured table profile matched this header. cpi_month_to_month: The configured source columns were not all found. | cpi_12m_overall: The configured source columns were not all found. | cpi_12m_food_nonfood: The configured source columns were not all found. | cpi_item_inflation: The configured source columns were not all found.
+  Table 8 (page 6, table 1) [no_mapping_profile] No configured table profile matched this header. cpi_month_to_month: The configured source columns were not all found. | cpi_12m_overall: The configured source columns were not all found. | cpi_12m_food_nonfood: The configured source columns were not all found. | cpi_item_inflation: The configured source columns were not all found.
+  Table 9 (page 7, table 1) [no_mapping_profile] No configured table profile matched this header. cpi_month_to_month: The configured source columns were not all found. | cpi_12m_overall: The configured source columns were not all found. | cpi_12m_food_nonfood: The configured source columns were not all found. | cpi_item_inflation: The configured source columns were not all found.
+  Table 11 (page 8, table 1) [no_mapping_profile] No configured table profile matched this header. cpi_month_to_month: The configured source columns were not all found. | cpi_12m_overall: The configured source columns were not all found. | cpi_12m_food_nonfood: The configured source columns were not all found. | cpi_item_inflation: The configured source columns were not all found.
+  Table 12 (page 8, table 2) [no_mapping_profile] No configured table profile matched this header. cpi_month_to_month: The configured source columns were not all found. | cpi_12m_overall: The configured source columns were not all found. | cpi_12m_food_nonfood: The configured source columns were not all found. | cpi_item_inflation: The configured source columns were not all found.
+  Table 13 (page 9, table 1) [no_mapping_profile] No configured table profile matched this header. cpi_month_to_month: The configured source columns were not all found. | cpi_12m_overall: The configured source columns were not all found. | cpi_12m_food_nonfood: The configured source columns were not all found. | cpi_item_inflation: The configured source columns were not all found.
+  Table 14 (page 10, table 1) [no_mapping_profile] No configured table profile matched this header. cpi_month_to_month: The configured source columns were not all found. | cpi_12m_overall: The configured source columns were not all found. | cpi_12m_food_nonfood: The configured source columns were not all found. | cpi_item_inflation: The configured source columns were not all found.
+  Table 15 (page 11, table 1) [no_mapping_profile] No configured table profile matched this header. cpi_month_to_month: The configured source columns were not all found. | cpi_12m_overall: The configured source columns were not all found. | cpi_12m_food_nonfood: The configured source columns were not all found. | cpi_item_inflation: The configured source columns were not all found.
+  Table 16 (page 12, table 1) [no_mapping_profile] No configured table profile matched this header. cpi_month_to_month: The configured source columns were not all found. | cpi_12m_overall: The configured source columns were not all found. | cpi_12m_food_nonfood: The configured source columns were not all found. | cpi_item_inflation: The configured source columns were not all found.
+  Table 17 (page 13, table 1) [no_mapping_profile] No configured table profile matched this header. cpi_month_to_month: The configured source columns were not all found. | cpi_12m_overall: The configured source columns were not all found. | cpi_12m_food_nonfood: The configured source columns were not all found. | cpi_item_inflation: The configured source columns were not all found.
+
+Unmatched values (first 20)
+----------------------------------------
+  page 5, table 2, row 1, target period_label: 'January-EFY 2017' — period_unmatched
+  page 5, table 2, row 2, target period_label: 'February' — period_year_not_explicit
+  page 5, table 2, row 3, target period_label: 'March' — period_year_not_explicit
+  page 5, table 2, row 4, target period_label: 'April' — period_year_not_explicit
+  page 5, table 2, row 5, target period_label: 'May' — period_year_not_explicit
+  page 5, table 2, row 6, target period_label: 'June' — period_year_not_explicit
+  page 5, table 2, row 7, target period_label: 'July' — period_year_not_explicit
+  page 5, table 2, row 8, target period_label: 'August' — period_year_not_explicit
+  page 5, table 2, row 9, target period_label: 'September' — period_year_not_explicit
+  page 5, table 2, row 10, target period_label: 'October' — period_year_not_explicit
+  page 5, table 2, row 11, target period_label: 'November' — period_year_not_explicit
+  page 5, table 2, row 12, target period_label: 'December' — period_year_not_explicit
+  page 5, table 2, row 13, target period_label: 'January-EFY 2018' — period_unmatched
+  page 7, table 2, row 1, target period_label: 'January-EFY2017' — period_unmatched
+  page 7, table 2, row 2, target period_label: 'February' — period_year_not_explicit
+  page 7, table 2, row 3, target period_label: 'March' — period_year_not_explicit
+  page 7, table 2, row 4, target period_label: 'April' — period_year_not_explicit
+  page 7, table 2, row 5, target period_label: 'May' — period_year_not_explicit
+  page 7, table 2, row 6, target period_label: 'June' — period_year_not_explicit
+  page 7, table 2, row 7, target period_label: 'July' — period_year_not_explicit
+  ... and 6 more (see harmonization_report.json / mapping_log.csv).
+
+Warnings (first 20)
+----------------------------------------
+  Extraction completed with 14 warning(s); the original warning text is listed in 'extraction_warnings'.
+  Table 1 was not harmonized: No configured table profile matched this header. cpi_month_to_month: The configured source columns were not all found. | cpi_12m_overall: The configured source columns were not all found. | cpi_12m_food_nonfood: The configured source columns were not all found. | cpi_item_inflation: The configured source columns were not all found.
+  Table 2 was not harmonized: No configured table profile matched this header. cpi_month_to_month: The configured source columns were not all found. | cpi_12m_overall: The configured source columns were not all found. | cpi_12m_food_nonfood: The configured source columns were not all found. | cpi_item_inflation: The configured source columns were not all found.
+  Table 3 was not harmonized: No configured table profile matched this header. cpi_month_to_month: The configured source columns were not all found. | cpi_12m_overall: The configured source columns were not all found. | cpi_12m_food_nonfood: The configured source columns were not all found. | cpi_item_inflation: The configured source columns were not all found.
+  Table 4 was not harmonized: No configured table profile matched this header. cpi_month_to_month: The configured source columns were not all found. | cpi_12m_overall: The configured source columns were not all found. | cpi_12m_food_nonfood: The configured source columns were not all found. | cpi_item_inflation: The configured source columns were not all found.
+  Table 5 was not harmonized: No configured table profile matched this header. cpi_month_to_month: The configured source columns were not all found. | cpi_12m_overall: The configured source columns were not all found. | cpi_12m_food_nonfood: The configured source columns were not all found. | cpi_item_inflation: The configured source columns were not all found.
+  Table 6 was not harmonized: No configured table profile matched this header. cpi_month_to_month: The configured source columns were not all found. | cpi_12m_overall: The configured source columns were not all found. | cpi_12m_food_nonfood: The configured source columns were not all found. | cpi_item_inflation: The configured source columns were not all found.
+  Table 8 was not harmonized: No configured table profile matched this header. cpi_month_to_month: The configured source columns were not all found. | cpi_12m_overall: The configured source columns were not all found. | cpi_12m_food_nonfood: The configured source columns were not all found. | cpi_item_inflation: The configured source columns were not all found.
+  Table 9 was not harmonized: No configured table profile matched this header. cpi_month_to_month: The configured source columns were not all found. | cpi_12m_overall: The configured source columns were not all found. | cpi_12m_food_nonfood: The configured source columns were not all found. | cpi_item_inflation: The configured source columns were not all found.
+  Table 11 was not harmonized: No configured table profile matched this header. cpi_month_to_month: The configured source columns were not all found. | cpi_12m_overall: The configured source columns were not all found. | cpi_12m_food_nonfood: The configured source columns were not all found. | cpi_item_inflation: The configured source columns were not all found.
+  Table 12 was not harmonized: No configured table profile matched this header. cpi_month_to_month: The configured source columns were not all found. | cpi_12m_overall: The configured source columns were not all found. | cpi_12m_food_nonfood: The configured source columns were not all found. | cpi_item_inflation: The configured source columns were not all found.
+  Table 13 was not harmonized: No configured table profile matched this header. cpi_month_to_month: The configured source columns were not all found. | cpi_12m_overall: The configured source columns were not all found. | cpi_12m_food_nonfood: The configured source columns were not all found. | cpi_item_inflation: The configured source columns were not all found.
+  Table 14 was not harmonized: No configured table profile matched this header. cpi_month_to_month: The configured source columns were not all found. | cpi_12m_overall: The configured source columns were not all found. | cpi_12m_food_nonfood: The configured source columns were not all found. | cpi_item_inflation: The configured source columns were not all found.
+  Table 15 was not harmonized: No configured table profile matched this header. cpi_month_to_month: The configured source columns were not all found. | cpi_12m_overall: The configured source columns were not all found. | cpi_12m_food_nonfood: The configured source columns were not all found. | cpi_item_inflation: The configured source columns were not all found.
+  Table 16 was not harmonized: No configured table profile matched this header. cpi_month_to_month: The configured source columns were not all found. | cpi_12m_overall: The configured source columns were not all found. | cpi_12m_food_nonfood: The configured source columns were not all found. | cpi_item_inflation: The configured source columns were not all found.
+  Table 17 was not harmonized: No configured table profile matched this header. cpi_month_to_month: The configured source columns were not all found. | cpi_12m_overall: The configured source columns were not all found. | cpi_12m_food_nonfood: The configured source columns were not all found. | cpi_item_inflation: The configured source columns were not all found.
+
+Quality assessment linkage
+----------------------------------------
+  Available : True
+  Status    : Needs Review
+  Report    : C:\Users\Administrator\Documents\Main Folder\ESS\New folder\data\processed\CPI_0ca4e7c18763\quality\quality_report.json
+
+Limitations
+----------------------------------------
+  - CPI and AgSS are harmonized separately. No cross-dataset join, forced common schema, or commodity equivalence is performed.
+  - No CPI–AgSS classification bridge is included or applied. Records remain unmatched where no documented bridge exists.
+  - No calendar conversion is performed. Period standardization is limited to explicitly configured labels; years are never inferred.
+  - Unit conversion is limited to numerical factors declared in the mapping configuration. No unit is assumed.
+  - Harmonization preserves extracted source values but does not modify the original PDFs, extraction CSVs, extraction metadata or quality reports.
+  - A mapping configuration may explicitly use a separately published normalized core-table set. This does not replace or alter the official raw quality report.
+  - Harmonized output is not a fused dataset and does not authorize fusion.
+  - Month-only period labels are deliberately left unmatched because the year is not explicit in the extracted row. No year or sequence is inferred.
+  - CPI item labels that are truncated or malformed in the extracted text (for example 'Major Food and Non-Alcoholic Bever- ge components', 'read and Cereals', 'estaurants and Hotels', 'Housing, Water, Electricity, Gas and Other uels' and 'urnishings, Household Equipment and outine Maintenance of the House') are deliberately left unmatched rather than repaired by guessing.
+  - Only tables whose headers match a configured profile are harmonized. Prose blocks and malformed tables remain unmatched and are reported.
+  - No CPI-AgSS join, commodity equivalence, calendar conversion or final data fusion is performed.
+
+Output files
+----------------------------------------
+  output_dir : C:\Users\Administrator\Documents\Main Folder\ESS\New folder\data\processed\CPI_0ca4e7c18763\harmonized
+  harmonized_tables_dir : C:\Users\Administrator\Documents\Main Folder\ESS\New folder\data\processed\CPI_0ca4e7c18763\harmonized\harmonized_tables
+  harmonization_report_json : C:\Users\Administrator\Documents\Main Folder\ESS\New folder\data\processed\CPI_0ca4e7c18763\harmonized\harmonization_report.json
+  mapping_log_csv : C:\Users\Administrator\Documents\Main Folder\ESS\New folder\data\processed\CPI_0ca4e7c18763\harmonized\mapping_log.csv
+  harmonization_summary_txt : C:\Users\Administrator\Documents\Main Folder\ESS\New folder\data\processed\CPI_0ca4e7c18763\harmonized\harmonization_summary.txt
+
+NOTE: Original extraction files, quality reports and PDFs are not modified.
+NOTE: No CPI–AgSS join, forced common schema or commodity equivalence is performed.
+NOTE: Unmatched values remain unmatched; they are not guessed.

@@ -284,7 +284,24 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual(report["summary"]["unmatched_left"], 1)
         self.assertEqual(report["summary"]["unmatched_right"], 1)
 
-    def test_blank_join_keys_are_never_matched(self):\n        left_rows = default_rows()\n        right_rows = default_rows()\n        for row in left_rows + right_rows:\n            row[\"period_label\"] = \"\"\n        _, _, config = self.pair(left_rows=left_rows, right_rows=right_rows)\n        for source in config[\"sources\"]:\n            source.pop(\"period_column\", None)\n        report = self.validate(config)\n        self.assertEqual(report[\"overall_status\"], validator.STATUS_INVALID)\n        self.assertTrue(any(\"Blank keys are never matched\" in item for item in report[\"errors\"]))\n        relationship = report[\"relationship_validation\"]\n        self.assertEqual(relationship[\"matched_keys\"], 0)\n        self.assertEqual(relationship[\"expected_output_rows\"], 0)\n        self.assertEqual(relationship[\"blank_key_rows_left\"], 2)\n        self.assertEqual(relationship[\"blank_key_rows_right\"], 2)\n\n    def test_no_overlapping_join_keys_is_error(self):
+    def test_blank_join_keys_are_never_matched(self):
+        left_rows = default_rows()
+        right_rows = default_rows()
+        for row in left_rows + right_rows:
+            row["period_label"] = ""
+        _, _, config = self.pair(left_rows=left_rows, right_rows=right_rows)
+        for source in config["sources"]:
+            source.pop("period_column", None)
+        report = self.validate(config)
+        self.assertEqual(report["overall_status"], validator.STATUS_INVALID)
+        self.assertTrue(any("Blank keys are never matched" in item for item in report["errors"]))
+        relationship = report["relationship_validation"]
+        self.assertEqual(relationship["matched_keys"], 0)
+        self.assertEqual(relationship["expected_output_rows"], 0)
+        self.assertEqual(relationship["blank_key_rows_left"], 2)
+        self.assertEqual(relationship["blank_key_rows_right"], 2)
+
+    def test_no_overlapping_join_keys_is_error(self):
         right_rows = [
             {"period_label": "2099-01", "calendar": "Gregorian", "value": "20", "value__unit": "percent"},
             {"period_label": "2099-02", "calendar": "Gregorian", "value": "21", "value__unit": "percent"},
@@ -507,6 +524,106 @@ class ValidatorTests(unittest.TestCase):
         normalized, errors, warnings = validator.validate_fusion_config(config)
         self.assertFalse(errors)
         self.assertTrue(any("does not prove statistical equivalence" in item for item in warnings))
+
+
+    # ------------------------------------------------------------------
+    # Edge case D1: composite multi-column join keys
+    # ------------------------------------------------------------------
+    def test_composite_multi_column_join_keys_are_validated(self):
+        """Validator correctly handles configs with two explicit join key columns."""
+        env = fixtures.SyntheticEnvironment()
+        try:
+            left_rows = [
+                {"period_label": "2020-01", "calendar": "Gregorian", "region": "AA", "value": "10", "value__unit": "percent"},
+                {"period_label": "2020-02", "calendar": "Gregorian", "region": "BB", "value": "11", "value__unit": "percent"},
+            ]
+            right_rows = [
+                {"period_label": "2020-01", "calendar": "Gregorian", "region": "AA", "value": "20", "value__unit": "percent"},
+                {"period_label": "2020-02", "calendar": "Gregorian", "region": "BB", "value": "21", "value__unit": "percent"},
+            ]
+            left = env.add_document(
+                fixtures.synthetic_doc("CPI", 10),
+                rows=left_rows,
+                data_fields=["period_label", "calendar", "region", "value", "value__unit"],
+                table_profile="composite_left",
+            )
+            right = env.add_document(
+                fixtures.synthetic_doc("CPI", 11),
+                rows=right_rows,
+                data_fields=["period_label", "calendar", "region", "value", "value__unit"],
+                table_profile="composite_right",
+            )
+            # Three-key join: period_label + calendar + region
+            config = fixtures.join_config(
+                left, right,
+                fusion_id="synthetic_composite_key_test",
+                left_profile="composite_left",
+                right_profile="composite_right",
+                include_join_keys=False,
+            )
+            config["join_keys"] = [
+                {"name": "period", "left": "period_label", "right": "period_label", "type": "period"},
+                {"name": "calendar", "left": "calendar", "right": "calendar", "type": "text"},
+                {"name": "region", "left": "region", "right": "region", "type": "text"},
+            ]
+            report = validator.validate_fusion(
+                config,
+                env.documents,
+                output_root=env.processed,
+            )
+            self.assertEqual(report["overall_status"], validator.STATUS_VALID)
+            self.assertEqual(report["relationship_validation"]["matched_keys"], 2)
+        finally:
+            env.close()
+
+    # ------------------------------------------------------------------
+    # Edge case D2: blank key regression with allow_unmatched
+    # ------------------------------------------------------------------
+    def test_blank_keys_with_allow_unmatched_produce_zero_matched_keys(self):
+        """Blank join keys are never matched even when allow_unmatched=True."""
+        left_rows = default_rows()
+        right_rows = default_rows()
+        for row in left_rows + right_rows:
+            row["period_label"] = ""
+        _, _, config = self.pair(left_rows=left_rows, right_rows=right_rows)
+        # Allow unmatched so the error is about blank keys specifically
+        config["compatibility"]["allow_unmatched"] = True
+        for source in config["sources"]:
+            source.pop("period_column", None)
+        report = self.validate(config)
+        # Blank keys = all keys are blank → zero matches → still INVALID
+        self.assertEqual(report["overall_status"], validator.STATUS_INVALID)
+        rel = report["relationship_validation"]
+        self.assertEqual(rel["matched_keys"], 0)
+        self.assertEqual(rel["blank_key_rows_left"], 2)
+        self.assertEqual(rel["blank_key_rows_right"], 2)
+
+    # ------------------------------------------------------------------
+    # Cross-survey bridge validation
+    # ------------------------------------------------------------------
+    def test_real_cross_survey_config_validation(self):
+        """Cross-survey AgSS and CPI configuration validates successfully with declared bridge."""
+        import json
+        import registry
+        config_path = pathlib.Path("config/fusion/agss_cpi_harvest_inflation_efy2014_2017.json")
+        if not config_path.is_file():
+            self.skipTest("Cross-survey configuration not found.")
+        with config_path.open("r", encoding="utf-8") as handle:
+            config = json.load(handle)
+        docs, err = registry.load_documents()
+        self.assertIsNone(err)
+        doc_ids = {d.get("id") for d in docs}
+        if not {"AgSS_88f51c4ca198", "CPI_3c38829f163b"}.issubset(doc_ids):
+            self.skipTest("Real AgSS/CPI documents are not currently registered.")
+        report = validator.validate_fusion(config, docs)
+        self.assertEqual(report["overall_status"], validator.STATUS_VALID_WITH_WARNINGS)
+        self.assertEqual(report["errors"], [])
+        self.assertTrue(len(report["warnings"]) > 0)
+        bridge_warnings = [
+            w for w in report["warnings"]
+            if "agss_crop_to_cpi_food_bridge_v1" in w
+        ]
+        self.assertTrue(len(bridge_warnings) >= 1)
 
 
 if __name__ == "__main__":

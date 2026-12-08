@@ -1,0 +1,30 @@
+﻿1,,2,,3,,,4,,5,,,,6,,7,,,,8,,9
+S.No,,"Crop name
+Code",,"No. of
+fields",,,What is your view of your productivity in this crop relative to last year’s production season (subjective measure of productivity),,,,,,,,,,,,,,"Expected
+productivity
+change in
+percent"
+,,,,,,,"Will increase =1
+No change = 2
+Will decrease = 3
+Code",,If it will increase,,,,,,If it will decrease,,,,,,
+,,,,,,,,,"Amount of
+increment in
+percent",,,,"One main reason for
+increament
+Code",,"Amount of decrease
+in percent",,,,"One main reason for the
+decrease
+Code",,
+,,,Code,,,,,Code,,,,,,Code,,,,,,Code,
+0,1,,,,,,,,,,,,,,,,,,,,
+0,2,,,,,,,,,,,,,,,,,,,,
+0,3,,,,,,,,,,,,,,,,,,,,
+0,4,,,,,,,,,,,,,,,,,,,,
+0,5,,,,,,,,,,,,,,,,,,,,
+0,6,,,,,,,,,,,,,,,,,,,,
+0,7,,,,,,,,,,,,,,,,,,,,
+0,8,,,,,,,,,,,,,,,,,,,,
+0,9,,,,,,,,,,,,,,,,,,,,
+1,0,,,,,,,,,,,,,,,,,,,,

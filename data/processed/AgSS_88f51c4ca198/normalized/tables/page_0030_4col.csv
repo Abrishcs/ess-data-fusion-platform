@@ -1,0 +1,61 @@
+﻿Region,Crop,Number of Holders,Area in Hectares,Production in Quintals,Yield (Qt/Hac)
+Amhara Region,Grain Crops,"4,728,971.00","4,586,325.72","112,528,693.08",
+Amhara Region,Cereals,"4,678,184.00","3,650,923.16","98,222,794.06",
+Amhara Region,Teff,"2,676,548.00","1,177,078.03","22,540,301.37",19.15
+Amhara Region,Barley,"1,330,868.00","286,865.38","6,464,756.41",22.54
+Amhara Region,Wheat,"1,912,305.00","689,614.06","19,220,289.70",27.87
+Amhara Region,Maize,"3,069,827.00","616,502.44","26,421,888.34",42.86
+Amhara Region,Sorghum,"1,250,480.00","576,148.05","15,291,980.53",26.54
+Amhara Region,Finger millet,"804,268.00","243,448.48","6,328,930.61",26.00
+Amhara Region,Oats/'Aja',"53,247.00","2,933.05","41,513.48",14.15
+Amhara Region,Rice,"122,502.00","58,333.65","1,912,860.49",32.79
+Amhara Region,Pulses,"2,529,577.00","666,762.97","12,078,211.28",
+Amhara Region,Faba beans,"1,399,135.00","186,562.04","3,522,049.19",18.88
+Amhara Region,Field peas,"482,812.00","68,492.50","1,013,767.04",14.80
+Amhara Region,White haricot beans,"229,109.00","44,073.85","702,239.91",15.93
+Amhara Region,Red Haricot beans,"157,734.00","30,215.05","562,328.40",18.61
+Amhara Region,Red Chick-peas,"408,384.00","67,322.38","1,293,740.18",19.22
+Amhara Region,White Chick-peas,"74,903.00","23,484.40","443,166.25",18.87
+Amhara Region,Lentils,"232,110.00","36,497.38","452,195.04",12.39
+Amhara Region,Grass peas,"454,243.00","102,391.99","2,148,226.06",20.98
+Amhara Region,Soya beans,"83,458.00","44,055.65","1,105,461.77",25.09
+Amhara Region,Fenugreek,"183,764.00","15,506.60","220,783.42",14.24
+Amhara Region,"Mung bean /""Masho""","134,279.00","37,123.15","398,169.50",10.73
+Amhara Region,Gibto,"76,293.00","11,038.01","216,084.51",19.58
+Amhara Region,Oilseeds,"909,035.00","268,639.58","2,227,687.74",
+Amhara Region,Neug,"251,038.00","48,482.99","507,207.29",10.46
+Amhara Region,Linseed,"277,928.00","19,573.39","125,876.09",6.43
+Amhara Region,Groundnuts,"68,290.00","16,201.84","322,192.48",19.89
+Amhara Region,Safflower,"48,962.00","1,569.86","13,126.33",8.36
+Amhara Region,Sesame,"198,018.00","180,138.05","1,218,528.73",6.76
+Amhara Region,Rape seed,"171,822.00","2,673.41","40,756.79",15.25
+Amhara Region,Vegetables,"1,495,987.00","71,327.65","1,612,379.76",
+Amhara Region,Lettuce,"21,894.00",*,*,*
+Amhara Region,Head Cabbage,"87,647.00",695.05,"34,346.53",49.42
+Amhara Region,Ethiopian Cabbage,"298,782.00","2,720.89","257,299.75",94.56
+Amhara Region,Tomatoes,"69,302.00",839.95,"65,483.87",77.96
+Amhara Region,Green peppers,"221,843.00","2,975.65","132,177.34",44.42
+Amhara Region,Red peppers,"940,664.00","61,482.32","1,078,172.35",17.54
+Amhara Region,Swiss chard,"39,634.00","1,486.06","44,899.95",30.21
+Amhara Region,Root Crops,"1,343,508.00","38,256.63","5,447,541.04",
+Amhara Region,Beetroot,"58,079.00",477.59,"18,451.00",38.63
+Amhara Region,Carrot,"63,583.00","1,619.58","91,458.45",56.47
+Amhara Region,Onion,"197,159.00","8,453.06","917,407.28",108.53
+Amhara Region,Potatoes,"406,345.00","16,084.77","3,696,915.80",229.84
+Amhara Region,Yam/'Boye',*,*,*,*
+Amhara Region,Garlic,"874,758.00","11,206.59","702,207.20",62.66
+Amhara Region,Taro/'Godere',-,-,-,-
+Amhara Region,Sweet potatoes,"27,288.00",402.16,"21,033.57",52.30
+Amhara Region,Fruit Crops,"591,266.00","5,309.15","403,236.93",
+Amhara Region,Avocados,"47,611.00",*,*,*
+Amhara Region,Bananas,"211,617.00","1,020.40","176,538.82",173.01
+Amhara Region,Guavas,"73,434.00",386.75,"7,314.45",18.91
+Amhara Region,Lemons,"72,083.00",201.05,"9,660.50",48.05
+Amhara Region,Mangoes,"277,175.00","2,321.70","115,239.16",49.64
+Amhara Region,Oranges,"136,363.00",692.65,"47,670.30",68.82
+Amhara Region,Papayas,"114,196.00",494.73,"46,813.72",94.62
+Amhara Region,Pineapples,*,*,*,*
+Amhara Region,Chat,"263,420.00","13,151.30","96,215.84",7.32
+Amhara Region,Coffee,"492,245.00","17,414.35","68,804.60",3.95
+Amhara Region,Hops,"1,820,924.00","23,970.84","280,344.87",11.70
+Amhara Region,Sugar Cane,"49,234.00","1,709.50","451,460.28",264.09

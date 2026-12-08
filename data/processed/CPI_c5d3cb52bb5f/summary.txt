@@ -3,12 +3,12 @@ ESS PDF EXTRACTION SUMMARY
 Document ID: CPI_c5d3cb52bb5f
 Original filename: 1.Inflation Report Nov, EFY 2017 final.pdf
 Dataset: CPI
-Reporting period: None 
+Reporting period: 2017 11
 Extraction status: completed_with_warnings
 Extractor version: 1.0
-Started: 2026-11-18 05:04:20
-Finished: 2026-11-18 05:04:24
-Duration (seconds): 4.457
+Started: 2026-11-28 20:49:45
+Finished: 2026-11-28 20:49:50
+Duration (seconds): 4.697
 
 PDF
 ------------------------------------------------------------

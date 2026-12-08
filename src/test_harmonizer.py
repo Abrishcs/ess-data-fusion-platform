@@ -377,6 +377,43 @@ class HarmonizerTestCase(unittest.TestCase):
             )
         return metadata["document"], doc_dir
 
+    def add_normalized_tables(self, document_id, tables):
+        """Write a minimal normalized core-table report beside a fixture doc."""
+        doc_dir = self.root / document_id
+        normalized_dir = doc_dir / "normalized"
+        records = []
+        for index, table in enumerate(tables, start=1):
+            rows = table["rows"]
+            csv_rel = table.get("csv", "tables/page_%04d.csv" % index)
+            _write_csv(normalized_dir / csv_rel, rows)
+            records.append({
+                "page_number": table.get("page", index),
+                "kind": table.get("kind", "core_crop_4col"),
+                "kind_label": table.get("kind_label", "Core crop table"),
+                "region": table.get("region", ""),
+                "table_title": table.get("title", ""),
+                "columns": list(rows[0]) if rows else [],
+                "row_count": max(0, len(rows) - 1),
+                "column_count": len(rows[0]) if rows else 0,
+                "csv_file": csv_rel,
+                "csv_path": str((normalized_dir / csv_rel).resolve()),
+            })
+        report = {
+            "status": "completed",
+            "generated_at": "2026-01-01T00:00:00+00:00",
+            "summary": {
+                "core_tables_normalized": len(records),
+                "core_rows": sum(item["row_count"] for item in records),
+                "core_completeness_pct": 100.0,
+            },
+            "tables": records,
+        }
+        normalized_dir.mkdir(parents=True, exist_ok=True)
+        (normalized_dir / "normalization_report.json").write_text(
+            json.dumps(report, indent=2), encoding="utf-8"
+        )
+        return report
+
     def run_synthetic(self, document_id="CPI_test", config=None, dataset="CPI"):
         doc_meta, doc_dir = self.make_document(document_id, dataset=dataset)
         config = config or _synthetic_cpi_config()
@@ -403,9 +440,20 @@ class HarmonizerTestCase(unittest.TestCase):
         self.assertEqual(agss_errors, [])
         self.assertIsNotNone(agss)
         self.assertEqual(agss["dataset"], "AgSS")
-        self.assertEqual(agss["profiles"], [])
-        self.assertTrue(any("No table profiles" in item for item in agss_warnings))
+        self.assertEqual(agss["table_source"], harmonizer.TABLE_SOURCE_NORMALIZED)
+        self.assertEqual(
+            [profile["id"] for profile in agss["profiles"]],
+            ["agss_core_4col", "agss_core_6col"],
+        )
+        self.assertEqual(agss_warnings, [])
         self.assertFalse(agss["cross_dataset_bridge"]["available"])
+
+    def test_invalid_table_source_is_rejected(self):
+        config = _synthetic_cpi_config()
+        config["table_source"] = "invented_source"
+        validated, errors, warnings = harmonizer.validate_config(config)
+        self.assertIsNone(validated)
+        self.assertTrue(any("table_source" in item for item in errors), errors)
 
     def test_duplicate_target_columns_are_rejected(self):
         config = _synthetic_cpi_config()
@@ -699,8 +747,9 @@ class HarmonizerTestCase(unittest.TestCase):
         self.assertEqual(mismatch["overall_status"], harmonizer.STATUS_NOT_HARMONIZED)
         self.assertTrue(any("does not match" in item for item in mismatch["errors"]))
 
-        # The shipped AgSS template has no verified profiles; it must leave
-        # every table unmatched rather than inventing AgSS mappings.
+        # The shipped AgSS configuration deliberately reads the separate
+        # normalized core tables. This fixture has no normalized output, so it
+        # must fail cleanly rather than falling back to the raw table.
         shipped, errors, warnings = harmonizer.load_config("AgSS")
         template_report = harmonizer.harmonize_document(
             "AgSS_sep", agss_meta, config=shipped,
@@ -708,11 +757,148 @@ class HarmonizerTestCase(unittest.TestCase):
             output_root=self.root,
         )
         self.assertEqual(template_report["overall_status"], harmonizer.STATUS_NOT_HARMONIZED)
-        self.assertTrue(template_report["skipped_tables"])
-        self.assertTrue(all(
-            item["reason_code"] == "no_mapping_profile"
-            for item in template_report["skipped_tables"]
+        self.assertEqual(template_report["table_source"], harmonizer.TABLE_SOURCE_NORMALIZED)
+        self.assertTrue(any(
+            "normalization_report.json" in item
+            for item in template_report["errors"]
         ))
+
+    # -- normalized core-table source --------------------------------------
+    def test_normalized_core_source_is_used_for_agss(self):
+        doc_meta, doc_dir = self.make_document(
+            "AgSS_norm", dataset="AgSS",
+            tables=[{
+                "page": 1, "table": 1,
+                "csv": "tables/raw_not_normalized.csv",
+                "rows": [["Raw header", "Not a normalized header"],
+                         ["raw", "row"]],
+            }],
+        )
+        self.add_normalized_tables("AgSS_norm", [
+            {
+                "page": 24,
+                "kind": "core_crop_4col",
+                "region": "Afar Region",
+                "title": "Table 6 - Area, Production and Yield",
+                "csv": "tables/page_0024_4col.csv",
+                "rows": [
+                    ["Region", "Crop", "Number of Holders",
+                     "Area in Hectares", "Production in Quintals",
+                     "Yield (Qt/Hac)"],
+                    ["Afar Region", "Maize", "6,325.00", "4,651.00",
+                     "36,041.69", "7.75"],
+                    ["Afar Region", "Barley", "*", "*", "*", "*"],
+                ],
+            },
+            {
+                "page": 115,
+                "kind": "core_crop_6col",
+                "region": "Ethiopia",
+                "title": "Table 13 - Area and Production with standard errors",
+                "csv": "tables/page_0115_6col.csv",
+                "rows": [
+                    ["Region", "Crop", "Area", "Area Standard Error",
+                     "Area CV (%)", "Production",
+                     "Production Standard Error", "Production CV (%)"],
+                    ["Ethiopia", "Maize", "2,563,201.21", "89,178.93",
+                     "3.48", "107,513,689.44", "4,584,002.03", "4.26"],
+                ],
+            },
+        ])
+        raw_csv = doc_dir / "tables" / "raw_not_normalized.csv"
+        before_raw = _file_hash(raw_csv)
+        norm_dir = doc_dir / "normalized"
+        before_norm = {
+            path.relative_to(norm_dir).as_posix(): _file_hash(path)
+            for path in norm_dir.rglob("*") if path.is_file()
+        }
+
+        config, errors, warnings = harmonizer.load_config("AgSS")
+        self.assertEqual(errors, [])
+        report = harmonizer.harmonize_document(
+            "AgSS_norm", doc_meta, config=config,
+            config_path=str(_PROJECT_ROOT / "config" / "harmonization" / "AgSS.json"),
+            output_root=self.root,
+        )
+
+        self.assertEqual(report["overall_status"], harmonizer.STATUS_REVIEW)
+        self.assertEqual(report["table_source"], harmonizer.TABLE_SOURCE_NORMALIZED)
+        self.assertEqual(report["summary"]["tables_in_source"], 2)
+        self.assertEqual(report["summary"]["tables_matched"], 2)
+        self.assertEqual(report["summary"]["tables_skipped"], 0)
+        self.assertEqual(report["summary"]["rows_processed"], 3)
+        self.assertTrue(report["source_provenance"]["report_path"].endswith(
+            "normalization_report.json"
+        ))
+        self.assertEqual(
+            [result["profile_id"] for result in report["table_results"]],
+            ["agss_core_4col", "agss_core_6col"],
+        )
+        self.assertTrue(all(
+            result["csv_file"].startswith("normalized/")
+            for result in report["table_results"]
+        ))
+
+        first_rows = _read_csv(report["table_results"][0]["harmonized_csv"])
+        self.assertEqual(len(first_rows), 2)
+        self.assertEqual(first_rows[0]["region"], "Afar Region")
+        self.assertEqual(first_rows[0]["crop"], "Maize")
+        self.assertEqual(first_rows[0]["year"], "2014")
+        self.assertEqual(first_rows[0]["period_label"], "2014 Meher")
+        self.assertEqual(first_rows[0]["calendar"], "Ethiopian")
+        self.assertEqual(first_rows[0]["table_layout"], "4_column")
+        self.assertEqual(first_rows[0]["number_of_holders"], "6325")
+        self.assertEqual(first_rows[0]["area_hectares"], "4651")
+        self.assertEqual(first_rows[0]["production_quintals"], "36041.69")
+        self.assertEqual(first_rows[0]["yield_quintals_per_hectare"], "7.75")
+        self.assertEqual(first_rows[1]["crop"], "Barley")
+        self.assertEqual(first_rows[1]["number_of_holders"], "")
+        self.assertIn("not_numeric", first_rows[1]["review_status"])
+        self.assertEqual(first_rows[1]["original::Number of Holders"], "*")
+
+        second_rows = _read_csv(report["table_results"][1]["harmonized_csv"])
+        self.assertEqual(len(second_rows), 1)
+        self.assertEqual(second_rows[0]["region"], "Ethiopia")
+        self.assertEqual(second_rows[0]["table_layout"], "6_column")
+        self.assertEqual(second_rows[0]["area_hectares"], "2563201.21")
+        self.assertEqual(second_rows[0]["area_standard_error_hectares"], "89178.93")
+        self.assertEqual(second_rows[0]["area_cv_pct"], "3.48")
+        self.assertEqual(second_rows[0]["production_quintals"], "107513689.44")
+        self.assertEqual(
+            second_rows[0]["production_standard_error_quintals"], "4584002.03"
+        )
+        self.assertEqual(second_rows[0]["production_cv_pct"], "4.26")
+
+        self.assertEqual(_file_hash(raw_csv), before_raw)
+        after_norm = {
+            path.relative_to(norm_dir).as_posix(): _file_hash(path)
+            for path in norm_dir.rglob("*") if path.is_file()
+        }
+        self.assertEqual(after_norm, before_norm)
+
+    def test_missing_normalized_report_fails_cleanly(self):
+        doc_meta, doc_dir = self.make_document(
+            "AgSS_missing_norm", dataset="AgSS",
+            tables=[{
+                "page": 1, "table": 1,
+                "csv": "tables/raw.csv",
+                "rows": [["Crop", "Area"], ["Wheat", "10"]],
+            }],
+        )
+        raw_csv = doc_dir / "tables" / "raw.csv"
+        before_raw = _file_hash(raw_csv)
+        config, errors, warnings = harmonizer.load_config("AgSS")
+        self.assertEqual(errors, [])
+        report = harmonizer.harmonize_document(
+            "AgSS_missing_norm", doc_meta, config=config,
+            output_root=self.root,
+        )
+        self.assertEqual(report["overall_status"], harmonizer.STATUS_NOT_HARMONIZED)
+        self.assertEqual(report["table_results"], [])
+        self.assertTrue(any(
+            "normalization_report.json" in item for item in report["errors"]
+        ))
+        self.assertEqual(_file_hash(raw_csv), before_raw)
 
     # -- reports -----------------------------------------------------------
     def test_report_and_output_generation(self):
@@ -794,6 +980,81 @@ class HarmonizerTestCase(unittest.TestCase):
         for path in sorted((destination / "tables").glob("*.csv")):
             after[path.name] = _file_hash(path)
         self.assertEqual(before, after, "extraction CSVs must not be modified")
+
+    def test_real_agss_normalized_tables_are_harmonized_read_only(self):
+        real = _PROJECT_ROOT / "data" / "processed" / "AgSS_88f51c4ca198"
+        normalized_report = real / "normalized" / "normalization_report.json"
+        if not normalized_report.is_file():
+            self.skipTest("Real AgSS normalized output is not available")
+        destination = self.root / real.name
+        shutil.copytree(real, destination)
+
+        normalized_dir = destination / "normalized"
+        before_normalized = {}
+        for path in normalized_dir.rglob("*"):
+            if path.is_file():
+                before_normalized[path.relative_to(normalized_dir).as_posix()] = (
+                    _file_hash(path)
+                )
+        before_raw = {}
+        for path in sorted((destination / "tables").glob("*.csv")):
+            before_raw[path.name] = _file_hash(path)
+
+        metadata = json.loads(
+            (destination / "extraction_metadata.json").read_text(encoding="utf-8")
+        )
+        config, errors, warnings = harmonizer.load_config("AgSS")
+        self.assertEqual(errors, [])
+        report = harmonizer.harmonize_document(
+            real.name,
+            metadata["document"],
+            config=config,
+            config_path=str(_PROJECT_ROOT / "config" / "harmonization" / "AgSS.json"),
+            output_root=self.root,
+        )
+
+        self.assertEqual(report["overall_status"], harmonizer.STATUS_REVIEW)
+        self.assertEqual(report["table_source"], harmonizer.TABLE_SOURCE_NORMALIZED)
+        self.assertEqual(report["summary"]["tables_in_source"], 97)
+        self.assertEqual(report["summary"]["tables_matched"], 97)
+        self.assertEqual(report["summary"]["tables_skipped"], 0)
+        self.assertEqual(report["summary"]["rows_processed"], 5820)
+        self.assertGreater(report["summary"]["not_numeric_cells"], 0)
+        self.assertEqual(report["source_provenance"]["core_tables"], 97)
+        self.assertEqual(
+            {result["profile_id"] for result in report["table_results"]},
+            {"agss_core_4col", "agss_core_6col"},
+        )
+        self.assertEqual(report["table_results"][0]["source_region"], "Afar Region")
+        self.assertTrue(
+            report["table_results"][0]["csv_file"].startswith("normalized/")
+        )
+        for result in report["table_results"]:
+            self.assertTrue(pathlib.Path(result["harmonized_csv"]).is_file())
+            rows = _read_csv(result["harmonized_csv"])
+            self.assertTrue(rows)
+            self.assertTrue(all(row["year"] == "2014" for row in rows))
+            self.assertTrue(all(row["period_label"] == "2014 Meher" for row in rows))
+            self.assertTrue(all(row["calendar"] == "Ethiopian" for row in rows))
+            self.assertTrue(all(
+                any(key.startswith("original::") for key in row)
+                for row in rows
+            ))
+
+        after_normalized = {}
+        for path in normalized_dir.rglob("*"):
+            if path.is_file():
+                after_normalized[path.relative_to(normalized_dir).as_posix()] = (
+                    _file_hash(path)
+                )
+        self.assertEqual(
+            before_normalized, after_normalized,
+            "normalized CSVs must not be modified",
+        )
+        after_raw = {}
+        for path in sorted((destination / "tables").glob("*.csv")):
+            after_raw[path.name] = _file_hash(path)
+        self.assertEqual(before_raw, after_raw, "extraction CSVs must not be modified")
 
 
 if __name__ == "__main__":

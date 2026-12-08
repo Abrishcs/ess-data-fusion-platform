@@ -1,0 +1,61 @@
+﻿Region,Crop,Area,Area Standard Error,Area CV (%),Production,Production Standard Error,Production CV (%)
+Benishangul-Gumuz Region,Grain Crops,"255,589.87","31,605.71",12.37,"7,097,770.88","1,177,652.10",16.59
+Benishangul-Gumuz Region,Cereals,"178,857.41","23,192.05",12.97,"5,698,681.84","1,053,598.89",18.49
+Benishangul-Gumuz Region,Teff,"22,021.32","6,370.93",28.93,"334,445.20","103,555.26",30.96
+Benishangul-Gumuz Region,Barley,879.56,552.85,62.86,"17,438.31","10,382.66",59.54
+Benishangul-Gumuz Region,Wheat,"1,903.19","1,139.67",59.88,"53,292.67","29,119.86",54.64
+Benishangul-Gumuz Region,Maize,"71,802.87","15,258.87",21.25,"3,089,091.88","683,546.14",22.13
+Benishangul-Gumuz Region,Sorghum,"39,742.10","6,746.67",16.98,"1,161,738.52","699,192.44",60.19
+Benishangul-Gumuz Region,Finger millet,"23,553.74","4,997.27",21.22,"525,376.30","117,512.35",22.37
+Benishangul-Gumuz Region,Oats/'Aja',0.69,0.67,97.31,-,-,-
+Benishangul-Gumuz Region,Rice,"18,953.94","13,023.27",68.71,"517,298.96","358,709.24",69.34
+Benishangul-Gumuz Region,Pulses,"30,703.30","5,519.78",17.98,"702,510.61","139,774.68",19.9
+Benishangul-Gumuz Region,Faba beans,733.64,301.36,41.08,"13,271.73","5,738.92",43.24
+Benishangul-Gumuz Region,Field peas,812.44,370.33,45.58,"12,211.37","5,663.06",46.38
+Benishangul-Gumuz Region,White haricot beans,774.73,317.13,40.93,"14,799.40","9,904.45",66.92
+Benishangul-Gumuz Region,Red Haricot beans,"1,556.01",366.83,23.58,"25,602.34","8,912.58",34.81
+Benishangul-Gumuz Region,Red Chick-peas,127.28,98.07,77.05,"1,850.76","1,243.84",67.21
+Benishangul-Gumuz Region,White Chick-peas,296.94,259.05,87.24,"3,506.94","3,056.80",87.16
+Benishangul-Gumuz Region,Lentils,18.83,18.7,99.3,105.47,104.73,99.3
+Benishangul-Gumuz Region,Grass peas,-,-,-,-,-,-
+Benishangul-Gumuz Region,Soya beans,"26,305.20","5,697.99",21.66,"630,257.26","142,172.08",22.56
+Benishangul-Gumuz Region,Fenugreek,10.8,8.18,75.68,-,-,-
+Benishangul-Gumuz Region,"Mung bean /""Masho""",18.65,9.44,50.61,188.29,102.01,54.18
+Benishangul-Gumuz Region,Gibto,48.78,48.36,99.14,717.06,710.9,99.14
+Benishangul-Gumuz Region,Oilseeds,"46,029.15","7,944.25",17.26,"696,578.43","119,707.93",17.19
+Benishangul-Gumuz Region,Neug,"9,326.01","4,478.72",48.02,"89,769.64","38,730.07",43.14
+Benishangul-Gumuz Region,Linseed,380.36,94.75,24.91,"2,452.82",643.97,26.25
+Benishangul-Gumuz Region,Groundnuts,"28,898.73","5,692.55",19.7,"554,054.95","110,842.62",20.01
+Benishangul-Gumuz Region,Safflower,137.67,136.11,98.87,729.64,721.39,98.87
+Benishangul-Gumuz Region,Sesame,"7,246.38","1,834.96",25.32,"48,931.88","12,092.95",24.71
+Benishangul-Gumuz Region,Rape seed,40,23.83,59.58,639.51,381.94,59.72
+Benishangul-Gumuz Region,Vegetables,"2,523.69",895.20,35.47,"32,165.28","10,578.67",32.89
+Benishangul-Gumuz Region,Lettuce,-,-,-,-,-,-
+Benishangul-Gumuz Region,Head Cabbage,22.42,12.94,57.72,"1,648.97",947.87,57.48
+Benishangul-Gumuz Region,Ethiopian Cabbage,73.46,23.73,32.31,"3,070.29","1,030.74",33.57
+Benishangul-Gumuz Region,Tomatoes,6.28,5.3,84.47,230.31,197.8,85.89
+Benishangul-Gumuz Region,Green peppers,11.36,5.09,44.79,257,97.5,37.94
+Benishangul-Gumuz Region,Red peppers,"2,410.09",888.63,36.87,"26,958.72","10,138.01",37.61
+Benishangul-Gumuz Region,Swiss chard,0.08,0.08,99.41,-,-,-
+Benishangul-Gumuz Region,Root Crops,"1,372.72",516.52,37.63,"349,799.97","94,623.99",27.05
+Benishangul-Gumuz Region,Beetroot,31.34,19.72,62.91,"2,266.41","1,428.78",63.04
+Benishangul-Gumuz Region,Carrot,6.77,6.5,95.95,26.79,26,97.03
+Benishangul-Gumuz Region,Onion,131.47,83.58,63.57,"6,975.42","4,031.82",57.8
+Benishangul-Gumuz Region,Potatoes,717.44,460.6,64.2,"134,356.22","75,875.62",56.47
+Benishangul-Gumuz Region,Yam/'Boye',0.14,0.14,98,-,-,-
+Benishangul-Gumuz Region,Garlic,21.36,13.3,62.27,690.09,438.75,63.58
+Benishangul-Gumuz Region,Taro/'Godere',27.02,7.2,26.66,"29,933.27","7,019.94",23.45
+Benishangul-Gumuz Region,Sweet potatoes,437.17,179.81,41.13,"175,551.76","58,926.02",33.57
+Benishangul-Gumuz Region,Fruit Crops,"2,376.28",579.41,24.38,"379,728.21","107,758.99",28.38
+Benishangul-Gumuz Region,Avocados,53.01,39.37,74.27,-,-,-
+Benishangul-Gumuz Region,Bananas,557.75,267.75,48,"280,978.34","92,463.53",32.91
+Benishangul-Gumuz Region,Guavas,57.83,35.2,60.87,-,-,-
+Benishangul-Gumuz Region,Lemons,28.74,8.83,30.72,923.04,286.14,31
+Benishangul-Gumuz Region,Mangoes,"1,440.27",334.92,23.25,"86,389.95","21,808.14",25.24
+Benishangul-Gumuz Region,Oranges,162.43,79.15,48.73,"5,495.99","2,444.77",44.48
+Benishangul-Gumuz Region,Papayas,76.25,19.33,25.35,"5,940.89","1,494.15",25.15
+Benishangul-Gumuz Region,Pineapples,-,-,99.61,-,-,-
+Benishangul-Gumuz Region,Chat,723.6,205.39,28.38,"4,813.81","1,365.05",28.36
+Benishangul-Gumuz Region,Coffee,729.51,225.76,30.95,"3,909.48","1,295.17",33.13
+Benishangul-Gumuz Region,Hops,73.61,61.18,83.12,-,-,-
+Benishangul-Gumuz Region,Sugar Cane,18.8,8.78,46.71,"3,550.21","1,657.22",46.68

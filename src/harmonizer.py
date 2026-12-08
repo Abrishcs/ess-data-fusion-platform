@@ -80,6 +80,10 @@ UNMATCHED_BLANK = "blank"
 UNMATCHED_KEEP = "keep_original"
 UNMATCHED_BEHAVIORS = (UNMATCHED_BLANK, UNMATCHED_KEEP)
 
+TABLE_SOURCE_RAW = "raw_extraction"
+TABLE_SOURCE_NORMALIZED = "normalized_core"
+TABLE_SOURCES = (TABLE_SOURCE_RAW, TABLE_SOURCE_NORMALIZED)
+
 TARGET_TYPES = ("text", "number", "period", "category", "identifier", "year")
 TRANSFORMS = ("copy", "number", "period", "category", "constant")
 
@@ -135,6 +139,9 @@ LIMITATIONS = [
     "configuration. No unit is assumed.",
     "Harmonization preserves extracted source values but does not modify the "
     "original PDFs, extraction CSVs, extraction metadata or quality reports.",
+    "A mapping configuration may explicitly use a separately published "
+    "normalized core-table set. This does not replace or alter the official "
+    "raw quality report.",
     "Harmonized output is not a fused dataset and does not authorize fusion.",
 ]
 
@@ -928,6 +935,14 @@ def validate_config(config, expected_dataset=None):
             + expected_dataset + "'."
         )
 
+    table_source = _string(config.get("table_source")) or TABLE_SOURCE_RAW
+    if table_source not in TABLE_SOURCES:
+        errors.append(
+            "'table_source' must be one of: "
+            + ", ".join(TABLE_SOURCES) + "."
+        )
+    normalized["table_source"] = table_source
+
     unmatched = _string(config.get("unmatched_value_behavior") or UNMATCHED_BLANK).lower()
     if unmatched not in UNMATCHED_BEHAVIORS:
         errors.append(
@@ -1624,6 +1639,9 @@ def _process_table(
         "page_number": page_number,
         "table_number": table_number,
         "csv_file": table.get("csv_file", ""),
+        "source_region": table.get("region", ""),
+        "source_table_title": table.get("table_title", ""),
+        "source_table_kind": table.get("normalized_kind", ""),
         "profile_id": profile.get("id", ""),
         "profile_description": profile.get("description", ""),
         "header_row_index": header_index,
@@ -1686,6 +1704,7 @@ def _config_descriptor(config, config_path=None):
         "version": config.get("version", ""),
         "mapping_version": config.get("mapping_version", ""),
         "dataset": config.get("dataset", ""),
+        "table_source": config.get("table_source", TABLE_SOURCE_RAW),
         "path": path_text,
         "sha256": checksum,
     }
@@ -1732,6 +1751,112 @@ def _table_csv_path(table, extraction_dir):
     )
 
 
+def _load_normalized_core_tables(extraction_dir):
+    """Build table records from a document's normalized core-table output.
+
+    The normalized report is treated as a read-only alternate table source.
+    Absolute ``csv_path`` values in the report are deliberately ignored; every
+    CSV is resolved beneath the current document's ``normalized/`` directory so
+    that copied test fixtures cannot read outside their own processed folder.
+    """
+    extraction_dir = pathlib.Path(extraction_dir)
+    normalized_dir = extraction_dir / "normalized"
+    report_path = normalized_dir / "normalization_report.json"
+    if not report_path.is_file():
+        return [], {}, [
+            "Normalized core table source was requested, but "
+            "normalized/normalization_report.json does not exist. Run AgSS "
+            "layout normalization on the Extraction screen first."
+        ]
+    try:
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return [], {}, ["Could not read normalization report: " + str(exc)]
+    if not isinstance(report, dict):
+        return [], {}, ["Normalization report has an unexpected structure."]
+
+    status = _string(report.get("status"))
+    if status in ("failed", "no_core_tables"):
+        return [], {}, [
+            "Normalization status is '" + status
+            + "'; no core tables are available for harmonization."
+        ]
+    raw_tables = report.get("tables", [])
+    if not isinstance(raw_tables, list) or not raw_tables:
+        return [], {}, ["Normalization report contains no core tables."]
+
+    normalized_root = normalized_dir.resolve()
+    tables = []
+    errors = []
+    for index, item in enumerate(raw_tables, start=1):
+        if not isinstance(item, dict):
+            errors.append(
+                "Normalized table " + str(index) + " is not an object."
+            )
+            continue
+        kind = _string(item.get("kind"))
+        if kind not in ("core_crop_4col", "core_crop_6col"):
+            errors.append(
+                "Normalized table " + str(index) + " has unsupported kind '"
+                + (kind or "unknown") + "'."
+            )
+            continue
+        csv_file = _string(item.get("csv_file"))
+        if not csv_file:
+            errors.append(
+                "Normalized table " + str(index) + " has no csv_file."
+            )
+            continue
+        candidate = (normalized_dir / csv_file).resolve()
+        try:
+            candidate.relative_to(normalized_root)
+        except ValueError:
+            errors.append(
+                "Normalized table " + str(index)
+                + " points outside the normalized directory."
+            )
+            continue
+        if not candidate.is_file():
+            errors.append(
+                "Normalized table CSV not found: " + str(candidate)
+            )
+            continue
+        relative_csv = "normalized/" + csv_file.replace("\\", "/")
+        tables.append({
+            "global_table_number": index,
+            "page_number": item.get("page_number", index),
+            "table_number": 1,
+            "csv_file": relative_csv,
+            "csv_path": str(candidate),
+            "row_count": item.get("row_count", 0),
+            "column_count": item.get("column_count", 0),
+            "data_row_count": item.get("row_count", 0),
+            "header_original": item.get("columns", []),
+            "warnings": [],
+            "region": item.get("region", ""),
+            "table_title": item.get("table_title", ""),
+            "normalized_kind": kind,
+        })
+
+    if errors:
+        return [], {}, errors
+    summary = report.get("summary", {}) or {}
+    provenance = {
+        "table_source": TABLE_SOURCE_NORMALIZED,
+        "report_path": str(report_path),
+        "status": status,
+        "generated_at": report.get("generated_at", ""),
+        "core_tables": len(tables),
+        "core_rows": summary.get("core_rows", 0),
+        "core_completeness_pct": summary.get("core_completeness_pct"),
+        "note": (
+            "Harmonization used the separate normalized core tables. Raw "
+            "extraction and the official quality report are unchanged."
+        ),
+    }
+    return tables, provenance, []
+
+
 def _summary_text(report):
     lines = [
         "ESS Data Harmonization Report",
@@ -1739,6 +1864,9 @@ def _summary_text(report):
         "Document ID : " + str(report.get("doc_id", "")),
         "Filename    : " + str(report.get("filename", "")),
         "Dataset     : " + str(report.get("dataset", "")),
+        "Table source: " + str(
+            report.get("table_source", TABLE_SOURCE_RAW)
+        ),
         "Started at  : " + str(report.get("started_at", "")),
         "Finished at : " + str(report.get("finished_at", "")),
         "Extraction  : " + str(report.get("extraction_status", "")),
@@ -1756,13 +1884,22 @@ def _summary_text(report):
         "  Dataset         : " + str(cfg.get("dataset", "")),
         "  Path            : " + str(cfg.get("path", "") or "not supplied"),
         "  SHA-256         : " + str(cfg.get("sha256", "")),
+    ]
+    source = report.get("source_provenance") or {}
+    if source.get("report_path"):
+        lines.append(
+            "  Normalized source : " + str(source.get("report_path", ""))
+        )
+    lines += [
         "",
         "Harmonization counts",
         "-" * 40,
     ]
     summary = report.get("summary", {})
     lines += [
-        "  Tables extracted        : " + str(summary.get("tables_in_extraction", 0)),
+        "  Tables in source        : " + str(
+            summary.get("tables_in_source", summary.get("tables_in_extraction", 0))
+        ),
         "  Tables matched          : " + str(summary.get("tables_matched", 0)),
         "  Tables harmonized       : " + str(summary.get("tables_harmonized", 0)),
         "  Tables skipped          : " + str(summary.get("tables_skipped", 0)),
@@ -1777,6 +1914,12 @@ def _summary_text(report):
         "  Rows with unmatched     : " + str(summary.get("unmatched_rows", 0)),
         "  Rows needing review     : " + str(summary.get("review_rows", 0)),
     ]
+    if report.get("table_source") == TABLE_SOURCE_NORMALIZED:
+        lines += [
+            "",
+            "Note: printed '-' and '*' markers are preserved but left blank in",
+            "numeric targets and counted as review items. They are not zero.",
+        ]
 
     tables = report.get("table_results", [])
     if tables:
@@ -1903,6 +2046,10 @@ def _failed_report(
         "doc_id": document_id,
         "filename": filename,
         "dataset": dataset,
+        "table_source": (
+            (config or {}).get("table_source", TABLE_SOURCE_RAW)
+            if isinstance(config, dict) else TABLE_SOURCE_RAW
+        ),
         "started_at": now,
         "finished_at": now,
         "extraction_status": extraction_status or "unknown",
@@ -1923,6 +2070,7 @@ def _failed_report(
         ),
         "summary": {
             "tables_in_extraction": 0,
+            "tables_in_source": 0,
             "tables_matched": 0,
             "tables_harmonized": 0,
             "tables_skipped": 0,
@@ -2104,6 +2252,44 @@ def harmonize_document(
             extraction_status=extraction_status,
         )
 
+    table_source = config.get("table_source", TABLE_SOURCE_RAW)
+    source_provenance = {
+        "table_source": TABLE_SOURCE_RAW,
+        "extraction_metadata": str(metadata_path),
+        "note": "Harmonization used the raw extracted tables.",
+    }
+    if table_source == TABLE_SOURCE_NORMALIZED:
+        normalized_tables, source_provenance, source_errors = (
+            _load_normalized_core_tables(extraction_dir)
+        )
+        if source_errors:
+            return _failed_report(
+                document_id,
+                filename,
+                dataset,
+                "Normalized core table source is invalid; harmonization was not run.",
+                errors=source_errors,
+                warnings=config_warnings,
+                config=config,
+                config_path=resolved_path,
+                config_errors=config_errors,
+                extraction_dir=extraction_dir,
+                harmonized_dir=harmonized_dir,
+                extraction_status=extraction_status,
+            )
+        extraction_tables = normalized_tables
+
+    doc_year = (document_meta or {}).get("year")
+    doc_sub = _string((document_meta or {}).get("sub")).strip()
+    if doc_year and table_source == TABLE_SOURCE_NORMALIZED:
+        for profile in config.get("profiles", []):
+            for mapping in profile.get("column_mappings", []):
+                if mapping.get("transform") == "constant":
+                    if mapping.get("target") == "year":
+                        mapping["constant"] = str(doc_year)
+                    elif mapping.get("target") == "period_label" and doc_sub:
+                        mapping["constant"] = str(doc_year) + " " + doc_sub
+
     mapping_version = config.get("mapping_version", "")
     warnings_list = list(config_warnings)
     if not quality_info.get("available"):
@@ -2118,7 +2304,11 @@ def harmonize_document(
             "'extraction_warnings'."
         )
     if not extraction_tables:
-        warnings_list.append("No tables were extracted for this document.")
+        warnings_list.append(
+            "No normalized core tables are available for this document."
+            if table_source == TABLE_SOURCE_NORMALIZED
+            else "No tables were extracted for this document."
+        )
     if not config.get("profiles"):
         warnings_list.append(
             "The mapping configuration contains no table profiles, so every "
@@ -2267,6 +2457,7 @@ def harmonize_document(
 
         summary = {
             "tables_in_extraction": len(extraction_tables),
+            "tables_in_source": len(extraction_tables),
             "tables_matched": len(table_results),
             "tables_harmonized": len([
                 result for result in table_results
@@ -2372,6 +2563,8 @@ def harmonize_document(
             "doc_id": document_id,
             "filename": filename,
             "dataset": dataset,
+            "table_source": table_source,
+            "source_provenance": source_provenance,
             "started_at": started_at,
             "finished_at": _now(),
             "extraction_status": extraction_status,

@@ -1,0 +1,76 @@
+﻿1,2,3,4,5,6,,7,,,8,9,10,,11,12,13,,14,
+"HH
+Id","Sex of
+HH
+head","Holder
+Id","Parce
+l No.","Plot
+No.",Crop name,,,Was area,,"If field
+is
+measure
+d using
+GPS or
+Measure
+r,
+accuracy","Closure
+error (for
+fields
+measured
+using
+compass
+and
+meter
+only)","Area of field/Plot
+(in sq.m.)",,"If field is not
+measured,
+reason:
+Difficult to
+measure with
+compass/me
+asurer/GPS =
+1
+Other = 2","If field is measured
+using GPS or
+measurer software,
+field obstruction
+Not protected/bare =
+1
+Covered with
+trees/perennial crops
+=2
+In compound = 3
+Partially covered =
+4
+Other (specify) = 5","Date of
+measurement",,"How large is
+the plot in
+Local Units?",
+,,,,,,,,of the field,,,,,,,,,,,
+,,,,,,,,measured,,,,,,,,,,,
+,,,,,,,,"using GPS,",,,,,,,,,,,
+,,,,,,,,Compass-,,,,,,,,,,,
+,,,,,,,,Rope or,,,,,,,,,,,
+,,,,,,,,Measurer?,,,,,,,,,,,
+,,,,,,,,GPS = 1,,,,,,,,,,,
+,,,,,,,,Compass,,,,,,,,,,,
+,,,,,,,,Rope = 2,,,,,,,,,,,
+,,,,,,,,Measurer =,,,,,,,,,,,
+,,,,,,,,3,,,,,,,,,,,
+,,,,,,,,Not,,,,,,,,,,,
+,,,,,,,,measured =,,,,,,,,,,,
+,,,,,,,,4,,,,,,,,,,,
+,,,,,Name,Code,,,,,,"(Measured
+Clockwise)","(Measured
+Anti
+Clockwise)",,,Day,Month,Area in [Name],
+,,,,,,,,,,,,,,,,,,Area,"Area
+Unit"
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,

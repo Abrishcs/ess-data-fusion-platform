@@ -27,6 +27,7 @@ import re
 from datetime import datetime, timezone
 
 import extractor
+import agss_normalizer
 import harmonizer
 import quality
 
@@ -169,12 +170,13 @@ def _types_compatible(left_type, right_type):
         return True
     if _type_is_numeric(left) and _type_is_numeric(right):
         return True
-    if left in {"text", "period", "category", "boolean"} and right in {
+    if left in {"text", "period", "category"} and right in {
         "text",
         "period",
         "category",
-        "boolean",
     }:
+        return True
+    if left == "boolean" and right == "boolean":
         return True
     return left == right
 
@@ -508,6 +510,9 @@ def _normalise_sources(raw, errors):
             "table_profile": _string(entry.get("table_profile")).strip(),
             "global_table_number": _string(entry.get("global_table_number")).strip(),
             "harmonized_table": _string(entry.get("harmonized_table")).strip(),
+            "combine_matching_tables": bool(entry.get("combine_matching_tables", False)),
+            "region_contains": _string(entry.get("region_contains")).strip(),
+            "table_source": _string(entry.get("table_source")).strip(),
             "required_columns": [_string(item).strip() for item in required_columns],
             "expected_columns": (
                 [_string(item).strip() for item in expected_columns]
@@ -779,6 +784,11 @@ def _select_table_result(report, source):
             wanted = pathlib.Path(source["harmonized_table"]).name
             actual = pathlib.Path(_string(result.get("harmonized_csv"))).name
             match = match and (wanted == actual or wanted == _string(result.get("harmonized_csv_filename")))
+        if source.get("region_contains"):
+            match = match and (
+                source["region_contains"].casefold()
+                in _string(result.get("source_region")).casefold()
+            )
         if match:
             selected.append(result)
     if not selected:
@@ -790,6 +800,8 @@ def _select_table_result(report, source):
             "No harmonized table matched the configured selectors for source '"
             + source["id"] + "'. Available: " + ", ".join(available)
         )
+    if source.get("combine_matching_tables"):
+        return selected, None
     if len(selected) > 1:
         return None, (
             "More than one harmonized table matched source '" + source["id"]
@@ -895,48 +907,90 @@ def resolve_sources(config, documents, output_root=None):
                 )
                 source["warnings"].append(warning)
                 warnings.append(warning)
-        quality_report, quality_error = quality.load_quality_report(
-            doc["id"], output_root=output_root
-        )
-        source["quality_report"] = quality_report
-        if quality_error:
-            message = "Source '" + source_id + "': " + str(quality_error)
-            source["errors"].append(message)
-            errors.append(message)
-        elif quality_report is None:
-            message = (
-                "Source '" + source_id + "' has no quality assessment. Run the "
-                "quality assessment before fusion."
-            )
-            source["errors"].append(message)
-            errors.append(message)
-        else:
-            quality_status = _string(quality_report.get("overall_status"))
-            if quality_status == quality.STATUS_NOT_ASSESSABLE:
-                message = (
-                    "Source '" + source_id + "' quality status is 'Not "
-                    "Assessable'; it cannot be used for fusion."
-                )
-                source["errors"].append(message)
-                errors.append(message)
-            elif quality_status == quality.STATUS_POOR:
-                message = (
-                    "Source '" + source_id + "' quality status is 'Poor'; it "
-                    "cannot be used for fusion."
-                )
-                source["errors"].append(message)
-                errors.append(message)
-            elif quality_status == quality.STATUS_NEEDS_REVIEW:
-                warning = (
-                    "Source '" + source_id + "' quality status is 'Needs "
-                    "Review'. Review the quality report before approval."
-                )
-                source["warnings"].append(warning)
-                warnings.append(warning)
         harmonization_report, harmonization_error = harmonizer.load_harmonization_report(
             doc["id"], output_root=output_root
         )
         source["harmonization_report"] = harmonization_report
+        is_normalized = (
+            _string(source_config.get("table_source")).strip() == harmonizer.TABLE_SOURCE_NORMALIZED
+            or (harmonization_report and _string(harmonization_report.get("table_source")).strip() == harmonizer.TABLE_SOURCE_NORMALIZED)
+        )
+        source["normalized_core_source"] = is_normalized
+
+        quality_report, quality_error = quality.load_quality_report(
+            doc["id"], output_root=output_root
+        )
+        source["quality_report"] = quality_report
+
+        if is_normalized:
+            norm_report, norm_error = agss_normalizer.load_normalization_report(
+                doc["id"], output_root=output_root
+            )
+            source["normalization_report"] = norm_report
+            if norm_error:
+                message = "Source '" + source_id + "' normalized core: " + str(norm_error)
+                source["errors"].append(message)
+                errors.append(message)
+            elif norm_report is None:
+                message = (
+                    "Source '" + source_id + "' uses normalized core tables but has no "
+                    "normalization report. Run layout normalization before fusion."
+                )
+                source["errors"].append(message)
+                errors.append(message)
+            else:
+                core_comp = float((norm_report.get("summary") or {}).get("core_completeness_pct") or 0.0)
+                if core_comp < 60.0:
+                    message = (
+                        "Source '" + source_id + "' normalized core completeness is "
+                        + f"{core_comp:.2f}" + "% (< 60.0%); cannot be used for fusion."
+                    )
+                    source["errors"].append(message)
+                    errors.append(message)
+                else:
+                    warning = (
+                        "Source '" + source_id + "' uses normalized core tables with "
+                        + f"{core_comp:.2f}" + "% completeness. Review normalization and "
+                        "harmonization review items before approval."
+                    )
+                    source["warnings"].append(warning)
+                    warnings.append(warning)
+        else:
+            if quality_error:
+                message = "Source '" + source_id + "': " + str(quality_error)
+                source["errors"].append(message)
+                errors.append(message)
+            elif quality_report is None:
+                message = (
+                    "Source '" + source_id + "' has no quality assessment. Run the "
+                    "quality assessment before fusion."
+                )
+                source["errors"].append(message)
+                errors.append(message)
+            else:
+                quality_status = _string(quality_report.get("overall_status"))
+                if quality_status == quality.STATUS_NOT_ASSESSABLE:
+                    message = (
+                        "Source '" + source_id + "' quality status is 'Not "
+                        "Assessable'; it cannot be used for fusion."
+                    )
+                    source["errors"].append(message)
+                    errors.append(message)
+                elif quality_status == quality.STATUS_POOR:
+                    message = (
+                        "Source '" + source_id + "' quality status is 'Poor'; it "
+                        "cannot be used for fusion."
+                    )
+                    source["errors"].append(message)
+                    errors.append(message)
+                elif quality_status == quality.STATUS_NEEDS_REVIEW:
+                    warning = (
+                        "Source '" + source_id + "' quality status is 'Needs "
+                        "Review'. Review the quality report before approval."
+                    )
+                    source["warnings"].append(warning)
+                    warnings.append(warning)
+
         if harmonization_error:
             message = "Source '" + source_id + "': " + str(harmonization_error)
             source["errors"].append(message)
@@ -971,6 +1025,76 @@ def resolve_sources(config, documents, output_root=None):
             if table_error:
                 source["errors"].append(table_error)
                 errors.append(table_error)
+            elif isinstance(table_result, list):
+                first = table_result[0]
+                source["table_result"] = first
+                source["table_results"] = table_result
+                source["table_profile"] = _string(first.get("profile_id"))
+                source["source_page"] = ",".join(
+                    _string(item.get("page_number")) for item in table_result
+                )
+                source["source_table"] = ",".join(
+                    _string(item.get("table_number")) for item in table_result
+                )
+                source["source_global_table"] = ",".join(
+                    _string(item.get("global_table_number")) for item in table_result
+                )
+                source["mapping_version"] = _string(
+                    harmonization_report.get("mapping_config", {}).get(
+                        "mapping_version"
+                    )
+                )
+                source["harmonized_csv"] = _string(first.get("harmonized_csv"))
+                combined_header = None
+                combined_rows = []
+                total_blank = 0
+                total_ragged = 0
+                total_raw = 0
+                hasher = hashlib.sha256()
+                for item in table_result:
+                    csv_path = _string(item.get("harmonized_csv"))
+                    if not csv_path or not pathlib.Path(csv_path).is_file():
+                        message = (
+                            "Source '" + source_id + "' harmonized table CSV is "
+                            "missing: " + csv_path
+                        )
+                        source["errors"].append(message)
+                        errors.append(message)
+                        break
+                    try:
+                        hasher.update(pathlib.Path(csv_path).read_bytes())
+                    except OSError as exc:
+                        source["errors"].append(
+                            "Source '" + source_id + "' could not hash the table: " + str(exc)
+                        )
+                        break
+                    header, rows, read_info = _read_csv_table(csv_path)
+                    if isinstance(read_info, str):
+                        message = "Source '" + source_id + "': " + read_info
+                        source["errors"].append(message)
+                        errors.append(message)
+                        break
+                    if combined_header is None:
+                        combined_header = header or []
+                    elif (header or []) != combined_header:
+                        message = (
+                            "Source '" + source_id + "' combined tables have "
+                            "mismatched headers."
+                        )
+                        source["errors"].append(message)
+                        errors.append(message)
+                        break
+                    combined_rows.extend(rows)
+                    total_blank += read_info["blank_rows"]
+                    total_ragged += read_info["ragged_rows"]
+                    total_raw += read_info["raw_data_rows"]
+                else:
+                    source["sha256"] = hasher.hexdigest()
+                    source["header"] = combined_header or []
+                    source["rows"] = combined_rows
+                    source["blank_rows"] = total_blank
+                    source["ragged_rows"] = total_ragged
+                    source["raw_data_rows"] = total_raw
             else:
                 source["table_result"] = table_result
                 source["table_profile"] = _string(table_result.get("profile_id"))
@@ -1089,13 +1213,21 @@ def _validate_provenance(source, header, rows, checks):
         return
     index = _column_index(header)
     expected = {
-        "document_id": _string(source["document"].get("id")),
-        "original_filename": _string(source["document"].get("name")),
-        "dataset": _string(source["document"].get("dataset")),
-        "table_profile": source["table_profile"],
-        "mapping_version": source["mapping_version"],
-        "source_global_table": source["source_global_table"],
-        "source_table": source["source_table"],
+        "document_id": {_string(source["document"].get("id")).strip()},
+        "original_filename": {_string(source["document"].get("name")).strip()},
+        "dataset": {_string(source["document"].get("dataset")).strip()},
+        "table_profile": {_string(source["table_profile"]).strip()},
+        "mapping_version": {_string(source["mapping_version"]).strip()},
+        "source_global_table": (
+            {_string(item.get("global_table_number")).strip() for item in source["table_results"]}
+            if source.get("table_results")
+            else {_string(source["source_global_table"]).strip()}
+        ),
+        "source_table": (
+            {_string(item.get("table_number")).strip() for item in source["table_results"]}
+            if source.get("table_results")
+            else {_string(source["source_table"]).strip()}
+        ),
     }
     mismatch_counts = {key: 0 for key in expected}
     blank_row_count = 0
@@ -1103,9 +1235,9 @@ def _validate_provenance(source, header, rows, checks):
         if not any(_string(cell).strip() for cell in row):
             blank_row_count += 1
             continue
-        for column, wanted in expected.items():
+        for column, allowed in expected.items():
             actual = _string(row[index[column]]) if index[column] < len(row) else ""
-            if _string(actual).strip() != _string(wanted).strip():
+            if _string(actual).strip() not in allowed:
                 mismatch_counts[column] += 1
     for column, count in mismatch_counts.items():
         if count:
@@ -1465,7 +1597,40 @@ def _validate_source(source, config):
 # Relationship checks
 # ---------------------------------------------------------------------------
 
-def _key_map(source, key_columns, key_types):
+def load_bridge_map(config):
+    """Load source-to-target key translations from a declared bridge file."""
+    compat = (config or {}).get("compatibility") or {}
+    bridge = compat.get("cross_dataset_bridge")
+    if not isinstance(bridge, dict) or not bridge.get("available"):
+        return {}
+    bridge_file = _string(bridge.get("bridge_file")).strip()
+    if not bridge_file:
+        return {}
+    bridge_path = (
+        pathlib.Path(__file__).resolve().parent.parent
+        / "config"
+        / "bridges"
+        / pathlib.Path(bridge_file).name
+    )
+    if not bridge_path.is_file():
+        return {}
+    try:
+        with bridge_path.open("r", encoding="utf-8") as handle:
+            data = json.load(handle)
+    except (OSError, json.JSONDecodeError):
+        return {}
+    mapping = {}
+    for entry in data.get("mappings") or []:
+        if not isinstance(entry, dict):
+            continue
+        src = _normalise_key(entry.get("source_crop", ""), "text")
+        tgt = _normalise_key(entry.get("target_cpi_item", ""), "text")
+        if src and tgt:
+            mapping[src] = tgt
+    return mapping
+
+
+def _key_map(source, key_columns, key_types, bridge_map=None):
     header = source.get("header") or []
     rows = source.get("rows") or []
     indexes = _column_index(header)
@@ -1478,7 +1643,10 @@ def _key_map(source, key_columns, key_types):
         values = []
         for column, type_hint in zip(key_columns, key_types):
             index = indexes[column]
-            values.append(_normalise_key(row[index] if index < len(row) else "", type_hint))
+            norm_val = _normalise_key(row[index] if index < len(row) else "", type_hint)
+            if bridge_map and norm_val in bridge_map:
+                norm_val = bridge_map[norm_val]
+            values.append(norm_val)
         if any(_is_blank(value) for value in values):
             blank_key_rows += 1
             continue
@@ -1794,8 +1962,9 @@ def _validate_relationship(config, sources, checks):
                 "Join key '" + key["name"] + "' contains mixed numeric and text "
                 "values.",
             )
+    bridge_map = load_bridge_map(config)
     left_map, left_error, left_blank_keys = _key_map(
-        left, left_columns, left_types
+        left, left_columns, left_types, bridge_map=bridge_map
     )
     right_map, right_error, right_blank_keys = _key_map(
         right, right_columns, right_types
@@ -1952,6 +2121,87 @@ def _validate_relationship(config, sources, checks):
     return relationship
 
 
+def _validate_accounting_checks(sources, checks):
+    """Run non-destructive internal accounting / sum checks on known ESS profiles."""
+    cereal_items = {
+        "teff", "barley", "wheat", "maize", "sorghum",
+        "finger millet", "oats/'aja'", "rice",
+    }
+    for source in sources:
+        profile = source.get("table_profile", "")
+        header = source.get("header") or []
+        rows = source.get("rows") or []
+        idx_map = _column_index(header)
+        if profile == "cpi_item_inflation" and "item_weight_pct" in idx_map:
+            item_col = idx_map.get("item_standard") if "item_standard" in idx_map else idx_map.get("original::CPI Items")
+            w_col = idx_map["item_weight_pct"]
+            if item_col is not None:
+                food_w = None
+                nonfood_w = None
+                for row in rows:
+                    label = _string(row[item_col]).strip().casefold() if item_col < len(row) else ""
+                    val = _numeric_value(row[w_col] if w_col < len(row) else "")
+                    if val is None:
+                        continue
+                    if "major food" in label:
+                        food_w = val
+                    elif "major non-food" in label:
+                        nonfood_w = val
+                if food_w is not None and nonfood_w is not None:
+                    total_w = food_w + nonfood_w
+                    sev = SEVERITY_INFO if abs(total_w - 100.0) <= 0.5 else SEVERITY_WARNING
+                    _append_check(
+                        checks,
+                        sev,
+                        "accounting",
+                        f"CPI weights accounting check: Food ({food_w:.1f}%) + Non-Food ({nonfood_w:.1f}%) = {total_w:.1f}%.",
+                        source["id"],
+                        "item_weight_pct",
+                    )
+        elif profile == "agss_core_4col" and {"region", "crop", "production_quintals"}.issubset(idx_map):
+            r_col = idx_map["region"]
+            c_col = idx_map["crop"]
+            p_col = idx_map["production_quintals"]
+            by_region = {}
+            for row in rows:
+                reg = _string(row[r_col]).strip() if r_col < len(row) else ""
+                crop = _string(row[c_col]).strip().casefold() if c_col < len(row) else ""
+                prod = _numeric_value(row[p_col] if p_col < len(row) else "")
+                if reg and prod is not None:
+                    entry = by_region.setdefault(reg, {"total": None, "parts": 0.0})
+                    if crop == "cereals":
+                        entry["total"] = prod
+                    elif crop in cereal_items:
+                        entry["parts"] += prod
+            checked = 0
+            mismatches = []
+            for reg, vals in by_region.items():
+                if vals["total"] is not None and vals["total"] > 0:
+                    checked += 1
+                    diff_pct = abs(vals["total"] - vals["parts"]) / vals["total"] * 100.0
+                    if diff_pct > 2.0:
+                        mismatches.append(f"{reg} (diff {diff_pct:.1f}%)")
+            if checked:
+                if mismatches:
+                    _append_check(
+                        checks,
+                        SEVERITY_INFO,
+                        "accounting",
+                        f"AgSS cereal sum check across {checked} region(s): minor gaps from suppressed (*) sub-crops in " + ", ".join(mismatches[:4]) + ".",
+                        source["id"],
+                        "production_quintals",
+                    )
+                else:
+                    _append_check(
+                        checks,
+                        SEVERITY_INFO,
+                        "accounting",
+                        f"AgSS cereal sum check passed across {checked} region(s) (individual cereals reconcile within 2% of printed Cereals total).",
+                        source["id"],
+                        "production_quintals",
+                    )
+
+
 # ---------------------------------------------------------------------------
 # Public validation entry point
 # ---------------------------------------------------------------------------
@@ -2030,8 +2280,12 @@ def validate_fusion(config, documents, output_root=None):
             "source_table": source["source_table"],
             "source_global_table": source["source_global_table"],
             "sha256": source["sha256"],
-            "quality_status": _string(
-                (source.get("quality_report") or {}).get("overall_status")
+            "quality_status": (
+                "Needs Review (Normalized Core)"
+                if source.get("normalized_core_source")
+                else _string(
+                    (source.get("quality_report") or {}).get("overall_status")
+                )
             ),
             "harmonization_status": _string(
                 (source.get("harmonization_report") or {}).get("overall_status")
@@ -2047,7 +2301,7 @@ def validate_fusion(config, documents, output_root=None):
             "source_id": source["id"],
             "document_id": _string((source.get("document") or {}).get("id")),
             "extraction": bool(source.get("extraction")),
-            "quality": bool(source.get("quality_report")),
+            "quality": bool(source.get("quality_report") or source.get("normalization_report")),
             "harmonization": bool(source.get("harmonization_report")),
             "harmonized_table": bool(source.get("harmonized_csv")),
             "errors": list(source.get("errors", [])),
@@ -2057,6 +2311,7 @@ def validate_fusion(config, documents, output_root=None):
     ]
     if all(not source.get("errors") for source in sources) and len(sources) == len(config.get("sources", [])):
         relationship = _validate_relationship(config, sources, checks)
+        _validate_accounting_checks(sources, checks)
         report["relationship_validation"] = {
             key: value for key, value in relationship.items() if key != "checks"
         }

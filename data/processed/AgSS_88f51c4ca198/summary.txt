@@ -1,0 +1,379 @@
+ESS PDF EXTRACTION SUMMARY
+============================================================
+Document ID: AgSS_88f51c4ca198
+Original filename: The 2014 EC Meher Season Report on Area and Production of Major Crops_Final.pdf
+Dataset: AgSS
+Reporting period: 2014 Meher
+Extraction status: completed_with_warnings
+Extractor version: 1.0
+Started: 2026-11-19 07:53:34
+Finished: 2026-11-19 07:54:42
+Duration (seconds): 68.134
+
+PDF
+------------------------------------------------------------
+Path: C:\Users\Administrator\Documents\Main Folder\ESS\New folder\data\raw\AgSS\88f51c4ca198ad9274898e191748e1d22d7e6c909290777a5a69e31af2554833.pdf
+File exists: True
+Opened successfully: True
+Pages: 136
+Pages with text: 136
+Empty pages: none
+Image-only pages: none
+Tables detected: 125
+Tables with data rows: 125
+Total text characters: 419190
+Has extractable text: True
+Likely scanned/image-only: False
+
+WARNINGS (209)
+------------------------------------------------------------
+- Page 14 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 17 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 20 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 23 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 24 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 25 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 25 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 26 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 26 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 27 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 27 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 28 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 28 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 29 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 29 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 30 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 30 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 31 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 31 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 32 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 32 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 33 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 33 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 34 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 34 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 35 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 35 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 36 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 36 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 37 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 37 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 38 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 38 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 39 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 39 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 40 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 40 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 41 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 41 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 42 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 42 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 43 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 44 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 45 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 46 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 46 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 47 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 47 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 48 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 48 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 49 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 49 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 50 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 50 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 51 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 51 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 52 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 52 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 53 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 53 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 54 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 55 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 55 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 56 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 57 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 57 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 58 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 58 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 59 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 59 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 60 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 60 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 61 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 61 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 62 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 62 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 63 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 64 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 65 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 65 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 66 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 66 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 67 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 67 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 68 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 68 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 69 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 69 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 70 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 70 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 71 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 71 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 72 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 72 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 73 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 74 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 75 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 75 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 76 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 76 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 77 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 77 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 78 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 78 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 79 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 79 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 80 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 80 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 81 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 81 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 82 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 82 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 83 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 83 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 84 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 84 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 85 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 85 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 86 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 86 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 87 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 87 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 88 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 88 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 89 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 89 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 90 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 90 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 91 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 91 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 92 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 92 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 93 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 93 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 94 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 94 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 95 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 95 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 96 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 96 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 97 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 97 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 98 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 98 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 99 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 99 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 100 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 100 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 101 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 101 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 102 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 102 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 103 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 103 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 104 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 104 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 105 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 106 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 107 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 107 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 108 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 108 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 109 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 109 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 115 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 116 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 116 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 117 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 117 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 118 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 118 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 119 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 119 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 120 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 120 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 121 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 121 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 122 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 122 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 123 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 123 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 124 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 124 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 125 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 125 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 126 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 127 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 127 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+- Page 129 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 129 table 2: Header row contains empty cells; original blanks were preserved.
+- Page 129 table 3: Header row contains empty cells; original blanks were preserved.
+- Page 130 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 130 table 2: Header row contains empty cells; original blanks were preserved.
+- Page 130 table 3: Header row contains empty cells; original blanks were preserved.
+- Page 131 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 131 table 2: Header row contains empty cells; original blanks were preserved.
+- Page 132 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 133 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 133 table 2: Single-column table may be a text block rather than a statistical table.
+- Page 133 table 3: Single-column table may be a text block rather than a statistical table.
+- Page 133 table 4: Header row contains empty cells; original blanks were preserved.
+- Page 134 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 134 table 2: Header row contains empty cells; original blanks were preserved.
+- Page 134 table 3: Header row contains empty cells; original blanks were preserved.
+- Page 135 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 135 table 2: Header row contains empty cells; original blanks were preserved.
+- Page 136 table 1: Header row contains empty cells; original blanks were preserved.
+- Page 136 table 2: Header row contains empty cells; original blanks were preserved.
+- Page 136 table 3: Header row contains empty cells; original blanks were preserved.
+
+ERRORS (0)
+------------------------------------------------------------
+- None
+
+TABLES
+------------------------------------------------------------
+- page 14, table 1: 8 row(s) x 15 column(s) -> tables/page_0014_table_001.csv
+- page 17, table 1: 23 row(s) x 30 column(s) -> tables/page_0017_table_001.csv
+- page 20, table 1: 16 row(s) x 22 column(s) -> tables/page_0020_table_001.csv
+- page 23, table 1: 24 row(s) x 27 column(s) -> tables/page_0023_table_001.csv
+- page 24, table 1: 25 row(s) x 19 column(s) -> tables/page_0024_table_001.csv
+- page 25, table 1: 24 row(s) x 19 column(s) -> tables/page_0025_table_001.csv
+- page 26, table 1: 24 row(s) x 19 column(s) -> tables/page_0026_table_001.csv
+- page 27, table 1: 24 row(s) x 19 column(s) -> tables/page_0027_table_001.csv
+- page 28, table 1: 24 row(s) x 18 column(s) -> tables/page_0028_table_001.csv
+- page 29, table 1: 24 row(s) x 18 column(s) -> tables/page_0029_table_001.csv
+- page 30, table 1: 27 row(s) x 20 column(s) -> tables/page_0030_table_001.csv
+- page 31, table 1: 26 row(s) x 20 column(s) -> tables/page_0031_table_001.csv
+- page 32, table 1: 24 row(s) x 21 column(s) -> tables/page_0032_table_001.csv
+- page 33, table 1: 24 row(s) x 21 column(s) -> tables/page_0033_table_001.csv
+- page 34, table 1: 24 row(s) x 20 column(s) -> tables/page_0034_table_001.csv
+- page 35, table 1: 24 row(s) x 20 column(s) -> tables/page_0035_table_001.csv
+- page 36, table 1: 24 row(s) x 20 column(s) -> tables/page_0036_table_001.csv
+- page 37, table 1: 24 row(s) x 20 column(s) -> tables/page_0037_table_001.csv
+- page 38, table 1: 24 row(s) x 20 column(s) -> tables/page_0038_table_001.csv
+- page 39, table 1: 24 row(s) x 21 column(s) -> tables/page_0039_table_001.csv
+- page 40, table 1: 24 row(s) x 20 column(s) -> tables/page_0040_table_001.csv
+- page 41, table 1: 24 row(s) x 21 column(s) -> tables/page_0041_table_001.csv
+- page 42, table 1: 24 row(s) x 21 column(s) -> tables/page_0042_table_001.csv
+- page 43, table 1: 25 row(s) x 26 column(s) -> tables/page_0043_table_001.csv
+- page 44, table 1: 24 row(s) x 19 column(s) -> tables/page_0044_table_001.csv
+- page 45, table 1: 24 row(s) x 21 column(s) -> tables/page_0045_table_001.csv
+- page 46, table 1: 26 row(s) x 20 column(s) -> tables/page_0046_table_001.csv
+- page 47, table 1: 24 row(s) x 20 column(s) -> tables/page_0047_table_001.csv
+- page 48, table 1: 24 row(s) x 20 column(s) -> tables/page_0048_table_001.csv
+- page 49, table 1: 24 row(s) x 21 column(s) -> tables/page_0049_table_001.csv
+- page 50, table 1: 24 row(s) x 21 column(s) -> tables/page_0050_table_001.csv
+- page 51, table 1: 24 row(s) x 20 column(s) -> tables/page_0051_table_001.csv
+- page 52, table 1: 24 row(s) x 21 column(s) -> tables/page_0052_table_001.csv
+- page 53, table 1: 24 row(s) x 21 column(s) -> tables/page_0053_table_001.csv
+- page 54, table 1: 24 row(s) x 28 column(s) -> tables/page_0054_table_001.csv
+- page 55, table 1: 24 row(s) x 28 column(s) -> tables/page_0055_table_001.csv
+- page 56, table 1: 24 row(s) x 20 column(s) -> tables/page_0056_table_001.csv
+- page 57, table 1: 24 row(s) x 20 column(s) -> tables/page_0057_table_001.csv
+- page 58, table 1: 24 row(s) x 19 column(s) -> tables/page_0058_table_001.csv
+- page 59, table 1: 24 row(s) x 21 column(s) -> tables/page_0059_table_001.csv
+- page 60, table 1: 24 row(s) x 21 column(s) -> tables/page_0060_table_001.csv
+- page 61, table 1: 24 row(s) x 20 column(s) -> tables/page_0061_table_001.csv
+- page 62, table 1: 24 row(s) x 20 column(s) -> tables/page_0062_table_001.csv
+- page 63, table 1: 24 row(s) x 28 column(s) -> tables/page_0063_table_001.csv
+- page 64, table 1: 24 row(s) x 21 column(s) -> tables/page_0064_table_001.csv
+- page 65, table 1: 24 row(s) x 21 column(s) -> tables/page_0065_table_001.csv
+- page 66, table 1: 24 row(s) x 20 column(s) -> tables/page_0066_table_001.csv
+- page 67, table 1: 24 row(s) x 21 column(s) -> tables/page_0067_table_001.csv
+- page 68, table 1: 24 row(s) x 20 column(s) -> tables/page_0068_table_001.csv
+- page 69, table 1: 24 row(s) x 20 column(s) -> tables/page_0069_table_001.csv
+- page 70, table 1: 24 row(s) x 21 column(s) -> tables/page_0070_table_001.csv
+- page 71, table 1: 24 row(s) x 20 column(s) -> tables/page_0071_table_001.csv
+- page 72, table 1: 24 row(s) x 20 column(s) -> tables/page_0072_table_001.csv
+- page 73, table 1: 24 row(s) x 22 column(s) -> tables/page_0073_table_001.csv
+- page 74, table 1: 24 row(s) x 20 column(s) -> tables/page_0074_table_001.csv
+- page 75, table 1: 24 row(s) x 20 column(s) -> tables/page_0075_table_001.csv
+- page 76, table 1: 24 row(s) x 20 column(s) -> tables/page_0076_table_001.csv
+- page 77, table 1: 25 row(s) x 21 column(s) -> tables/page_0077_table_001.csv
+- page 78, table 1: 24 row(s) x 19 column(s) -> tables/page_0078_table_001.csv
+- page 79, table 1: 24 row(s) x 19 column(s) -> tables/page_0079_table_001.csv
+- page 80, table 1: 24 row(s) x 19 column(s) -> tables/page_0080_table_001.csv
+- page 81, table 1: 24 row(s) x 20 column(s) -> tables/page_0081_table_001.csv
+- page 82, table 1: 24 row(s) x 18 column(s) -> tables/page_0082_table_001.csv
+- page 83, table 1: 24 row(s) x 21 column(s) -> tables/page_0083_table_001.csv
+- page 84, table 1: 24 row(s) x 21 column(s) -> tables/page_0084_table_001.csv
+- page 85, table 1: 24 row(s) x 20 column(s) -> tables/page_0085_table_001.csv
+- page 86, table 1: 24 row(s) x 22 column(s) -> tables/page_0086_table_001.csv
+- page 87, table 1: 24 row(s) x 21 column(s) -> tables/page_0087_table_001.csv
+- page 88, table 1: 24 row(s) x 21 column(s) -> tables/page_0088_table_001.csv
+- page 89, table 1: 24 row(s) x 22 column(s) -> tables/page_0089_table_001.csv
+- page 90, table 1: 24 row(s) x 21 column(s) -> tables/page_0090_table_001.csv
+- page 91, table 1: 24 row(s) x 21 column(s) -> tables/page_0091_table_001.csv
+- page 92, table 1: 24 row(s) x 21 column(s) -> tables/page_0092_table_001.csv
+- page 93, table 1: 24 row(s) x 20 column(s) -> tables/page_0093_table_001.csv
+- page 94, table 1: 24 row(s) x 21 column(s) -> tables/page_0094_table_001.csv
+- page 95, table 1: 24 row(s) x 21 column(s) -> tables/page_0095_table_001.csv
+- page 96, table 1: 24 row(s) x 20 column(s) -> tables/page_0096_table_001.csv
+- page 97, table 1: 24 row(s) x 20 column(s) -> tables/page_0097_table_001.csv
+- page 98, table 1: 24 row(s) x 19 column(s) -> tables/page_0098_table_001.csv
+- page 99, table 1: 24 row(s) x 20 column(s) -> tables/page_0099_table_001.csv
+- page 100, table 1: 24 row(s) x 20 column(s) -> tables/page_0100_table_001.csv
+- page 101, table 1: 24 row(s) x 20 column(s) -> tables/page_0101_table_001.csv
+- page 102, table 1: 24 row(s) x 22 column(s) -> tables/page_0102_table_001.csv
+- page 103, table 1: 24 row(s) x 19 column(s) -> tables/page_0103_table_001.csv
+- page 104, table 1: 24 row(s) x 20 column(s) -> tables/page_0104_table_001.csv
+- page 105, table 1: 24 row(s) x 20 column(s) -> tables/page_0105_table_001.csv
+- page 106, table 1: 24 row(s) x 19 column(s) -> tables/page_0106_table_001.csv
+- page 107, table 1: 24 row(s) x 20 column(s) -> tables/page_0107_table_001.csv
+- page 108, table 1: 24 row(s) x 19 column(s) -> tables/page_0108_table_001.csv
+- page 109, table 1: 24 row(s) x 20 column(s) -> tables/page_0109_table_001.csv
+- page 115, table 1: 5 row(s) x 21 column(s) -> tables/page_0115_table_001.csv
+- page 116, table 1: 5 row(s) x 23 column(s) -> tables/page_0116_table_001.csv
+- page 117, table 1: 5 row(s) x 21 column(s) -> tables/page_0117_table_001.csv
+- page 118, table 1: 5 row(s) x 21 column(s) -> tables/page_0118_table_001.csv
+- page 119, table 1: 5 row(s) x 21 column(s) -> tables/page_0119_table_001.csv
+- page 120, table 1: 5 row(s) x 21 column(s) -> tables/page_0120_table_001.csv
+- page 121, table 1: 5 row(s) x 21 column(s) -> tables/page_0121_table_001.csv
+- page 122, table 1: 5 row(s) x 21 column(s) -> tables/page_0122_table_001.csv
+- page 123, table 1: 5 row(s) x 21 column(s) -> tables/page_0123_table_001.csv
+- page 124, table 1: 5 row(s) x 21 column(s) -> tables/page_0124_table_001.csv
+- page 125, table 1: 5 row(s) x 21 column(s) -> tables/page_0125_table_001.csv
+- page 126, table 1: 50 row(s) x 16 column(s) -> tables/page_0126_table_001.csv
+- page 127, table 1: 48 row(s) x 16 column(s) -> tables/page_0127_table_001.csv
+- page 129, table 1: 4 row(s) x 10 column(s) -> tables/page_0129_table_001.csv
+- page 129, table 2: 32 row(s) x 11 column(s) -> tables/page_0129_table_002.csv
+- page 129, table 3: 4 row(s) x 4 column(s) -> tables/page_0129_table_003.csv
+- page 130, table 1: 4 row(s) x 9 column(s) -> tables/page_0130_table_001.csv
+- page 130, table 2: 31 row(s) x 15 column(s) -> tables/page_0130_table_002.csv
+- page 130, table 3: 4 row(s) x 3 column(s) -> tables/page_0130_table_003.csv
+- page 131, table 1: 6 row(s) x 27 column(s) -> tables/page_0131_table_001.csv
+- page 131, table 2: 38 row(s) x 17 column(s) -> tables/page_0131_table_002.csv
+- page 132, table 1: 53 row(s) x 33 column(s) -> tables/page_0132_table_001.csv
+- page 133, table 1: 35 row(s) x 42 column(s) -> tables/page_0133_table_001.csv
+- page 133, table 2: 2 row(s) x 1 column(s) -> tables/page_0133_table_002.csv
+- page 133, table 3: 2 row(s) x 1 column(s) -> tables/page_0133_table_003.csv
+- page 133, table 4: 3 row(s) x 4 column(s) -> tables/page_0133_table_004.csv
+- page 134, table 1: 4 row(s) x 17 column(s) -> tables/page_0134_table_001.csv
+- page 134, table 2: 15 row(s) x 22 column(s) -> tables/page_0134_table_002.csv
+- page 134, table 3: 3 row(s) x 4 column(s) -> tables/page_0134_table_003.csv
+- page 135, table 1: 3 row(s) x 10 column(s) -> tables/page_0135_table_001.csv
+- page 135, table 2: 12 row(s) x 21 column(s) -> tables/page_0135_table_002.csv
+- page 135, table 3: 3 row(s) x 3 column(s) -> tables/page_0135_table_003.csv
+- page 136, table 1: 4 row(s) x 10 column(s) -> tables/page_0136_table_001.csv
+- page 136, table 2: 13 row(s) x 21 column(s) -> tables/page_0136_table_002.csv
+- page 136, table 3: 3 row(s) x 4 column(s) -> tables/page_0136_table_003.csv
+
+OUTPUT FILES
+------------------------------------------------------------
+Metadata: C:\Users\Administrator\Documents\Main Folder\ESS\New folder\data\processed\AgSS_88f51c4ca198\extraction_metadata.json
+Text JSON: C:\Users\Administrator\Documents\Main Folder\ESS\New folder\data\processed\AgSS_88f51c4ca198\text.json
+Table index: C:\Users\Administrator\Documents\Main Folder\ESS\New folder\data\processed\AgSS_88f51c4ca198\tables_index.csv
+Tables directory: C:\Users\Administrator\Documents\Main Folder\ESS\New folder\data\processed\AgSS_88f51c4ca198\tables
+
+OCR was not performed. Missing values and headers were not invented.

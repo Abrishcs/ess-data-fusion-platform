@@ -1,0 +1,409 @@
+ESS Data Quality Assessment Report
+============================================================
+Document ID : AgSS_88f51c4ca198
+Filename    : The 2014 EC Meher Season Report on Area and Production of Major Crops_Final.pdf
+Dataset     : AgSS
+Assessed at : 2026-11-20T11:03:20.757155+00:00
+Extraction  : completed_with_warnings
+
+OVERALL STATUS: Poor
+
+Status formula
+----------------------------------------
+Not Assessable: extraction failed or no output. Poor: completeness < 60% or structural check failed. Needs Review: any issue, including duplicate/potential-duplicate rows, data-type or date/year concerns, or extractor warnings. Good: no issues and 100% complete.
+
+Quality indicators
+----------------------------------------
+  Completeness (all assessed cells) : 15.2 %
+  Completeness method               : Total non-missing cells / total cells across all assessed tables.
+  Non-missing / total cells         : 7699 / 50686
+  Structural consistency            : OK
+  Duplicate data rows               : 0
+  Potential duplicate records       : 0
+  Data-type issue count             : 205
+  Total issues                      : 3122
+  Document-level issues             : 209
+  Table-level issues                : 2913
+
+Extraction summary
+----------------------------------------
+  Pages processed  : 136
+  Pages with text  : 136
+  Empty pages      : none
+  Image-only pages : none
+  Likely scanned   : False
+  Tables extracted : 125
+  Tables with data : 125
+
+Per-table quality
+----------------------------------------
+  Table 1 (page 14, table 1) - Poor  |  completeness: 23.8%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 14
+  Table 2 (page 17, table 1) - Poor  |  completeness: 16.8%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 36
+  Table 3 (page 20, table 1) - Poor  |  completeness: 5.8%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 25
+  Table 4 (page 23, table 1) - Poor  |  completeness: 17.1%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 33
+  Table 5 (page 24, table 1) - Poor  |  completeness: 17.3%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 19
+  Table 6 (page 25, table 1) - Poor  |  completeness: 18.1%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 21
+  Table 7 (page 26, table 1) - Poor  |  completeness: 18.1%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 21
+  Table 8 (page 27, table 1) - Poor  |  completeness: 18.1%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 21
+  Table 9 (page 28, table 1) - Poor  |  completeness: 19.1%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 20
+  Table 10 (page 29, table 1) - Poor  |  completeness: 19.1%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 20
+  Table 11 (page 30, table 1) - Poor  |  completeness: 15.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 29
+  Table 12 (page 31, table 1) - Poor  |  completeness: 15.4%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 28
+  Table 13 (page 32, table 1) - Poor  |  completeness: 15.9%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 25
+  Table 14 (page 33, table 1) - Poor  |  completeness: 15.9%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 26
+  Table 15 (page 34, table 1) - Poor  |  completeness: 16.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 25
+  Table 16 (page 35, table 1) - Poor  |  completeness: 17.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 26
+  Table 17 (page 36, table 1) - Poor  |  completeness: 16.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 24
+  Table 18 (page 37, table 1) - Poor  |  completeness: 16.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 25
+  Table 19 (page 38, table 1) - Poor  |  completeness: 16.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 23
+  Table 20 (page 39, table 1) - Poor  |  completeness: 15.9%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 26
+  Table 21 (page 40, table 1) - Poor  |  completeness: 16.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 25
+  Table 22 (page 41, table 1) - Poor  |  completeness: 15.9%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 26
+  Table 23 (page 42, table 1) - Poor  |  completeness: 15.9%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 23
+  Table 24 (page 43, table 1) - Poor  |  completeness: 11.5%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 29
+  Table 25 (page 44, table 1) - Poor  |  completeness: 16.2%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 23
+  Table 26 (page 45, table 1) - Poor  |  completeness: 14.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 24
+  Table 27 (page 46, table 1) - Poor  |  completeness: 14.2%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 28
+  Table 28 (page 47, table 1) - Poor  |  completeness: 15.4%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 26
+  Table 29 (page 48, table 1) - Poor  |  completeness: 15.4%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 23
+  Table 30 (page 49, table 1) - Poor  |  completeness: 15.9%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 25
+  Table 31 (page 50, table 1) - Poor  |  completeness: 15.9%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 23
+  Table 32 (page 51, table 1) - Poor  |  completeness: 15.4%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 25
+  Table 33 (page 52, table 1) - Poor  |  completeness: 15.9%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 26
+  Table 34 (page 53, table 1) - Poor  |  completeness: 15.9%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 26
+  Table 35 (page 54, table 1) - Poor  |  completeness: 11.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 31
+  Table 36 (page 55, table 1) - Poor  |  completeness: 12.3%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 31
+  Table 37 (page 56, table 1) - Poor  |  completeness: 15.4%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 24
+  Table 38 (page 57, table 1) - Poor  |  completeness: 15.4%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 25
+  Table 39 (page 58, table 1) - Poor  |  completeness: 16.2%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 24
+  Table 40 (page 59, table 1) - Poor  |  completeness: 14.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 26
+  Table 41 (page 60, table 1) - Poor  |  completeness: 14.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 26
+  Table 42 (page 61, table 1) - Poor  |  completeness: 15.4%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 23
+  Table 43 (page 62, table 1) - Poor  |  completeness: 15.4%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 25
+  Table 44 (page 63, table 1) - Poor  |  completeness: 11.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 31
+  Table 45 (page 64, table 1) - Poor  |  completeness: 14.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 22
+  Table 46 (page 65, table 1) - Poor  |  completeness: 16.1%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 23
+  Table 47 (page 66, table 1) - Poor  |  completeness: 16.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 22
+  Table 48 (page 67, table 1) - Poor  |  completeness: 16.4%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 23
+  Table 49 (page 68, table 1) - Poor  |  completeness: 17.2%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 22
+  Table 50 (page 69, table 1) - Poor  |  completeness: 17.2%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 22
+  Table 51 (page 70, table 1) - Poor  |  completeness: 16.1%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 23
+  Table 52 (page 71, table 1) - Poor  |  completeness: 16.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 22
+  Table 53 (page 72, table 1) - Poor  |  completeness: 17.2%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 22
+  Table 54 (page 73, table 1) - Poor  |  completeness: 15.4%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 22
+  Table 55 (page 74, table 1) - Poor  |  completeness: 17.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 20
+  Table 56 (page 75, table 1) - Poor  |  completeness: 17.2%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 22
+  Table 57 (page 76, table 1) - Poor  |  completeness: 17.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 22
+  Table 58 (page 77, table 1) - Poor  |  completeness: 14.3%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 27
+  Table 59 (page 78, table 1) - Poor  |  completeness: 17.6%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 22
+  Table 60 (page 79, table 1) - Poor  |  completeness: 17.6%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 23
+  Table 61 (page 80, table 1) - Poor  |  completeness: 17.6%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 22
+  Table 62 (page 81, table 1) - Poor  |  completeness: 15.4%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 25
+  Table 63 (page 82, table 1) - Poor  |  completeness: 17.1%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 24
+  Table 64 (page 83, table 1) - Poor  |  completeness: 14.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 27
+  Table 65 (page 84, table 1) - Poor  |  completeness: 14.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 26
+  Table 66 (page 85, table 1) - Poor  |  completeness: 15.4%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 25
+  Table 67 (page 86, table 1) - Poor  |  completeness: 14.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 27
+  Table 68 (page 87, table 1) - Poor  |  completeness: 14.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 26
+  Table 69 (page 88, table 1) - Poor  |  completeness: 14.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 26
+  Table 70 (page 89, table 1) - Poor  |  completeness: 14.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 27
+  Table 71 (page 90, table 1) - Poor  |  completeness: 14.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 27
+  Table 72 (page 91, table 1) - Poor  |  completeness: 14.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 27
+  Table 73 (page 92, table 1) - Poor  |  completeness: 14.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 27
+  Table 74 (page 93, table 1) - Poor  |  completeness: 15.4%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 26
+  Table 75 (page 94, table 1) - Poor  |  completeness: 14.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 27
+  Table 76 (page 95, table 1) - Poor  |  completeness: 14.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 27
+  Table 77 (page 96, table 1) - Poor  |  completeness: 15.4%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 26
+  Table 78 (page 97, table 1) - Poor  |  completeness: 15.4%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 26
+  Table 79 (page 98, table 1) - Poor  |  completeness: 16.2%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 24
+  Table 80 (page 99, table 1) - Poor  |  completeness: 15.4%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 25
+  Table 81 (page 100, table 1) - Poor  |  completeness: 15.4%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 26
+  Table 82 (page 101, table 1) - Poor  |  completeness: 15.4%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 23
+  Table 83 (page 102, table 1) - Poor  |  completeness: 15.2%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 35
+  Table 84 (page 103, table 1) - Poor  |  completeness: 16.2%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 23
+  Table 85 (page 104, table 1) - Poor  |  completeness: 17.2%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 22
+  Table 86 (page 105, table 1) - Poor  |  completeness: 17.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 20
+  Table 87 (page 106, table 1) - Poor  |  completeness: 16.5%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 21
+  Table 88 (page 107, table 1) - Poor  |  completeness: 17.2%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 22
+  Table 89 (page 108, table 1) - Poor  |  completeness: 17.6%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 23
+  Table 90 (page 109, table 1) - Poor  |  completeness: 16.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 24
+  Table 91 (page 115, table 1) - Poor  |  completeness: 16.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 26
+  Table 92 (page 116, table 1) - Poor  |  completeness: 15.2%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 30
+  Table 93 (page 117, table 1) - Poor  |  completeness: 16.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 28
+  Table 94 (page 118, table 1) - Poor  |  completeness: 16.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 28
+  Table 95 (page 119, table 1) - Poor  |  completeness: 16.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 28
+  Table 96 (page 120, table 1) - Poor  |  completeness: 16.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 28
+  Table 97 (page 121, table 1) - Poor  |  completeness: 16.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 28
+  Table 98 (page 122, table 1) - Poor  |  completeness: 16.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 28
+  Table 99 (page 123, table 1) - Poor  |  completeness: 16.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 28
+  Table 100 (page 124, table 1) - Poor  |  completeness: 16.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 28
+  Table 101 (page 125, table 1) - Poor  |  completeness: 16.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 28
+  Table 102 (page 126, table 1) - Poor  |  completeness: 31.8%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 18
+  Table 103 (page 127, table 1) - Poor  |  completeness: 32.2%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 16
+  Table 104 (page 129, table 1) - Poor  |  completeness: 16.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 14
+  Table 105 (page 129, table 2) - Poor  |  completeness: 2.3%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 15
+  Table 106 (page 129, table 3) - Poor  |  completeness: 25.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 6
+  Table 107 (page 130, table 1) - Poor  |  completeness: 18.5%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 13
+  Table 108 (page 130, table 2) - Poor  |  completeness: 2.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 19
+  Table 109 (page 130, table 3) - Poor  |  completeness: 33.3%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 5
+  Table 110 (page 131, table 1) - Poor  |  completeness: 11.9%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 31
+  Table 111 (page 131, table 2) - Poor  |  completeness: 11.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 20
+  Table 112 (page 132, table 1) - Poor  |  completeness: 4.6%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 37
+  Table 113 (page 133, table 1) - Poor  |  completeness: 5.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 46
+  Table 114 (page 133, table 2) - Needs Review  |  completeness: 100.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 2
+  Table 115 (page 133, table 3) - Needs Review  |  completeness: 100.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 2
+  Table 116 (page 133, table 4) - Poor  |  completeness: 25.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 6
+  Table 117 (page 134, table 1) - Poor  |  completeness: 17.6%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 21
+  Table 118 (page 134, table 2) - Poor  |  completeness: 11.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 24
+  Table 119 (page 134, table 3) - Poor  |  completeness: 25.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 6
+  Table 120 (page 135, table 1) - Poor  |  completeness: 25.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 9
+  Table 121 (page 135, table 2) - Poor  |  completeness: 9.5%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 25
+  Table 122 (page 135, table 3) - Poor  |  completeness: 0.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 5
+  Table 123 (page 136, table 1) - Poor  |  completeness: 16.7%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 14
+  Table 124 (page 136, table 2) - Poor  |  completeness: 9.9%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 25
+  Table 125 (page 136, table 3) - Poor  |  completeness: 25.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 6
+
+Document-level issues
+----------------------------------------
+  [INFO]  Extractor warning: Page 14 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 17 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 20 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 23 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 24 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 25 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 25 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 26 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 26 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 27 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 27 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 28 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 28 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 29 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 29 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 30 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 30 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 31 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 31 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 32 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 32 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 33 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 33 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 34 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 34 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 35 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 35 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 36 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 36 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 37 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 37 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 38 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 38 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 39 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 39 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 40 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 40 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 41 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 41 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 42 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 42 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 43 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 44 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 45 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 46 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 46 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 47 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 47 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 48 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 48 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 49 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 49 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 50 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 50 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 51 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 51 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 52 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 52 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 53 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 53 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 54 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 55 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 55 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 56 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 57 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 57 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 58 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 58 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 59 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 59 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 60 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 60 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 61 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 61 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 62 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 62 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 63 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 64 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 65 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 65 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 66 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 66 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 67 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 67 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 68 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 68 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 69 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 69 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 70 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 70 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 71 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 71 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 72 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 72 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 73 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 74 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 75 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 75 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 76 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 76 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 77 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 77 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 78 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 78 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 79 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 79 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 80 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 80 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 81 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 81 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 82 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 82 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 83 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 83 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 84 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 84 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 85 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 85 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 86 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 86 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 87 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 87 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 88 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 88 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 89 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 89 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 90 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 90 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 91 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 91 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 92 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 92 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 93 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 93 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 94 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 94 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 95 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 95 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 96 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 96 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 97 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 97 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 98 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 98 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 99 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 99 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 100 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 100 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 101 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 101 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 102 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 102 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 103 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 103 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 104 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 104 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 105 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 106 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 107 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 107 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 108 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 108 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 109 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 109 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 115 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 116 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 116 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 117 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 117 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 118 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 118 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 119 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 119 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 120 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 120 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 121 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 121 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 122 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 122 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 123 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 123 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 124 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 124 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 125 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 125 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 126 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 127 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 127 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  [INFO]  Extractor warning: Page 129 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 129 table 2: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 129 table 3: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 130 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 130 table 2: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 130 table 3: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 131 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 131 table 2: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 132 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 133 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 133 table 2: Single-column table may be a text block rather than a statistical table.
+  [INFO]  Extractor warning: Page 133 table 3: Single-column table may be a text block rather than a statistical table.
+  [INFO]  Extractor warning: Page 133 table 4: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 134 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 134 table 2: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 134 table 3: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 135 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 135 table 2: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 136 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 136 table 2: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 136 table 3: Header row contains empty cells; original blanks were preserved.
+
+Extraction warnings (209)
+----------------------------------------
+  Page 14 table 1: Header row contains empty cells; original blanks were preserved.
+  Page 17 table 1: Header row contains empty cells; original blanks were preserved.
+  Page 20 table 1: Header row contains empty cells; original blanks were preserved.
+  Page 23 table 1: Header row contains empty cells; original blanks were preserved.
+  Page 24 table 1: Header row contains empty cells; original blanks were preserved.
+  Page 25 table 1: Header row contains empty cells; original blanks were preserved.
+  Page 25 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  Page 26 table 1: Header row contains empty cells; original blanks were preserved.
+  Page 26 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  Page 27 table 1: Header row contains empty cells; original blanks were preserved.
+  Page 27 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  Page 28 table 1: Header row contains empty cells; original blanks were preserved.
+  Page 28 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  Page 29 table 1: Header row contains empty cells; original blanks were preserved.
+  Page 29 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  Page 30 table 1: Header row contains empty cells; original blanks were preserved.
+  Page 30 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  Page 31 table 1: Header row contains empty cells; original blanks were preserved.
+  Page 31 table 1: Header matches the previous page's table; this may be a continuation. Rows are preserved separately and were not merged.
+  Page 32 table 1: Header row contains empty cells; original blanks were preserved.
+  ... and 189 more (see quality_report.json).
+
+Output files
+----------------------------------------
+  quality_report_json : C:\Users\Administrator\Documents\Main Folder\ESS\New folder\data\processed\AgSS_88f51c4ca198\quality\quality_report.json
+  table_quality_csv : C:\Users\Administrator\Documents\Main Folder\ESS\New folder\data\processed\AgSS_88f51c4ca198\quality\table_quality.csv
+
+NOTE: This report does not modify extraction outputs.
+NOTE: Issues are observations, not automatic corrections.
+NOTE: AgSS and CPI schemas are assessed separately.

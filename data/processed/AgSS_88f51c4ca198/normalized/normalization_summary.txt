@@ -1,0 +1,27 @@
+AgSS layout-aware normalization
+================================
+
+Generated: 2026-11-19T06:55:37.075621+00:00
+Document: The 2014 EC Meher Season Report on Area and Production of Major Crops_Final.pdf
+Source PDF: C:\Users\Administrator\Documents\Main Folder\ESS\New folder\data\raw\AgSS\88f51c4ca198ad9274898e191748e1d22d7e6c909290777a5a69e31af2554833.pdf
+Status: completed
+
+Raw extraction: untouched
+Official raw quality report: Poor (15.2% completeness)
+
+Normalized core crop tables: 97 of 97
+Core crop rows: 5820
+Core value cells: 24600
+Core missing cells: 669
+Core completeness: 97.28%
+
+Pages by classification:
+  - Core crop table (4 value columns): 86
+  - Core crop table (6 value columns): 11
+  - Summary table (not normalized): 10
+  - Appendix/form (not normalized): 17
+  - Other page (not normalized): 12
+
+The normalized completeness figure covers only the core crop-table value cells. It is not the official quality status and does not replace quality/quality_report.json.
+
+No values were invented. Crop labels were not renamed. Missing cells remain empty. The printed markers -, * and similar markers are preserved and counted as present.

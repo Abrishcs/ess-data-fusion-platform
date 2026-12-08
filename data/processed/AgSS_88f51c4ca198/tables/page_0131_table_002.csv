@@ -1,0 +1,69 @@
+﻿15,16,17,,,,,,,,,,,,,,
+"S.
+No.",Questions for the holder,Parcel No.,,,,,,,,Plot/field No.,,,,,,
+,,"The field is covered by: Single crop = 1
+Mixed crops = 2 Other land use = 3",,,,,,,,,,,,,,
+,,"Crop/other land use
+name",,,,,,Crop name,,,,,Crop name,,,
+,,,,,,,,,,,,,,,,
+,,Code,,,,,,Code,,,,,Code,,,
+1,Type of holding: Own = 1 Rented in = 2 Sharecrop in = 3 Other (specify) = 4,,,,,,,,,,,,,,,
+1.1,"For how much did you rent this plot? If it is your own, how much would you pay if you
+rent it? (If it is share cropped in, estimate the share of the production that you will
+share to the owner of the plot in birr).",,,,,,,,,,,,,,,
+2,Is the field under extension program/ Service? Yes = 1 No = 2,,,,,,,,,,,,,,,
+3,Was this field /plot Irrigated? Yes = 1 No = 2  Q4,,,,,,,,,,,,,,,
+3.1,"If it was irrigated, source of water: River = 1 Lake = 2 Pond = 3
+Harvested water = 4 Well/ground water = 5 Dam = 6 other (specify) = 7",,,,,,,,,,,,,,,
+3.2,Type of irrigation: Full/conventional irrigation = 1 Supplemental irrigation = 2,,,,,,,,,,,,,,,
+4,"How many times was the field tilled in this production season? Zero tillage (direct
+drill/seedling) = 1 Tilled once = 2 Tilled two times = 3 Tilled three or more times = 4
+Not at all(not cultivated) = 5",,,,,,,,,,,,,,,
+4.1,Slope of the field/plot: Plain = 1 partially slopy = 2 slopy = 3,,,,,,,,,,,,,,,
+5,"Did you use prevention methods against soil erosion on this field?
+Yes = 1 No = 2  Q6",,,,,,,,,,,,,,,
+5.1,"If the answer to Q5 is Yes, main soil erosion preventive method used: Terracing = 1
+Bund = 2 Planting trees = 3 Plough across the contour = 4 Rotational grazing = 5
+avoiding grazing = 6 Creating grassed waterways = 7 Other (specify) = 8",,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+6,"Do you apply any method to maintain /improve soil organic matters on this
+field/plot? Yes = 1 No = 2  Q7",,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+6.1,"(If the response to Q6 is YES, what method do you mainly used?
+Growing annual crops in rows between perennial crops = 1 maintaining continuous
+soil cover (residues) = 2 Maximizing the use of organic matter sources =3 Using
+appropriate placement of nitrogen fertilizers = 4 Avoiding grazing = 5 Increasing the
+complexity of the crop rotations = 6 intercropping the complexity crop rotations with
+leguminous crops = 7 other = 8",,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+7,"How were seeds planted/ sowed? (For only Temporary crops)
+Broadcasting = 1 Row planting = 2",,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+8,"If more than one crop grown or if crops were intercropped, give the percentage of
+land devoted to each crop (the total percentage should equals 100).",,,,,,,,,,,,,,,
+9,"Number of Plants or trees on the field (for permanent crops only). (exclude
+chat, pineapple and sugarcane)",,,,,,,,,,,,,,,
+10,"Number of matured plants or trees (in full production) on the field (exclude chat,
+pineapple and sugarcane)",,,,,,,,,,,,,,,
+11,"Of the total area of this field, what percent of it is devoted to trees in full production
+(for each crop type)?",,,,,,,,,,,,,,,
+12,"(For “enset” trees only) Number of trees harvested/to be harvested in the production
+season:",,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+13,Type of seed/seedling sowed/planted: Improved seed = 1 local seed = 2  Q16,,,,,,,,,,,,,,,
+13.1,"If code 1 for Q13, the seed used was: (For only Temporary crops)
+New improved seed for this production season = 1 Improved seed left over from last
+year production season = 2 Improved seed saved from previous harvest = 3 (if Code 2
+or 3 for Q13.1, Q16)",,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+13.2,"If code 1 for Q13.1, From whom/or institution did you obtain/purchase the seed?
+Code (a)፡ (codes are available in enumerators manual).",,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,
+14,"(For Cereals, Pulses and Oil seeds only: ) If improved seeds are used, (If code 1 for
+Q13, quantity of seed used (in Kg)",Kg,,,Gm,,,Kg,,Gm,,,Kg,Gm,,
+,,,,,,,,,,,,,,,,
+15,"(For Cereals, Pulses and Oil seeds only): If improved seeds are used, (If code 1 in
+Q13), Total cost of seed(Birr)",Birr,,,Cents,,,Birr,,"Cent
+s",,,Birr,"Cent
+s",,
+,,,,,,,,,,,,,,,,

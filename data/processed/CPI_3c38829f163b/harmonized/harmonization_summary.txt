@@ -3,8 +3,9 @@ ESS Data Harmonization Report
 Document ID : CPI_3c38829f163b
 Filename    : 1.Inflation Report Mar, EFY 2017 final.pdf
 Dataset     : CPI
-Started at  : 2026-11-18T12:06:53.033195+00:00
-Finished at : 2026-11-18T12:06:53.108845+00:00
+Table source: raw_extraction
+Started at  : 2026-11-29T06:39:29.953925+00:00
+Finished at : 2026-11-29T06:39:29.982062+00:00
 Extraction  : completed_with_warnings
 
 OVERALL STATUS: Harmonized with Review Items
@@ -20,7 +21,7 @@ Mapping configuration
 
 Harmonization counts
 ----------------------------------------
-  Tables extracted        : 16
+  Tables in source        : 16
   Tables matched          : 4
   Tables harmonized       : 4
   Tables skipped          : 12
@@ -116,6 +117,7 @@ Limitations
   - No calendar conversion is performed. Period standardization is limited to explicitly configured labels; years are never inferred.
   - Unit conversion is limited to numerical factors declared in the mapping configuration. No unit is assumed.
   - Harmonization preserves extracted source values but does not modify the original PDFs, extraction CSVs, extraction metadata or quality reports.
+  - A mapping configuration may explicitly use a separately published normalized core-table set. This does not replace or alter the official raw quality report.
   - Harmonized output is not a fused dataset and does not authorize fusion.
   - Month-only period labels are deliberately left unmatched because the year is not explicit in the extracted row. No year or sequence is inferred.
   - CPI item labels that are truncated or malformed in the extracted text (for example 'Major Food and Non-Alcoholic Bever- ge components', 'read and Cereals', 'estaurants and Hotels', 'Housing, Water, Electricity, Gas and Other uels' and 'urnishings, Household Equipment and outine Maintenance of the House') are deliberately left unmatched rather than repaired by guessing.

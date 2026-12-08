@@ -1,0 +1,90 @@
+{
+  "bridge_id": "agss_crop_to_cpi_food_bridge_v1",
+  "name": "AgSS Crop to CPI Food Commodity Concordance Bridge",
+  "version": "1.0.0",
+  "mapping_version": "1.0.0",
+  "description": "Statistical concordance bridge linking Ethiopian Agricultural Sample Survey (AgSS) major crop categories with Consumer Price Index (CPI) food consumption items.",
+  "source_dataset": "AgSS",
+  "target_dataset": "CPI",
+  "source_taxonomy": "AgSS Core Crop Classification (Meher Season)",
+  "target_taxonomy": "CPI COICOP Major Food Components",
+  "mappings": [
+    {
+      "source_crop": "Grain Crops",
+      "target_cpi_item": "Major Food and Non-Alcoholic Bever- ge components",
+      "concordance_level": "broad_aggregate",
+      "description": "Total grain production mapped to broad food index."
+    },
+    {
+      "source_crop": "Cereals",
+      "target_cpi_item": "read and Cereals",
+      "concordance_level": "category_aggregate",
+      "description": "Total cereal crop production mapped to Bread and Cereals price index."
+    },
+    {
+      "source_crop": "Teff",
+      "target_cpi_item": "read and Cereals",
+      "concordance_level": "commodity_to_group",
+      "description": "Teff harvest volume feeding into retail Bread and Cereals price movements."
+    },
+    {
+      "source_crop": "Wheat",
+      "target_cpi_item": "read and Cereals",
+      "concordance_level": "commodity_to_group",
+      "description": "Wheat harvest volume feeding into retail Bread and Cereals price movements."
+    },
+    {
+      "source_crop": "Barley",
+      "target_cpi_item": "read and Cereals",
+      "concordance_level": "commodity_to_group",
+      "description": "Barley harvest volume feeding into retail Bread and Cereals price movements."
+    },
+    {
+      "source_crop": "Maize",
+      "target_cpi_item": "read and Cereals",
+      "concordance_level": "commodity_to_group",
+      "description": "Maize harvest volume feeding into retail Bread and Cereals price movements."
+    },
+    {
+      "source_crop": "Sorghum",
+      "target_cpi_item": "read and Cereals",
+      "concordance_level": "commodity_to_group",
+      "description": "Sorghum harvest volume feeding into retail Bread and Cereals price movements."
+    },
+    {
+      "source_crop": "Finger millet",
+      "target_cpi_item": "read and Cereals",
+      "concordance_level": "commodity_to_group",
+      "description": "Finger millet harvest volume feeding into retail Bread and Cereals price movements."
+    },
+    {
+      "source_crop": "Pulses",
+      "target_cpi_item": "Major Food and Non-Alcoholic Bever- ge components",
+      "concordance_level": "category_to_broad_aggregate",
+      "description": "Pulses aggregate mapped to overall food inflation component."
+    },
+    {
+      "source_crop": "Oilseeds",
+      "target_cpi_item": "Other Food Products",
+      "concordance_level": "category_to_group",
+      "description": "Oilseeds production mapped to processed food products price index."
+    },
+    {
+      "source_crop": "Vegetables",
+      "target_cpi_item": "Vegetables",
+      "concordance_level": "exact_category",
+      "description": "Vegetables production mapped directly to CPI Vegetables price index."
+    }
+  ],
+  "temporal_alignment": {
+    "harvest_period": "2014 Meher",
+    "market_price_period": "March EFY 2017",
+    "rationale": "Meher harvest provides primary domestic grain supply for subsequent market distribution cycles."
+  },
+  "limitations": [
+    "Statistical concordance bridge; does not imply identical micro-level observation units.",
+    "Retail price movements reflect transportation, marketing margins, and import parity in addition to domestic farmgate production.",
+    "Must be reviewed and authorized by an official statistician/economist before policy publication."
+  ]
+}
+

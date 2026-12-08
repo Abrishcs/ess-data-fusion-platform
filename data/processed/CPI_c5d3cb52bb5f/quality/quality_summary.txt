@@ -1,0 +1,98 @@
+ESS Data Quality Assessment Report
+============================================================
+Document ID : CPI_c5d3cb52bb5f
+Filename    : 1.Inflation Report Nov, EFY 2017 final.pdf
+Dataset     : CPI
+Assessed at : 2026-11-29T03:58:55.926837+00:00
+Extraction  : completed_with_warnings
+
+OVERALL STATUS: Needs Review
+
+Status formula
+----------------------------------------
+Not Assessable: extraction failed or no output. Poor: completeness < 60% or structural check failed. Needs Review: any issue, including duplicate/potential-duplicate rows, data-type or date/year concerns, or extractor warnings. Good: no issues and 100% complete.
+
+Quality indicators
+----------------------------------------
+  Completeness (all assessed cells) : 76.4 %
+  Completeness method               : Total non-missing cells / total cells across all assessed tables.
+  Non-missing / total cells         : 256 / 335
+  Structural consistency            : OK
+  Duplicate data rows               : 1
+  Potential duplicate records       : 0
+  Data-type issue count             : 8
+  Total issues                      : 57
+  Document-level issues             : 14
+  Table-level issues                : 43
+
+Extraction summary
+----------------------------------------
+  Pages processed  : 12
+  Pages with text  : 12
+  Empty pages      : none
+  Image-only pages : none
+  Likely scanned   : False
+  Tables extracted : 16
+  Tables with data : 15
+
+Per-table quality
+----------------------------------------
+  Table 1 (page 1, table 1) - Needs Review  |  completeness: 75.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 4
+  Table 2 (page 2, table 1) - Poor  |  completeness: 55.6%  |  duplicate rows: 1  |  potential duplicates: 0  |  issues: 11
+  Table 3 (page 3, table 1) - Needs Review  |  completeness: 100.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 2
+  Table 4 (page 4, table 1) - Good  |  completeness: 100.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 0
+  Table 5 (page 5, table 1) - Needs Review  |  completeness: 100.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 2
+  Table 6 (page 5, table 2) - Good  |  completeness: 100.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 0
+  Table 7 (page 6, table 1) - Needs Review  |  completeness: 100.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 2
+  Table 8 (page 6, table 2) - Needs Review  |  completeness: N/A  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 1
+  Table 9 (page 7, table 1) - Needs Review  |  completeness: 100.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 2
+  Table 10 (page 7, table 2) - Needs Review  |  completeness: 100.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 1
+  Table 11 (page 8, table 1) - Needs Review  |  completeness: 100.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 2
+  Table 12 (page 8, table 2) - Needs Review  |  completeness: 100.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 5
+  Table 13 (page 9, table 1) - Needs Review  |  completeness: 100.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 2
+  Table 14 (page 10, table 1) - Needs Review  |  completeness: 100.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 2
+  Table 15 (page 11, table 1) - Needs Review  |  completeness: 100.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 2
+  Table 16 (page 12, table 1) - Poor  |  completeness: 40.0%  |  duplicate rows: 0  |  potential duplicates: 0  |  issues: 5
+
+Document-level issues
+----------------------------------------
+  [INFO]  Extractor warning: Page 1 table 1: Single-column table may be a text block rather than a statistical table.
+  [INFO]  Extractor warning: Page 2 table 1: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 3 table 1: Single-column table may be a text block rather than a statistical table.
+  [INFO]  Extractor warning: Page 5 table 1: Single-column table may be a text block rather than a statistical table.
+  [INFO]  Extractor warning: Page 6 table 1: Single-column table may be a text block rather than a statistical table.
+  [INFO]  Extractor warning: Page 6 table 2: Only one row was detected; it is preserved as the header row.
+  [INFO]  Extractor warning: Page 6 table 2: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 7 table 1: Single-column table may be a text block rather than a statistical table.
+  [INFO]  Extractor warning: Page 8 table 1: Single-column table may be a text block rather than a statistical table.
+  [INFO]  Extractor warning: Page 8 table 2: Header row contains empty cells; original blanks were preserved.
+  [INFO]  Extractor warning: Page 9 table 1: Single-column table may be a text block rather than a statistical table.
+  [INFO]  Extractor warning: Page 10 table 1: Single-column table may be a text block rather than a statistical table.
+  [INFO]  Extractor warning: Page 11 table 1: Single-column table may be a text block rather than a statistical table.
+  [INFO]  Extractor warning: Page 12 table 1: Header row contains empty cells; original blanks were preserved.
+
+Extraction warnings (14)
+----------------------------------------
+  Page 1 table 1: Single-column table may be a text block rather than a statistical table.
+  Page 2 table 1: Header row contains empty cells; original blanks were preserved.
+  Page 3 table 1: Single-column table may be a text block rather than a statistical table.
+  Page 5 table 1: Single-column table may be a text block rather than a statistical table.
+  Page 6 table 1: Single-column table may be a text block rather than a statistical table.
+  Page 6 table 2: Only one row was detected; it is preserved as the header row.
+  Page 6 table 2: Header row contains empty cells; original blanks were preserved.
+  Page 7 table 1: Single-column table may be a text block rather than a statistical table.
+  Page 8 table 1: Single-column table may be a text block rather than a statistical table.
+  Page 8 table 2: Header row contains empty cells; original blanks were preserved.
+  Page 9 table 1: Single-column table may be a text block rather than a statistical table.
+  Page 10 table 1: Single-column table may be a text block rather than a statistical table.
+  Page 11 table 1: Single-column table may be a text block rather than a statistical table.
+  Page 12 table 1: Header row contains empty cells; original blanks were preserved.
+
+Output files
+----------------------------------------
+  quality_report_json : C:\Users\Administrator\Documents\Main Folder\ESS\New folder\data\processed\CPI_c5d3cb52bb5f\quality\quality_report.json
+  table_quality_csv : C:\Users\Administrator\Documents\Main Folder\ESS\New folder\data\processed\CPI_c5d3cb52bb5f\quality\table_quality.csv
+
+NOTE: This report does not modify extraction outputs.
+NOTE: Issues are observations, not automatic corrections.
+NOTE: AgSS and CPI schemas are assessed separately.

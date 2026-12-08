@@ -1,0 +1,193 @@
+global_table_number,page_number,table_number,csv_file,row_count,data_row_count,column_count,completeness_pct,total_cells,missing_cells,structural_ok,duplicate_row_count,potential_duplicate_count,dtype_issue_count,issue_count,overall_status
+1,14,1,tables/page_0014_table_001.csv,6,5,13,36.9,65,41,True,0,0,0,11,Poor
+2,17,1,tables/page_0017_table_001.csv,20,19,30,19.3,570,460,True,0,0,3,30,Poor
+3,17,2,tables/page_0017_table_002.csv,2,1,1,100.0,1,0,True,0,0,0,4,Needs Review
+4,20,1,tables/page_0020_table_001.csv,14,13,21,6.6,273,255,True,0,0,0,23,Poor
+5,23,1,tables/page_0023_table_001.csv,20,19,30,19.3,570,460,True,0,0,3,30,Poor
+6,23,2,tables/page_0023_table_002.csv,2,1,1,100.0,1,0,True,0,0,0,4,Needs Review
+7,24,1,tables/page_0024_table_001.csv,23,22,26,18.4,572,467,True,0,0,6,32,Poor
+8,25,1,tables/page_0025_table_001.csv,22,21,22,16.2,462,387,True,0,0,4,25,Poor
+9,26,1,tables/page_0026_table_001.csv,19,18,15,21.1,270,213,True,0,0,1,17,Poor
+10,26,2,tables/page_0026_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+11,27,1,tables/page_0027_table_001.csv,19,18,15,21.1,270,213,True,0,0,2,16,Poor
+12,27,2,tables/page_0027_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+13,28,1,tables/page_0028_table_001.csv,22,21,20,17.9,420,345,True,0,0,1,20,Poor
+14,29,1,tables/page_0029_table_001.csv,19,18,15,21.1,270,213,True,0,0,2,18,Poor
+15,29,2,tables/page_0029_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+16,30,1,tables/page_0030_table_001.csv,19,18,15,21.1,270,213,True,0,0,1,15,Poor
+17,30,2,tables/page_0030_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+18,31,1,tables/page_0031_table_001.csv,19,18,15,21.1,270,213,True,0,0,1,15,Poor
+19,31,2,tables/page_0031_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+20,32,1,tables/page_0032_table_001.csv,22,21,20,17.9,420,345,True,0,0,0,19,Poor
+21,33,1,tables/page_0033_table_001.csv,22,21,20,18.1,420,344,True,0,0,0,21,Poor
+22,34,1,tables/page_0034_table_001.csv,22,21,20,17.9,420,345,True,0,0,0,21,Poor
+23,35,1,tables/page_0035_table_001.csv,22,21,20,17.9,420,345,True,0,0,0,21,Poor
+24,36,1,tables/page_0036_table_001.csv,22,21,20,17.9,420,345,True,0,0,0,21,Poor
+25,37,1,tables/page_0037_table_001.csv,22,21,20,17.9,420,345,True,0,0,0,21,Poor
+26,38,1,tables/page_0038_table_001.csv,22,21,21,17.0,441,366,True,0,0,4,26,Poor
+27,39,1,tables/page_0039_table_001.csv,19,18,15,21.1,270,213,True,0,0,3,19,Poor
+28,39,2,tables/page_0039_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+29,40,1,tables/page_0040_table_001.csv,19,18,15,21.1,270,213,True,0,0,3,17,Poor
+30,40,2,tables/page_0040_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+31,41,1,tables/page_0041_table_001.csv,19,18,15,21.1,270,213,True,0,0,3,17,Poor
+32,41,2,tables/page_0041_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+33,42,1,tables/page_0042_table_001.csv,19,18,15,21.1,270,213,True,0,0,4,18,Poor
+34,42,2,tables/page_0042_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+35,43,1,tables/page_0043_table_001.csv,22,21,20,17.9,420,345,True,0,0,4,23,Poor
+36,44,1,tables/page_0044_table_001.csv,19,18,15,21.1,270,213,True,0,0,1,17,Poor
+37,44,2,tables/page_0044_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+38,45,1,tables/page_0045_table_001.csv,19,18,15,21.1,270,213,True,0,0,4,18,Poor
+39,45,2,tables/page_0045_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+40,46,1,tables/page_0046_table_001.csv,19,18,15,21.1,270,213,True,0,0,1,15,Poor
+41,46,2,tables/page_0046_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+42,47,1,tables/page_0047_table_001.csv,19,18,15,21.1,270,213,True,0,0,4,18,Poor
+43,47,2,tables/page_0047_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+44,48,1,tables/page_0048_table_001.csv,19,18,14,22.2,252,196,True,0,0,4,17,Poor
+45,48,2,tables/page_0048_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+46,49,1,tables/page_0049_table_001.csv,19,18,15,21.1,270,213,True,0,0,3,17,Poor
+47,49,2,tables/page_0049_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+48,50,1,tables/page_0050_table_001.csv,19,18,15,21.1,270,213,True,0,0,3,17,Poor
+49,50,2,tables/page_0050_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+50,51,1,tables/page_0051_table_001.csv,23,22,24,13.3,528,458,True,0,0,1,24,Poor
+51,52,1,tables/page_0052_table_001.csv,23,22,20,15.9,440,370,True,0,0,4,23,Poor
+52,53,1,tables/page_0053_table_001.csv,19,18,15,21.1,270,213,True,0,0,4,18,Poor
+53,53,2,tables/page_0053_table_002.csv,3,2,8,50.0,16,8,True,0,0,0,3,Poor
+54,54,1,tables/page_0054_table_001.csv,19,18,15,21.1,270,213,True,0,0,4,18,Poor
+55,54,2,tables/page_0054_table_002.csv,3,2,8,50.0,16,8,True,0,0,0,3,Poor
+56,55,1,tables/page_0055_table_001.csv,19,18,15,21.1,270,213,True,0,0,4,18,Poor
+57,55,2,tables/page_0055_table_002.csv,3,2,8,50.0,16,8,True,0,0,0,3,Poor
+58,56,1,tables/page_0056_table_001.csv,19,18,15,21.1,270,213,True,0,0,4,18,Poor
+59,56,2,tables/page_0056_table_002.csv,3,2,8,50.0,16,8,True,0,0,0,3,Poor
+60,57,1,tables/page_0057_table_001.csv,19,18,15,21.1,270,213,True,0,0,1,15,Poor
+61,57,2,tables/page_0057_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+62,58,1,tables/page_0058_table_001.csv,19,18,15,21.1,270,213,True,0,0,1,15,Poor
+63,58,2,tables/page_0058_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+64,59,1,tables/page_0059_table_001.csv,19,18,15,21.1,270,213,True,0,0,3,17,Poor
+65,59,2,tables/page_0059_table_002.csv,3,2,8,50.0,16,8,True,0,0,0,3,Poor
+66,60,1,tables/page_0060_table_001.csv,19,18,15,21.1,270,213,True,0,0,4,18,Poor
+67,60,2,tables/page_0060_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+68,61,1,tables/page_0061_table_001.csv,19,18,15,21.1,270,213,True,0,0,4,18,Poor
+69,61,2,tables/page_0061_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+70,62,1,tables/page_0062_table_001.csv,19,18,23,14.0,414,356,True,0,0,4,26,Poor
+71,62,2,tables/page_0062_table_002.csv,3,2,8,50.0,16,8,True,0,0,0,3,Poor
+72,63,1,tables/page_0063_table_001.csv,19,18,23,14.0,414,356,True,0,0,0,22,Poor
+73,63,2,tables/page_0063_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+74,64,1,tables/page_0064_table_001.csv,19,18,15,21.1,270,213,True,0,0,4,18,Poor
+75,64,2,tables/page_0064_table_002.csv,3,2,8,50.0,16,8,True,0,0,0,3,Poor
+76,65,1,tables/page_0065_table_001.csv,19,18,15,21.1,270,213,True,0,0,1,15,Poor
+77,65,2,tables/page_0065_table_002.csv,3,2,8,50.0,16,8,True,0,0,0,3,Poor
+78,66,1,tables/page_0066_table_001.csv,19,18,15,21.1,270,213,True,0,0,2,16,Poor
+79,66,2,tables/page_0066_table_002.csv,3,2,8,50.0,16,8,True,0,0,0,3,Poor
+80,67,1,tables/page_0067_table_001.csv,23,22,20,15.9,440,370,True,0,0,4,23,Poor
+81,68,1,tables/page_0068_table_001.csv,19,18,15,21.1,270,213,True,0,0,3,19,Poor
+82,68,2,tables/page_0068_table_002.csv,3,2,8,50.0,16,8,True,0,0,0,3,Poor
+83,69,1,tables/page_0069_table_001.csv,19,18,15,21.1,270,213,True,0,0,0,14,Poor
+84,69,2,tables/page_0069_table_002.csv,3,2,8,50.0,16,8,True,0,0,0,3,Poor
+85,70,1,tables/page_0070_table_001.csv,19,18,15,21.1,270,213,True,0,0,4,18,Poor
+86,70,2,tables/page_0070_table_002.csv,3,2,8,50.0,16,8,True,0,0,0,3,Poor
+87,71,1,tables/page_0071_table_001.csv,19,18,22,14.6,396,338,True,0,0,1,22,Poor
+88,71,2,tables/page_0071_table_002.csv,3,2,8,50.0,16,8,True,0,0,0,3,Poor
+89,72,1,tables/page_0072_table_001.csv,19,18,15,21.5,270,212,True,0,0,1,15,Poor
+90,72,2,tables/page_0072_table_002.csv,3,2,8,50.0,16,8,True,0,0,0,3,Poor
+91,73,1,tables/page_0073_table_001.csv,19,18,15,21.1,270,213,True,0,0,0,14,Poor
+92,73,2,tables/page_0073_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+93,74,1,tables/page_0074_table_001.csv,19,18,15,21.1,270,213,True,0,0,0,14,Poor
+94,74,2,tables/page_0074_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+95,75,1,tables/page_0075_table_001.csv,19,18,14,22.6,252,195,True,0,0,0,13,Poor
+96,75,2,tables/page_0075_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+97,76,1,tables/page_0076_table_001.csv,19,18,14,22.6,252,195,True,0,0,0,13,Poor
+98,76,2,tables/page_0076_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+99,77,1,tables/page_0077_table_001.csv,22,21,20,17.9,420,345,True,0,0,0,19,Poor
+100,78,1,tables/page_0078_table_001.csv,19,18,15,21.5,270,212,True,0,0,0,16,Poor
+101,78,2,tables/page_0078_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+102,79,1,tables/page_0079_table_001.csv,19,18,15,21.1,270,213,True,0,0,0,14,Poor
+103,79,2,tables/page_0079_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+104,80,1,tables/page_0080_table_001.csv,19,18,15,21.1,270,213,True,0,0,0,14,Poor
+105,80,2,tables/page_0080_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+106,81,1,tables/page_0081_table_001.csv,19,18,15,21.5,270,212,True,0,0,0,14,Poor
+107,81,2,tables/page_0081_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+108,82,1,tables/page_0082_table_001.csv,19,18,15,21.5,270,212,True,0,0,0,14,Poor
+109,82,2,tables/page_0082_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+110,83,1,tables/page_0083_table_001.csv,19,18,15,21.1,270,213,True,0,0,0,14,Poor
+111,83,2,tables/page_0083_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+112,84,1,tables/page_0084_table_001.csv,19,18,15,21.1,270,213,True,0,0,0,14,Poor
+113,84,2,tables/page_0084_table_002.csv,3,2,8,87.5,16,2,True,0,0,0,3,Needs Review
+114,85,1,tables/page_0085_table_001.csv,19,18,15,21.1,270,213,True,0,0,4,18,Poor
+115,85,2,tables/page_0085_table_002.csv,4,3,8,37.5,24,15,True,0,0,0,10,Poor
+116,86,1,tables/page_0086_table_001.csv,22,21,20,17.6,420,346,True,0,0,1,20,Poor
+117,87,1,tables/page_0087_table_001.csv,22,21,20,17.9,420,345,True,0,0,2,21,Poor
+118,88,1,tables/page_0088_table_001.csv,23,22,20,17.3,440,364,True,0,0,1,22,Poor
+119,89,1,tables/page_0089_table_001.csv,22,21,21,15.6,441,372,True,0,0,4,26,Poor
+120,90,1,tables/page_0090_table_001.csv,23,22,21,15.2,462,392,True,0,0,3,25,Poor
+121,91,1,tables/page_0091_table_001.csv,22,21,21,15.6,441,372,True,0,0,4,26,Poor
+122,92,1,tables/page_0092_table_001.csv,22,21,21,15.6,441,372,True,0,0,4,26,Poor
+123,93,1,tables/page_0093_table_001.csv,22,21,20,16.4,420,351,True,0,0,4,25,Poor
+124,94,1,tables/page_0094_table_001.csv,22,21,22,14.9,462,393,True,0,0,3,26,Poor
+125,95,1,tables/page_0095_table_001.csv,22,21,22,14.9,462,393,True,0,0,4,27,Poor
+126,96,1,tables/page_0096_table_001.csv,22,21,22,14.9,462,393,True,0,0,3,26,Poor
+127,97,1,tables/page_0097_table_001.csv,23,22,22,14.5,484,414,True,0,0,1,24,Poor
+128,98,1,tables/page_0098_table_001.csv,22,21,21,15.6,441,372,True,0,0,4,26,Poor
+129,99,1,tables/page_0099_table_001.csv,22,21,22,14.9,462,393,True,0,0,4,27,Poor
+130,100,1,tables/page_0100_table_001.csv,22,21,22,14.9,462,393,True,0,0,3,26,Poor
+131,101,1,tables/page_0101_table_001.csv,22,21,22,14.9,462,393,True,0,0,4,27,Poor
+132,102,1,tables/page_0102_table_001.csv,22,21,22,14.9,462,393,True,0,0,3,26,Poor
+133,103,1,tables/page_0103_table_001.csv,22,21,21,15.6,441,372,True,0,0,4,26,Poor
+134,104,1,tables/page_0104_table_001.csv,22,21,22,14.9,462,393,True,0,0,4,27,Poor
+135,105,1,tables/page_0105_table_001.csv,22,21,21,15.6,441,372,True,0,0,4,26,Poor
+136,106,1,tables/page_0106_table_001.csv,22,21,20,16.4,420,351,True,0,0,4,25,Poor
+137,107,1,tables/page_0107_table_001.csv,22,21,22,14.9,462,393,True,0,0,3,26,Poor
+138,108,1,tables/page_0108_table_001.csv,19,18,15,21.1,270,213,True,0,0,4,20,Poor
+139,108,2,tables/page_0108_table_002.csv,3,2,8,87.5,16,2,True,0,0,6,9,Needs Review
+140,109,1,tables/page_0109_table_001.csv,22,21,20,16.7,420,350,True,0,0,2,21,Poor
+141,110,1,tables/page_0110_table_001.csv,22,21,19,18.8,399,324,True,0,0,0,18,Poor
+142,111,1,tables/page_0111_table_001.csv,22,21,21,17.5,441,364,True,0,0,0,20,Poor
+143,112,1,tables/page_0112_table_001.csv,22,21,20,16.4,420,351,True,0,0,2,21,Poor
+144,113,1,tables/page_0113_table_001.csv,22,21,20,18.1,420,344,True,0,0,1,22,Poor
+145,114,1,tables/page_0114_table_001.csv,22,21,20,17.9,420,345,True,0,0,3,24,Poor
+146,115,1,tables/page_0115_table_001.csv,22,21,20,17.9,420,345,True,0,0,3,24,Poor
+147,121,1,tables/page_0121_table_001.csv,32,31,15,46.0,465,251,True,0,0,0,12,Poor
+148,122,1,tables/page_0122_table_001.csv,32,31,15,46.0,465,251,True,0,0,6,20,Poor
+149,123,1,tables/page_0123_table_001.csv,32,31,15,46.0,465,251,True,0,0,0,14,Poor
+150,124,1,tables/page_0124_table_001.csv,32,31,15,46.0,465,251,True,0,0,0,14,Poor
+151,125,1,tables/page_0125_table_001.csv,32,31,15,46.0,465,251,True,0,0,6,20,Poor
+152,126,1,tables/page_0126_table_001.csv,32,31,15,46.0,465,251,True,0,0,0,14,Poor
+153,127,1,tables/page_0127_table_001.csv,32,31,15,46.0,465,251,True,0,0,6,20,Poor
+154,128,1,tables/page_0128_table_001.csv,32,31,15,46.0,465,251,True,0,0,3,17,Poor
+155,129,1,tables/page_0129_table_001.csv,32,31,15,46.0,465,251,True,0,0,0,14,Poor
+156,130,1,tables/page_0130_table_001.csv,32,31,15,46.0,465,251,True,0,0,3,17,Poor
+157,131,1,tables/page_0131_table_001.csv,32,31,15,46.0,465,251,True,0,0,0,14,Poor
+158,132,1,tables/page_0132_table_001.csv,32,31,15,46.0,465,251,True,0,0,0,14,Poor
+159,133,1,tables/page_0133_table_001.csv,50,49,16,31.8,784,535,True,0,0,2,16,Poor
+160,134,1,tables/page_0134_table_001.csv,46,45,16,32.2,720,488,True,0,0,0,16,Poor
+161,136,1,tables/page_0136_table_001.csv,4,3,10,16.7,30,25,True,0,0,0,14,Poor
+162,136,2,tables/page_0136_table_002.csv,33,32,11,2.3,352,344,True,0,0,0,15,Poor
+163,136,3,tables/page_0136_table_003.csv,4,3,4,25.0,12,9,True,0,0,0,6,Poor
+164,137,1,tables/page_0137_table_001.csv,4,3,10,16.7,30,25,True,0,0,0,14,Poor
+165,137,2,tables/page_0137_table_002.csv,34,33,15,1.8,495,486,True,0,0,0,19,Poor
+166,137,3,tables/page_0137_table_003.csv,4,3,3,33.3,9,6,True,0,0,0,5,Poor
+167,138,1,tables/page_0138_table_001.csv,6,5,27,11.9,135,119,True,0,0,0,31,Poor
+168,138,2,tables/page_0138_table_002.csv,31,30,8,28.8,240,171,True,0,0,1,11,Poor
+169,139,1,tables/page_0139_table_001.csv,36,35,30,7.5,1050,971,True,0,0,0,33,Poor
+170,140,1,tables/page_0140_table_001.csv,27,26,20,7.1,520,483,True,0,0,0,23,Poor
+171,140,2,tables/page_0140_table_002.csv,2,1,1,100.0,1,0,True,0,0,0,2,Needs Review
+172,140,3,tables/page_0140_table_003.csv,3,2,1,100.0,2,0,True,0,0,0,2,Needs Review
+173,140,4,tables/page_0140_table_004.csv,2,1,1,100.0,1,0,True,0,0,0,2,Needs Review
+174,140,5,tables/page_0140_table_005.csv,2,1,1,100.0,1,0,True,0,0,0,2,Needs Review
+175,140,6,tables/page_0140_table_006.csv,2,1,1,100.0,1,0,True,0,0,0,2,Needs Review
+176,140,7,tables/page_0140_table_007.csv,8,7,1,100.0,7,0,True,0,1,0,3,Needs Review
+177,140,8,tables/page_0140_table_008.csv,9,8,1,100.0,8,0,True,0,0,0,2,Needs Review
+178,140,9,tables/page_0140_table_009.csv,2,1,1,100.0,1,0,True,0,0,0,2,Needs Review
+179,140,10,tables/page_0140_table_010.csv,9,8,1,100.0,8,0,True,0,0,0,2,Needs Review
+180,140,11,tables/page_0140_table_011.csv,13,12,1,100.0,12,0,True,0,0,0,2,Needs Review
+181,140,12,tables/page_0140_table_012.csv,2,1,1,100.0,1,0,True,0,0,0,2,Needs Review
+182,140,13,tables/page_0140_table_013.csv,3,2,1,100.0,2,0,True,0,0,0,2,Needs Review
+183,140,14,tables/page_0140_table_014.csv,3,2,4,25.0,8,6,True,0,0,0,6,Poor
+184,141,1,tables/page_0141_table_001.csv,4,3,17,17.6,51,42,True,0,0,0,21,Poor
+185,141,2,tables/page_0141_table_002.csv,13,12,17,15.7,204,172,True,0,0,1,19,Poor
+186,141,3,tables/page_0141_table_003.csv,3,2,4,25.0,8,6,True,0,0,0,6,Poor
+187,142,1,tables/page_0142_table_001.csv,3,2,10,25.0,20,15,True,0,0,0,9,Poor
+188,142,2,tables/page_0142_table_002.csv,14,13,21,8.1,273,251,True,0,0,0,25,Poor
+189,142,3,tables/page_0142_table_003.csv,3,2,3,0.0,6,6,True,0,0,0,5,Poor
+190,143,1,tables/page_0143_table_001.csv,4,3,10,16.7,30,25,True,0,0,0,14,Poor
+191,143,2,tables/page_0143_table_002.csv,13,12,19,11.0,228,203,True,0,0,0,23,Poor
+192,143,3,tables/page_0143_table_003.csv,3,2,4,25.0,8,6,True,0,0,0,6,Poor

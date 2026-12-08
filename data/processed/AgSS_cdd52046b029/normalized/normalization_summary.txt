@@ -1,0 +1,41 @@
+AgSS layout-aware normalization
+================================
+
+Generated: 2026-11-30T10:43:36.226366+00:00
+Document: 2013-MEHER-REPORT.FINAL_.pdf
+Source PDF: C:\Users\Administrator\Documents\Main Folder\ESS\New folder\data\raw\AgSS\cdd52046b029c0a394ed8305495eb5e3a888f64905614ff2a2f8917ef783b5af.pdf
+Status: completed_with_warnings
+
+Raw extraction: untouched
+Official raw quality report: Poor (22.3% completeness)
+
+Normalized core crop tables: 91 of 103
+Core crop rows: 5459
+Core value cells: 21836
+Core missing cells: 628
+Core completeness: 97.12%
+
+Pages by classification:
+  - Core crop table (4 value columns): 91
+  - Core crop table (6 value columns): 12
+  - Summary table (not normalized): 11
+  - Appendix/form (not normalized): 16
+  - Other page (not normalized): 13
+
+The normalized completeness figure covers only the core crop-table value cells. It is not the official quality status and does not replace quality/quality_report.json.
+
+No values were invented. Crop labels were not renamed. Missing cells remain empty. The printed markers -, * and similar markers are preserved and counted as present.
+
+Warnings:
+  - Page 121 core table was not normalized: Could not locate the first printed crop row.
+  - Page 122 core table was not normalized: Could not locate the first printed crop row.
+  - Page 123 core table was not normalized: Could not locate the first printed crop row.
+  - Page 124 core table was not normalized: Could not locate the first printed crop row.
+  - Page 125 core table was not normalized: Could not locate the first printed crop row.
+  - Page 126 core table was not normalized: Could not locate the first printed crop row.
+  - Page 127 core table was not normalized: Could not locate the first printed crop row.
+  - Page 128 core table was not normalized: Could not locate the first printed crop row.
+  - Page 129 core table was not normalized: Could not locate the first printed crop row.
+  - Page 130 core table was not normalized: Could not locate the first printed crop row.
+  - Page 131 core table was not normalized: Could not locate the first printed crop row.
+  - Page 132 core table was not normalized: Could not locate the first printed crop row.

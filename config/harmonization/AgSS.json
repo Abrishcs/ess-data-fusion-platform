@@ -1,19 +1,439 @@
 {
-  "name": "AgSS harmonization mapping (template only)",
-  "version": "0.1.0",
-  "mapping_version": "0.1.0",
+  "name": "AgSS 2014 Meher normalized core crop mapping",
+  "version": "1.0.0",
+  "mapping_version": "1.0.0",
   "dataset": "AgSS",
-  "description": "Template-only AgSS mapping configuration. No verified AgSS extraction sample or documented AgSS schema/classification mapping was available when Task 05 was completed. No source columns, target columns, value mappings, period rules or unit rules are invented here. Until a verified AgSS extraction and documented mapping are supplied, every AgSS table is reported as unmatched with review status.",
+  "table_source": "normalized_core",
+  "description": "Verified mapping for the separate normalized core crop tables of the 2014 E.C. Meher AgSS report. It reads normalized/tables/*.csv, not the sparse raw generic-grid tables. Only the 4-column and 6-column core crop-table headers are matched. The official raw quality report and raw extraction are not modified.",
   "unmatched_value_behavior": "blank",
   "cross_dataset_bridge": {
     "available": false,
-    "note": "No documented CPI-AgSS classification bridge is included. AgSS is never joined to CPI or treated as equivalent."
+    "note": "No documented CPI-AgSS classification, unit, geography or period bridge is included. AgSS is never joined to CPI or treated as equivalent."
   },
   "limitations": [
-    "No real AgSS extraction output exists in data/processed, and no AgSS PDF is registered, so no AgSS table profile can be verified.",
-    "No AgSS source/target schema, value mapping, period rule, unit rule or classification mapping has been invented.",
-    "Every AgSS table will be left unmatched until a documented AgSS mapping configuration is supplied.",
-    "No CPI-AgSS join, commodity equivalence, calendar conversion or final data fusion is performed."
+    "Verified only for the 2014 E.C. Meher report. The year, period label and calendar are constant fields tied to that document.",
+    "The normalized tables preserve aggregate rows such as 'Grain Crops' and 'Cereals'. They are not dropped, relabelled or classified.",
+    "Printed '-' and '*' markers are preserved in the original columns. Numeric targets leave them blank and flag them for review; they are never converted to zero.",
+    "Only the 4-column and 6-column normalized core crop-table headers are matched. Summary tables, appendices and forms remain in raw extraction and are not harmonized.",
+    "No CPI-AgSS classification, unit, geography or period bridge is included. No fusion is authorized.",
+    "The official raw quality report is not replaced by the separate normalized core completeness measure."
   ],
-  "profiles": []
+  "profiles": [
+    {
+      "id": "agss_core_4col",
+      "description": "Normalized 4-column AgSS core crop table: holders, area, production and yield.",
+      "source_schema": {
+        "columns": [
+          "Region",
+          "Crop",
+          "Number of Holders",
+          "Area in Hectares",
+          "Production in Quintals",
+          "Yield (Qt/Hac)"
+        ],
+        "header_row_index": 0,
+        "exact_columns": true
+      },
+      "target_schema": {
+        "columns": [
+          {
+            "name": "region",
+            "type": "text",
+            "required": true,
+            "description": "Region, zone or woreda label exactly as printed in the normalized table."
+          },
+          {
+            "name": "crop",
+            "type": "text",
+            "required": true,
+            "description": "Crop or aggregate label exactly as printed. No commodity classification is inferred."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "required": true,
+            "description": "Constant 2014 from the source report title and document metadata."
+          },
+          {
+            "name": "period_label",
+            "type": "text",
+            "required": true,
+            "description": "Constant '2014 Meher' from the source report title and document metadata."
+          },
+          {
+            "name": "calendar",
+            "type": "text",
+            "required": true,
+            "description": "Constant 'Ethiopian' because the source report states 2014 E.C."
+          },
+          {
+            "name": "table_layout",
+            "type": "text",
+            "required": true,
+            "description": "Source layout identifier: 4_column."
+          },
+          {
+            "name": "number_of_holders",
+            "type": "number",
+            "required": true,
+            "unit": "holders",
+            "description": "Number of holders as published. Markers such as '-' and '*' are not converted to zero."
+          },
+          {
+            "name": "area_hectares",
+            "type": "number",
+            "required": true,
+            "unit": "hectares",
+            "description": "Area in hectares as published."
+          },
+          {
+            "name": "production_quintals",
+            "type": "number",
+            "required": true,
+            "unit": "quintals",
+            "description": "Production in quintals as published."
+          },
+          {
+            "name": "yield_quintals_per_hectare",
+            "type": "number",
+            "required": true,
+            "unit": "quintals per hectare",
+            "description": "Yield in quintals per hectare as published."
+          }
+        ]
+      },
+      "period_rules": [],
+      "unit_rules": [
+        {
+          "id": "agss_holders_asis",
+          "rule": "AGSS-UNIT-HOLDERS",
+          "source_unit": "holders",
+          "target_unit": "holders",
+          "factor": "1",
+          "description": "Holder counts are kept on the published scale."
+        },
+        {
+          "id": "agss_hectares_asis",
+          "rule": "AGSS-UNIT-HECTARES",
+          "source_unit": "hectares",
+          "target_unit": "hectares",
+          "factor": "1",
+          "description": "Area values are kept on the published hectare scale."
+        },
+        {
+          "id": "agss_quintals_asis",
+          "rule": "AGSS-UNIT-QUINTALS",
+          "source_unit": "quintals",
+          "target_unit": "quintals",
+          "factor": "1",
+          "description": "Production values are kept on the published quintal scale."
+        },
+        {
+          "id": "agss_yield_asis",
+          "rule": "AGSS-UNIT-YIELD",
+          "source_unit": "quintals per hectare",
+          "target_unit": "quintals per hectare",
+          "factor": "1",
+          "description": "Yield values are kept on the published quintals-per-hectare scale."
+        }
+      ],
+      "value_mappings": [],
+      "column_mappings": [
+        {
+          "source": "Region",
+          "target": "region",
+          "transform": "copy",
+          "rule": "AGSS-4COL-COL-REGION",
+          "notes": "Region label copied without classification or repair."
+        },
+        {
+          "source": "Crop",
+          "target": "crop",
+          "transform": "copy",
+          "rule": "AGSS-4COL-COL-CROP",
+          "notes": "Crop or aggregate label copied exactly; no commodity equivalence is inferred."
+        },
+        {
+          "constant": "2014",
+          "target": "year",
+          "transform": "constant",
+          "rule": "AGSS-CONST-YEAR-2014",
+          "notes": "Year from the report title and document metadata, not inferred from row order."
+        },
+        {
+          "constant": "2014 Meher",
+          "target": "period_label",
+          "transform": "constant",
+          "rule": "AGSS-CONST-PERIOD-2014-MEHER",
+          "notes": "Period from the report title and document metadata."
+        },
+        {
+          "constant": "Ethiopian",
+          "target": "calendar",
+          "transform": "constant",
+          "rule": "AGSS-CONST-CALENDAR-ETHIOPIAN",
+          "notes": "The report states 2014 E.C.; no calendar conversion is performed."
+        },
+        {
+          "constant": "4_column",
+          "target": "table_layout",
+          "transform": "constant",
+          "rule": "AGSS-CONST-LAYOUT-4COL",
+          "notes": "Source layout identifier only; not an official crop classification."
+        },
+        {
+          "source": "Number of Holders",
+          "target": "number_of_holders",
+          "transform": "number",
+          "unit_rule": "agss_holders_asis",
+          "rule": "AGSS-4COL-COL-HOLDERS",
+          "notes": "Numeric formatting is normalized; markers are left blank and flagged for review."
+        },
+        {
+          "source": "Area in Hectares",
+          "target": "area_hectares",
+          "transform": "number",
+          "unit_rule": "agss_hectares_asis",
+          "rule": "AGSS-4COL-COL-AREA",
+          "notes": "Numeric formatting is normalized; no scaling."
+        },
+        {
+          "source": "Production in Quintals",
+          "target": "production_quintals",
+          "transform": "number",
+          "unit_rule": "agss_quintals_asis",
+          "rule": "AGSS-4COL-COL-PRODUCTION",
+          "notes": "Numeric formatting is normalized; no scaling."
+        },
+        {
+          "source": "Yield (Qt/Hac)",
+          "target": "yield_quintals_per_hectare",
+          "transform": "number",
+          "unit_rule": "agss_yield_asis",
+          "rule": "AGSS-4COL-COL-YIELD",
+          "notes": "Numeric formatting is normalized; no scaling."
+        }
+      ]
+    },
+    {
+      "id": "agss_core_6col",
+      "description": "Normalized 6-column AgSS core crop table: area and production with standard errors and coefficients of variation.",
+      "source_schema": {
+        "columns": [
+          "Region",
+          "Crop",
+          "Area",
+          "Area Standard Error",
+          "Area CV (%)",
+          "Production",
+          "Production Standard Error",
+          "Production CV (%)"
+        ],
+        "header_row_index": 0,
+        "exact_columns": true
+      },
+      "target_schema": {
+        "columns": [
+          {
+            "name": "region",
+            "type": "text",
+            "required": true,
+            "description": "Region or aggregate area label exactly as printed in the normalized table."
+          },
+          {
+            "name": "crop",
+            "type": "text",
+            "required": true,
+            "description": "Crop or aggregate label exactly as printed. No commodity classification is inferred."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "required": true,
+            "description": "Constant 2014 from the source report title and document metadata."
+          },
+          {
+            "name": "period_label",
+            "type": "text",
+            "required": true,
+            "description": "Constant '2014 Meher' from the source report title and document metadata."
+          },
+          {
+            "name": "calendar",
+            "type": "text",
+            "required": true,
+            "description": "Constant 'Ethiopian' because the source report states 2014 E.C."
+          },
+          {
+            "name": "table_layout",
+            "type": "text",
+            "required": true,
+            "description": "Source layout identifier: 6_column."
+          },
+          {
+            "name": "area_hectares",
+            "type": "number",
+            "required": true,
+            "unit": "hectares",
+            "description": "Area in hectares as published."
+          },
+          {
+            "name": "area_standard_error_hectares",
+            "type": "number",
+            "required": true,
+            "unit": "hectares",
+            "description": "Area standard error in hectares as published."
+          },
+          {
+            "name": "area_cv_pct",
+            "type": "number",
+            "required": true,
+            "unit": "percent",
+            "description": "Area coefficient of variation as published, in percent."
+          },
+          {
+            "name": "production_quintals",
+            "type": "number",
+            "required": true,
+            "unit": "quintals",
+            "description": "Production in quintals as published."
+          },
+          {
+            "name": "production_standard_error_quintals",
+            "type": "number",
+            "required": true,
+            "unit": "quintals",
+            "description": "Production standard error in quintals as published."
+          },
+          {
+            "name": "production_cv_pct",
+            "type": "number",
+            "required": true,
+            "unit": "percent",
+            "description": "Production coefficient of variation as published, in percent."
+          }
+        ]
+      },
+      "period_rules": [],
+      "unit_rules": [
+        {
+          "id": "agss_hectares_asis_6col",
+          "rule": "AGSS-UNIT-HECTARES-6COL",
+          "source_unit": "hectares",
+          "target_unit": "hectares",
+          "factor": "1",
+          "description": "Area and area standard error are kept on the published hectare scale."
+        },
+        {
+          "id": "agss_quintals_asis_6col",
+          "rule": "AGSS-UNIT-QUINTALS-6COL",
+          "source_unit": "quintals",
+          "target_unit": "quintals",
+          "factor": "1",
+          "description": "Production and production standard error are kept on the published quintal scale."
+        },
+        {
+          "id": "agss_percent_asis_6col",
+          "rule": "AGSS-UNIT-PERCENT-6COL",
+          "source_unit": "percent",
+          "target_unit": "percent",
+          "factor": "1",
+          "description": "Coefficients of variation are kept on the published percent scale."
+        }
+      ],
+      "value_mappings": [],
+      "column_mappings": [
+        {
+          "source": "Region",
+          "target": "region",
+          "transform": "copy",
+          "rule": "AGSS-6COL-COL-REGION",
+          "notes": "Region label copied without classification or repair."
+        },
+        {
+          "source": "Crop",
+          "target": "crop",
+          "transform": "copy",
+          "rule": "AGSS-6COL-COL-CROP",
+          "notes": "Crop or aggregate label copied exactly; no commodity equivalence is inferred."
+        },
+        {
+          "constant": "2014",
+          "target": "year",
+          "transform": "constant",
+          "rule": "AGSS-CONST-YEAR-2014-6COL",
+          "notes": "Year from the report title and document metadata, not inferred from row order."
+        },
+        {
+          "constant": "2014 Meher",
+          "target": "period_label",
+          "transform": "constant",
+          "rule": "AGSS-CONST-PERIOD-2014-MEHER-6COL",
+          "notes": "Period from the report title and document metadata."
+        },
+        {
+          "constant": "Ethiopian",
+          "target": "calendar",
+          "transform": "constant",
+          "rule": "AGSS-CONST-CALENDAR-ETHIOPIAN-6COL",
+          "notes": "The report states 2014 E.C.; no calendar conversion is performed."
+        },
+        {
+          "constant": "6_column",
+          "target": "table_layout",
+          "transform": "constant",
+          "rule": "AGSS-CONST-LAYOUT-6COL",
+          "notes": "Source layout identifier only; not an official crop classification."
+        },
+        {
+          "source": "Area",
+          "target": "area_hectares",
+          "transform": "number",
+          "unit_rule": "agss_hectares_asis_6col",
+          "rule": "AGSS-6COL-COL-AREA",
+          "notes": "Numeric formatting is normalized; no scaling."
+        },
+        {
+          "source": "Area Standard Error",
+          "target": "area_standard_error_hectares",
+          "transform": "number",
+          "unit_rule": "agss_hectares_asis_6col",
+          "rule": "AGSS-6COL-COL-AREA-SE",
+          "notes": "Numeric formatting is normalized; no scaling."
+        },
+        {
+          "source": "Area CV (%)",
+          "target": "area_cv_pct",
+          "transform": "number",
+          "unit_rule": "agss_percent_asis_6col",
+          "rule": "AGSS-6COL-COL-AREA-CV",
+          "notes": "Numeric formatting is normalized; no scaling."
+        },
+        {
+          "source": "Production",
+          "target": "production_quintals",
+          "transform": "number",
+          "unit_rule": "agss_quintals_asis_6col",
+          "rule": "AGSS-6COL-COL-PRODUCTION",
+          "notes": "Numeric formatting is normalized; no scaling."
+        },
+        {
+          "source": "Production Standard Error",
+          "target": "production_standard_error_quintals",
+          "transform": "number",
+          "unit_rule": "agss_quintals_asis_6col",
+          "rule": "AGSS-6COL-COL-PRODUCTION-SE",
+          "notes": "Numeric formatting is normalized; no scaling."
+        },
+        {
+          "source": "Production CV (%)",
+          "target": "production_cv_pct",
+          "transform": "number",
+          "unit_rule": "agss_percent_asis_6col",
+          "rule": "AGSS-6COL-COL-PRODUCTION-CV",
+          "notes": "Numeric formatting is normalized; no scaling."
+        }
+      ]
+    }
+  ]
 }

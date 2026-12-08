@@ -4,10 +4,10 @@ These JSON files are the shipped, dataset-specific mapping configurations used
 by `src/harmonizer.py`.
 
 - `CPI.json` contains verified table profiles for the clean CPI tables extracted
-  from the March EFY2017 Inflation Report.
-- `AgSS.json` is intentionally a template with no profiles. No real AgSS
-  extraction output or documented AgSS mapping was available, so no AgSS
-  columns, values, periods or units are invented.
+  from the March EFY2017 Inflation Report. It reads the raw extraction tables.
+- `AgSS.json` contains verified profiles for the separate normalized 4-column
+  and 6-column core crop tables of the 2014 E.C. Meher AgSS report. It does not
+  map the sparse raw generic-grid tables.
 
 CPI and AgSS are harmonized separately. The engine never joins the two
 datasets, forces a common schema, equates values, or creates a statistical
@@ -21,11 +21,68 @@ relationship.
 | `version` | yes | Configuration version. |
 | `mapping_version` | yes | Version recorded on every mapping-log row. May equal `version`. |
 | `dataset` | yes | `CPI` or `AgSS`. Must match the selected document. |
+| `table_source` | no | `raw_extraction` (default) reads the extracted tables. `normalized_core` reads the separate normalized core-table output. |
 | `description` | no | Purpose and scope of the configuration. |
 | `unmatched_value_behavior` | no | `blank` (default) leaves the standardized value empty; `keep_original` copies the normalized original text and flags it for review. No equivalence is inferred either way. |
 | `cross_dataset_bridge` | no | Declares whether a documented bridge exists. This engine never applies a bridge automatically. |
 | `limitations` | no | Extra limitations copied into the harmonization report. |
 | `profiles` | yes | List of table profiles. An empty list is valid but every table will be unmatched. |
+
+## Normalized core-table source
+
+A configuration may set:
+
+```json
+"table_source": "normalized_core"
+```
+
+In that mode the engine reads:
+
+```text
+data/processed/{document_id}/normalized/normalization_report.json
+data/processed/{document_id}/normalized/tables/*.csv
+```
+
+The report's relative `csv_file` values are resolved beneath the selected
+document's own `normalized/` directory. Absolute `csv_path` values in the
+normalization report are ignored so that copied test fixtures cannot read
+outside their processed folder. Missing, malformed or outside-directory table
+paths stop the run with a clear error; the engine never falls back to the raw
+tables or silently skips them.
+
+`table_source` affects harmonization input only:
+
+- Raw extraction, extraction metadata and the official raw quality report are
+  never modified.
+- Normalized core completeness is a separate measure. It does not replace the
+  official quality verdict.
+- CPI remains on the default `raw_extraction` source.
+
+### AgSS profiles
+
+`AgSS.json` maps exactly two normalized core schemas:
+
+- `agss_core_4col`: `Region`, `Crop`, `Number of Holders`,
+  `Area in Hectares`, `Production in Quintals`, `Yield (Qt/Hac)`.
+- `agss_core_6col`: `Region`, `Crop`, `Area`, `Area Standard Error`,
+  `Area CV (%)`, `Production`, `Production Standard Error`,
+  `Production CV (%)`.
+
+Both profiles:
+
+- copy `Region` and `Crop` as text without classification or relabelling;
+- set `year` to the constant `2014`, `period_label` to `2014 Meher`, and
+  `calendar` to `Ethiopian` from the report title and document metadata;
+- record a `table_layout` constant (`4_column` or `6_column`);
+- keep numeric values on their published scale with unit rules whose factor is
+  `1`;
+- preserve aggregate rows such as `Grain Crops` and `Cereals` exactly as
+  printed. They are not dropped, relabelled or classified;
+- leave printed `-`, `*` and malformed marker variants blank in numeric targets
+  and flag them `not_numeric`. Markers are never converted to zero. The exact
+  source text remains in the `original::` columns and mapping log;
+- include no CPI-AgSS classification, unit, geography or period bridge and do
+  not authorize fusion.
 
 ## Table profile
 
@@ -173,7 +230,8 @@ A successful or failed run writes under
 - `mapping_log.csv` — one row per standardized cell transformation, including
   the mapping rule and mapping version.
 - `harmonization_report.json` — configuration validation, table results,
-  unmatched values, review items, warnings, quality linkage and output paths.
+  unmatched values, review items, warnings, quality linkage, output paths,
+  `table_source` and `source_provenance`.
 - `harmonization_summary.txt` — a human-readable summary.
 
 Original PDFs, extraction CSVs, extraction metadata and quality reports are
@@ -181,10 +239,14 @@ never modified.
 
 ## Adding a verified mapping
 
-1. Extract a real document and inspect its table headers and values.
+1. Extract a real document and inspect its table headers and values. If the
+   configuration will use `normalized_core`, run and inspect the normalized
+   output first.
 2. Add a profile only for headers/values that are actually present.
 3. Use explicit period labels and factor-only unit conversions.
 4. Do not repair truncated OCR labels by guessing; either add a documented rule
    with evidence or leave them unmatched.
-5. Run `python src/test_harmonizer.py`.
-6. Re-run harmonization for the affected document and review the report.
+5. Preserve printed markers such as `-` and `*`. Do not turn them into zero or
+   invent a meaning for them; let numeric targets flag them for review.
+6. Run `python src/test_harmonizer.py`.
+7. Re-run harmonization for the affected document and review the report.

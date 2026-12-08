@@ -1,0 +1,21 @@
+# Python & virtual environment
+.venv/
+venv/
+env/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local AI / IDE folders
+.agents/
+.claude/
+.vscode/
+.idea/
+
+# OS / temp files
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+

@@ -4,8 +4,8 @@
     "id": "CPI_c5d3cb52bb5f",
     "filename": "1.Inflation Report Nov, EFY 2017 final.pdf",
     "dataset": "CPI",
-    "year": null,
-    "period": null,
+    "year": 2017,
+    "period": "11",
     "checksum": "c5d3cb52bb5ffcb8df1b151ca1f76d5446b4d68a3487c6d309122ca53d71980d",
     "disk_path": "C:\\Users\\Administrator\\Documents\\Main Folder\\ESS\\New folder\\data\\raw\\CPI\\c5d3cb52bb5ffcb8df1b151ca1f76d5446b4d68a3487c6d309122ca53d71980d.pdf",
     "size": 1374299,
@@ -15,9 +15,9 @@
     "status": "registered"
   },
   "status": "completed_with_warnings",
-  "started_at": "2026-11-18 05:04:20",
-  "finished_at": "2026-11-18 05:04:24",
-  "duration_seconds": 4.457,
+  "started_at": "2026-11-28 20:49:45",
+  "finished_at": "2026-11-28 20:49:50",
+  "duration_seconds": 4.697,
   "pdf": {
     "path": "C:\\Users\\Administrator\\Documents\\Main Folder\\ESS\\New folder\\data\\raw\\CPI\\c5d3cb52bb5ffcb8df1b151ca1f76d5446b4d68a3487c6d309122ca53d71980d.pdf",
     "file_exists": true,

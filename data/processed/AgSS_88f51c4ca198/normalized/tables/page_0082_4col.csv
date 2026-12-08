@@ -1,0 +1,61 @@
+﻿Region,Crop,Number of Holders,Area in Hectares,Production in Quintals,Yield (Qt/Hac)
+S.N.N.P. Region,Grain Crops,"3,403,975.00","1,102,915.09","29,172,249.97",
+S.N.N.P. Region,Cereals,"2,970,545.00","867,313.53","25,265,262.69",
+S.N.N.P. Region,Teff,"949,009.00","211,639.30","3,288,402.28",15.54
+S.N.N.P. Region,Barley,"735,196.00","70,837.95","1,664,421.65",23.5
+S.N.N.P. Region,Wheat,"644,319.00","142,738.62","4,092,661.09",28.67
+S.N.N.P. Region,Maize,"1,935,720.00","348,216.59","13,893,621.56",39.9
+S.N.N.P. Region,Sorghum,"669,748.00","79,129.69","1,976,169.57",24.97
+S.N.N.P. Region,Finger millet,"75,741.00","9,157.31","215,679.19",23.55
+S.N.N.P. Region,Oats/'Aja',"9,320.00",98.41,"1,437.26",14.6
+S.N.N.P. Region,Rice,"23,573.00","5,495.66","132,870.09",24.18
+S.N.N.P. Region,Pulses,"2,244,442.00","231,597.34","3,869,797.81",
+S.N.N.P. Region,Faba beans,"1,102,827.00","77,818.06","1,548,091.48",19.89
+S.N.N.P. Region,Field peas,"535,927.00","51,926.74","834,497.79",16.07
+S.N.N.P. Region,White haricot beans,"103,801.00","2,865.34","42,118.95",14.7
+S.N.N.P. Region,Red Haricot beans,"1,141,096.00","94,801.31","1,389,920.24",14.66
+S.N.N.P. Region,Red Chick-peas,"10,582.00",936.47,"19,180.18",20.48
+S.N.N.P. Region,White Chick-peas,"7,786.00",747.27,"9,100.18",12.18
+S.N.N.P. Region,Lentils,"13,469.00",437.50,"3,159.26",7.22
+S.N.N.P. Region,Grass peas,*,*,*,*
+S.N.N.P. Region,Soya beans,"14,633.00",631.02,"10,086.05",15.98
+S.N.N.P. Region,Fenugreek,"26,402.00",247.47,"1,838.64",7.43
+S.N.N.P. Region,"Mung bean /""Masho""","11,344.00","1,179.53","11,805.04",10.01
+S.N.N.P. Region,Gibto,*,*,*,*
+S.N.N.P. Region,Oilseeds,"103,694.00","4,004.21","37,189.47",
+S.N.N.P. Region,Neug,*,*,*,*
+S.N.N.P. Region,Linseed,"35,576.00",665.79,"4,830.84",7.26
+S.N.N.P. Region,Groundnuts,"14,718.00","1,155.47","16,763.48",14.51
+S.N.N.P. Region,Safflower,"13,099.00",505.46,"6,912.54",13.68
+S.N.N.P. Region,Sesame,"5,133.00",*,*,*
+S.N.N.P. Region,Rape seed,"34,675.00",255.71,"1,511.94",5.91
+S.N.N.P. Region,Vegetables,"2,384,145.00","42,117.23","2,656,488.95",
+S.N.N.P. Region,Lettuce,"7,532.00",*,*,*
+S.N.N.P. Region,Head Cabbage,"114,870.00","2,173.08","63,961.64",29.43
+S.N.N.P. Region,Ethiopian Cabbage,"2,161,717.00","23,128.83","2,239,314.69",96.82
+S.N.N.P. Region,Tomatoes,"58,798.00",342.52,*,*
+S.N.N.P. Region,Green peppers,"302,249.00","1,539.20","91,039.51",59.15
+S.N.N.P. Region,Red peppers,"226,600.00","14,804.46","254,259.61",17.17
+S.N.N.P. Region,Swiss chard,"30,063.00",102.94,-,-
+S.N.N.P. Region,Root Crops,"2,461,203.00","85,992.57","21,172,459.65",
+S.N.N.P. Region,Beetroot,"102,993.00",502.71,"26,410.38",52.54
+S.N.N.P. Region,Carrot,"96,725.00",681.68,*,*
+S.N.N.P. Region,Onion,"140,937.00","1,490.67","131,178.95",88
+S.N.N.P. Region,Potatoes,"306,496.00","18,362.88","4,219,644.83",229.79
+S.N.N.P. Region,Yam/'Boye',"286,229.00","3,377.70","291,016.24",86.16
+S.N.N.P. Region,Garlic,"193,094.00",947.61,"64,928.22",68.52
+S.N.N.P. Region,Taro/'Godere',"1,762,018.00","45,332.33","12,701,174.46",280.18
+S.N.N.P. Region,Sweet potatoes,"601,445.00","15,296.99","3,722,237.30",243.33
+S.N.N.P. Region,Fruit Crops,"2,572,308.00","62,814.20","5,944,542.60",
+S.N.N.P. Region,Avocados,"1,546,419.00","14,790.07","1,005,797.64",68
+S.N.N.P. Region,Bananas,"1,737,481.00","37,087.83","4,043,268.99",109.02
+S.N.N.P. Region,Guavas,"49,619.00",252.37,172.48,0.68
+S.N.N.P. Region,Lemons,"108,618.00",374.33,"15,193.97",40.59
+S.N.N.P. Region,Mangoes,"693,432.00","7,520.90","557,527.62",74.13
+S.N.N.P. Region,Oranges,"209,946.00",930.85,"56,372.69",60.56
+S.N.N.P. Region,Papayas,"393,762.00","1,684.96","264,830.80",157.17
+S.N.N.P. Region,Pineapples,"27,622.00",172.87,*,*
+S.N.N.P. Region,Chat,"708,212.00","22,213.18","208,437.07",9.38
+S.N.N.P. Region,Coffee,"2,727,378.00","145,769.77","1,327,721.21",9.11
+S.N.N.P. Region,Hops,"308,364.00","3,478.63",*,*
+S.N.N.P. Region,Sugar Cane,"713,255.00","8,242.27","3,763,641.29",456.63

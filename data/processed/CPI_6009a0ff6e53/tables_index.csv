@@ -1,0 +1,19 @@
+﻿global_table_number,page_number,table_number,csv_file,row_count,data_row_count,column_count,header_original,potential_continuation,warnings
+1,1,1,tables/page_0001_table_001.csv,3,2,2,"[null, ""Issue No. 34/2018 April EFY2018 Page 1""]",False,Header row contains empty cells; original blanks were preserved.
+2,2,1,tables/page_0002_table_001.csv,26,25,6,"[""Issue No. 34/2018 Page 2"", null, null, null, null, null]",False,Header row contains empty cells; original blanks were preserved.
+3,3,1,tables/page_0003_table_001.csv,4,3,1,"[""Issue No. 34/2018 Page 3""]",False,Single-column table may be a text block rather than a statistical table.
+4,3,2,tables/page_0003_table_002.csv,2,1,2,"[""Fig 1: Food and Non-Food Inflation (%, Year-on-Year), April EFY2017 - April EFY2018"", """"]",False,Header row contains empty cells; original blanks were preserved.
+5,4,1,tables/page_0004_table_001.csv,3,2,1,"[""Issue No. 34/2018 Page 4""]",False,Single-column table may be a text block rather than a statistical table.
+6,4,2,tables/page_0004_table_002.csv,13,12,4,"[""CPI Items"", ""Items Wight in CPI\n(%)"", ""% change on Year-on-Year Infla-\ntion April EFY2017 compared\nwith April EFY2018"", ""% change in Month-to-\nMonth inflation March\nEFY2018 compared to April\nEFY2018""]",False,
+7,5,1,tables/page_0005_table_001.csv,3,2,1,"[""Issue No. 34/2018 Page 5""]",False,Single-column table may be a text block rather than a statistical table.
+8,5,2,tables/page_0005_table_002.csv,14,13,2,"[""Month"", ""General month-to-month inflation""]",False,
+9,6,1,tables/page_0006_table_001.csv,2,1,1,"[""Non-Food Inflation (%, Month-to-Month)\nLooking at non-food items, the month-to-month comparison was observed for Alcoholic beverages and tobac-\nco increased by (1.9%), Clothing and Footwear increased by (1.6%), Furniture, Furnishing, household equip-\nment and routine maintenance of the house increased by (2.3%), Housing, water, Electricity, gas and other\nfuels increased by (3.3%), Transport increased by (3.8%), Recreation and culture increased by (1.4%), and Ho-\ntel and Restaurants increased by (0.0%), Health increased by (1.1%), Communication increased by (1.2%), and\nMiscellaneous Goods and Services increased by (2.5%) during the month.""]",False,Single-column table may be a text block rather than a statistical table.
+10,7,1,tables/page_0007_table_001.csv,3,2,1,"[""Page 7""]",False,Single-column table may be a text block rather than a statistical table.
+11,7,2,tables/page_0007_table_002.csv,14,13,3,"[""Month"", ""12 Months moving Average\nOverall CPI"", ""12-Month Moving Average\noverall Inflation""]",False,
+12,8,1,tables/page_0008_table_001.csv,3,2,1,"[""Issue No. 34/2018 Page 8""]",False,Single-column table may be a text block rather than a statistical table.
+13,8,2,tables/page_0008_table_002.csv,15,14,3,"[""Table 5: 12-month moving average Food and Non-Food Inflation rate (April EFY2017 - April EFY2018)\nBaseline: Dec, EFY2009= 100"", null, null]",False,Header row contains empty cells; original blanks were preserved.
+14,9,1,tables/page_0009_table_001.csv,3,2,1,"[""Issue No. 34/2018 Page 9""]",False,Single-column table may be a text block rather than a statistical table.
+15,10,1,tables/page_0010_table_001.csv,3,2,1,"[""Issue No. 34/2018 Page 10""]",False,Single-column table may be a text block rather than a statistical table.
+16,11,1,tables/page_0011_table_001.csv,3,2,1,"[""Issue No. 34/2018 Page 11""]",False,Single-column table may be a text block rather than a statistical table.
+17,12,1,tables/page_0012_table_001.csv,3,2,1,"[""Issue No. 34/2018 Page 12""]",False,Single-column table may be a text block rather than a statistical table.
+18,13,1,tables/page_0013_table_001.csv,7,6,2,"["""", ""Issue No. 34/2018\nPage 13""]",False,Header row contains empty cells; original blanks were preserved.

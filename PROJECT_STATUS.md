@@ -1,6 +1,6 @@
 # PROJECT STATUS — ESS AUTOMATED DATA FUSION
 
-**Status date:** 2026-11-18  
+**Status date:** 2026-11-19  
 **Current task:** TASK 06 — Validation and Governed Fusion
 **Task status:** **COMPLETE** (within the stated scope)
 **Previous tasks:** TASK 03 — PDF Text and Table Extraction; TASK 04 — Data Quality Assessment; TASK 05 — Configuration-Driven Harmonization (all complete; retained as history below)
@@ -10,7 +10,8 @@
 > extraction work. Section 10 describes the completed Task 04 quality-assessment
 > work. Section 11 describes Task 05 harmonization. Section 12 describes Task 06
 > validation and fusion, its verification results, the real-data limitation, and
-> the recommended next step.
+> the recommended next step. Section 13 records AgSS layout normalization, and
+> section 14 records AgSS normalized-core harmonization.
 
 ---
 
@@ -705,7 +706,7 @@ The authoritative configurations are:
 | File | Contents |
 | :--- | :--- |
 | `config/harmonization/CPI.json` | Four verified profiles for the clean March EFY2017 CPI extraction: `cpi_item_inflation`, `cpi_month_to_month`, `cpi_12m_overall`, and `cpi_12m_food_nonfood`. Mapping version `1.0.0`. |
-| `config/harmonization/AgSS.json` | A valid template with `profiles: []`. No verified AgSS extraction or documented AgSS schema/mapping was available, so no AgSS columns, values, periods, units, or classifications are invented. |
+| `config/harmonization/AgSS.json` | Two verified profiles for the separate normalized 4-column and 6-column AgSS core crop tables, mapping version `1.0.0` (section 14). Raw generic-grid tables remain unmapped. |
 | `config/harmonization/README.md` | Mapping-format documentation and unmatched-value behaviour. |
 
 The CPI configuration maps only headers and labels that are actually present in
@@ -729,7 +730,7 @@ The Harmonization screen now provides:
    or failed.
 3. **Mapping configuration review** for shipped and session-uploaded
    configurations, including mapping version, dataset, profile table, profile
-   counts, limitations, warnings, and a JSON download.
+   counts, input-table source, limitations, warnings, and a JSON download.
 4. **Run / Re-run harmonization** with clear success, warning, or error logging.
 5. **Harmonized table preview** with original columns beside standardized
    columns.
@@ -744,7 +745,8 @@ branding:
 
 - Dashboard pipeline and captions now report saved harmonization progress.
 - Dataset module and platform status copy distinguish CPI (implemented and
-  exercised on real data) from AgSS (template only).
+  exercised on real data) from AgSS (normalized-core mapping added in section
+  14; raw generic-grid tables remain unmapped).
 - Approval loads saved harmonization reports into the mapping-review and
   unmatched-record summaries and includes harmonization/mapping checklist rows.
 - The Approval button remains disabled with an explicit validation/fusion
@@ -801,7 +803,7 @@ were:
 | `python src/test_quality.py` | **79 / 79 passed** |
 | `python src/test_quality_ui.py` | **38 / 38 passed** |
 | `python src/test_screens.py` | **6 / 6 screens rendered, 0 exceptions** |
-| `python src/test_harmonizer.py` | **16 / 16 passed** |
+| `python src/test_harmonizer.py` | **20 / 20 passed** (current suite; 16 at Task 05 completion) |
 | `python -m py_compile app.py src\\harmonizer.py src\\test_harmonizer.py` | Passed |
 | Isolated real-data AppTest workflow | **27 / 27 checks passed** |
 | Real CPI extraction file hashes before/after harmonization | Unchanged |
@@ -882,9 +884,10 @@ extraction files were hashed before and after the run and were unchanged.
    November EFY2017 extraction has different hyphenated headers and table
    positions; it is not configured here and will produce skipped tables rather
    than guessed matches.
-2. **AgSS is template-only.** No real AgSS extraction output or documented AgSS
-   mapping exists, so `AgSS.json` has no profiles and every AgSS table remains
-   unmatched.
+2. **AgSS raw generic-grid tables remain unmapped.** The current AgSS mapping
+   reads only the normalized core crop tables documented in section 14.
+   Summary tables, appendices, forms and raw generic-grid tables are not
+   harmonized.
 3. **Month-only periods stay unmatched.** This is intentional under the
    no-year-guessing rule. A documented period-sequence rule would be required
    before those rows can be normalized.
@@ -1034,8 +1037,8 @@ There is no fallback output if no compatible real sources exist.
 | :--- | :--- |
 | `src/validator.py` | **Added:** fusion-config validation, source resolution, prerequisite, schema, record, key, cardinality, provenance and compatibility checks |
 | `src/fusion.py` | **Added:** configuration discovery, safe join/append execution, lineage, deterministic hashes, atomic output publishing and saved-report loaders |
-| `src/test_validator.py` | **Added:** 33 synthetic validator tests |
-| `src/test_fusion.py` | **Added:** 19 synthetic fusion tests |
+| `src/test_validator.py` | **Added:** 37 synthetic validator tests (33 initial + 4 audit-correction regressions) |
+| `src/test_fusion.py` | **Added:** 24 synthetic fusion tests (19 initial + 5 audit-correction regressions) |
 | `src/test_fusion_ui.py` | **Added:** 29 isolated AppTest checks for Approval → Results |
 | `src/fusion_test_fixtures.py` | **Added:** clearly labelled synthetic fixture builder shared by the Task 06 tests |
 | `config/fusion/README.md` | **Added:** explicit fusion configuration format and rejection rules; no active JSON configuration is shipped |
@@ -1046,19 +1049,20 @@ No original PDF, extraction output, quality report or harmonized source file
 was changed by Task 06. No real fusion configuration was created. No
 `data/fused/` dataset exists.
 
-Git baseline remains the same uncommitted baseline:
+Git HEAD is the pre-correction checkpoint:
 
 ```text
-7067c32 Task04 checkpoint: before quality assessment engine
+9ecaefc Task06 pre-correction checkpoint: snapshot before bug fixes A/B/C
 ```
+
+All audit corrections remain uncommitted. No new commit was created during
+the correction pass.
 
 A pre-Task-06 checkpoint is retained outside the repository at:
 
 ```text
 C:\Users\Administrator\AppData\Local\Temp\ess_task06_checkpoint_20261118_152528
 ```
-
-No commit was created.
 
 ## 12.5 Verification results
 
@@ -1074,13 +1078,14 @@ All suites were run with the system Python 3.12 installation and
 | `python src/test_quality.py` | **79 / 79 passed** |
 | `python src/test_quality_ui.py` | **38 / 38 passed** |
 | `python src/test_integration.py` | **63 / 63 passed** |
-| `python src/test_harmonizer.py` | **16 / 16 passed** |
-| `python src/test_validator.py` | **33 / 33 passed** |
-| `python src/test_fusion.py` | **19 / 19 passed** |
-| `python src/test_fusion_ui.py` | **29 / 29 passed** |
+| `python src/test_harmonizer.py` | **20 / 20 passed** (current suite; 16 at Task 05 completion) |
+| `python src/test_validator.py` | **37 / 37 passed** |
+| `python src/test_fusion.py` | **24 / 24 passed** |
+| `python src/test_fusion_ui.py` | **29 / 29 passed** (8.0 s in the full run, 15.9 s standalone; 60 s AppTest timeout) |
 | `python src/test_screens.py` | **6 / 6 screens rendered, 0 exceptions** |
-| `python -m py_compile app.py src\validator.py src\fusion.py src\test_validator.py src\test_fusion.py src\test_fusion_ui.py src\fusion_test_fixtures.py` | Passed |
+| `python -m py_compile app.py src\validator.py src\fusion.py src\test_validator.py src\test_fusion.py src\test_fusion_ui.py src\fusion_test_fixtures.py src\test_registry.py src\test_pdf_store.py src\test_extractor.py src\test_quality.py src\test_harmonizer.py src\test_integration.py` | Passed |
 | Real-data tree against pre-Task-06 checkpoint | **54 files, 0 added, 0 removed, 0 changed** |
+| Real CPI harmonized-table resolution probe | **4 / 4 tables resolved, 51 rows, read-only** |
 | Default fusion configuration discovery | **0 active JSON configurations** (README only) |
 | Default saved fusion reports | **0** |
 | `data/fused/` | **No output directories** |
@@ -1099,6 +1104,13 @@ The Task 06 suites cover:
 - CPI–AgSS rejection without a bridge;
 - successful join and append output, left/right/outer joins, atomic no-output
   rejection, repeatable hashes, lineage, report loading and listing;
+- blank join keys, including blank composite-key components, are excluded from
+  matching and can never produce a matched row;
+- composite multi-column join keys match only when every component matches;
+- three-source append combines rows and lineage from all three sources;
+- a header-only empty source table is rejected without writing output;
+- Boolean type compatibility is deliberately limited to Boolean-versus-Boolean;
+- real CPI source resolution loads all four harmonized tables without error;
 - an isolated AppTest Approval → Results flow that verifies the button stays
   locked before reviewer confirmations, unlocks after both confirmations,
   writes exactly the five required files, and previews the saved values.
@@ -1111,14 +1123,52 @@ afterward. The final data-tree comparison above is against the restored
 checkpoint and shows no remaining differences. Those files were already
 uncommitted Task 04/05 work relative to Git HEAD.
 
+### 12.5.1 Post-audit correction verification (2026-11-19)
+
+The independent audit findings were checked against the workspace and closed
+without changing `app.py`, removing screens, or weakening test coverage:
+
+1. **`test_validator.py` syntax error:** the malformed literal `\n` text in the
+   blank-key test was replaced with a real multi-line test. Compilation now
+   passes and all 37 validator tests pass.
+2. **Blank-key matching:** the validator counts rows with any blank key
+   component, excludes them from key maps and reports
+   `Blank keys are never matched to each other.` The fusion engine also
+   separates blank-key rows before building its maps. A direct outer-join test
+   proves blank rows are emitted only as unmatched records, with correct
+   left/right lineage, and that the full fusion pipeline is rejected without
+   writing a dataset.
+3. **Boolean compatibility:** `_types_compatible()` now accepts
+   Boolean-versus-Boolean only. Boolean is no longer interchangeable with
+   text, period, category, number or integer, and a regression test covers both
+   argument orders.
+4. **Missing edge-case coverage:** tests were added for composite multi-column
+   keys, three-source append, a header-only empty source table, blank-key
+   matching prevention (including `allow_unmatched=True`), and real CPI source
+   resolution. Validator coverage is now 37 tests and fusion coverage 24.
+5. **AppTest timeout concern:** not reproduced. The isolated Approval → Results
+   test passed 29/29 in 8.0 seconds during the full run and 15.9 seconds in a
+   separate timed run, well below its 60-second timeout. All 29 checks remain
+   enabled.
+
+A separate read-only probe resolved all four real CPI harmonized tables
+(51 data rows) from `CPI_3c38829f163b`. It confirmed that the three tables with
+month-only rows still have blank keys: `cpi_month_to_month` (table 7),
+`cpi_12m_overall` (table 10) and `cpi_12m_food_nonfood` (table 12) each contain
+11 blank `period_label` and 11 blank `calendar` values. Resolution therefore
+works, but no real period-key fusion is authorized.
+
 ## 12.6 Real-data status and the decision not to fuse
 
 No real fusion was run, and no real fused dataset is claimed.
 
 The blockers are concrete:
 
-1. **AgSS has no verified extraction and no documented AgSS mapping.** The
-   shipped AgSS harmonization configuration is template-only.
+1. **AgSS mapping gap (superseded by section 14).** At the time of Task 06 no
+   documented AgSS harmonization mapping existed. The raw generic-grid quality
+   result remains Poor (15.2%), while a separate layout-aware normalization
+   covers the core crop tables at 97.28% completeness. Section 14 documents the
+   current normalized-core mapping.
 2. **The March EFY2017 CPI tables 7, 10 and 12 contain month-only rows with
    blank `period_label`/`calendar` keys.** A real period-key join therefore
    fails missing-key/unmatched checks, and the project rule forbids guessing a
@@ -1156,13 +1206,17 @@ and fusion, not a statistical relationship in the real ESS data.
    validate their own documented configuration.
 10. **Controller test side effects were restored.** No real source data was
     left changed.
+11. **AppTest timing varies by environment.** The fusion UI flow took 8.0
+    seconds in the full run and 15.9 seconds standalone against a 60-second
+    timeout. A slower host may need a higher timeout, but no checks were
+    removed or weakened.
 
 ## 12.8 Recommended next task
 
 The next step should be **real-data readiness, not more invented mappings**:
 
-1. Complete and verify AgSS extraction and a documented AgSS harmonization
-   mapping.
+1. Document and verify an AgSS harmonization mapping against the normalized
+   core tables. **Completed in section 14.**
 2. Document a reviewed classification/unit/geography/period bridge for any
    intended CPI–AgSS fusion, or explicitly decide to keep the datasets
    separate.
@@ -1175,3 +1229,162 @@ The next step should be **real-data readiness, not more invented mappings**:
 
 **Task 06 stops here.** No later-stage real fusion, bridge invention, export or
 commit was performed.
+
+# 13. POST-TASK 06 ADDENDUM: AGSS LAYOUT NORMALIZATION
+
+The AgSS extraction gap identified in section 12.6 has been addressed without
+changing the official quality metric, CPI data, harmonization configurations or
+fusion engine.
+
+## 13.1 What was added
+
+- `src/agss_normalizer.py`: a separate, layout-aware reader for the printed
+  AgSS core crop tables.
+- `src/test_agss_normalizer.py`: 19 tests, including real-PDF checks.
+- Extraction screen section 7: raw-versus-normalized metrics, normalized table
+  preview, page classification, and JSON/CSV/TXT downloads.
+- `data/processed/AgSS_88f51c4ca198/normalized/`: 97 normalized core tables,
+  a normalization report, a human-readable summary, and a table index.
+
+## 13.2 Real AgSS result
+
+| Measure | Result |
+|---|---|
+| Pages inspected | 136 |
+| Core crop tables normalized | 97 / 97 |
+| Four-column core tables | 86 |
+| Six-column core tables | 11 |
+| Core crop rows | 5,820 |
+| Core value cells | 24,600 |
+| Missing core cells | 669 |
+| Normalized core completeness | 97.28% |
+| Official raw quality | Poor, 15.2% (unchanged) |
+| Pages left in raw extraction | 39 (10 summary tables, 17 appendix/form pages, 12 other) |
+
+The **15.2%** is the official generic-grid quality result. The **97.28%** is a
+separate measure covering only the core crop-table value cells after
+layout-aware reading. It excludes summary tables, appendices, and forms. It is
+not a replacement quality verdict, and the raw quality report is not modified.
+
+Printed `-` and `*` markers are preserved as present values. They are not
+converted to zero or guessed to be numbers. Truly empty cells are the only cells
+counted as missing.
+
+## 13.3 Boundaries and verification
+
+- Raw AgSS extraction, its metadata, quality report, and table index remain
+  unchanged by normalization.
+- No CPI data, fusion configuration, fusion engine, or fused output was changed.
+- At the end of section 13 no AgSS harmonization profile had been added; the
+  normalized-core mapping is documented in section 14.
+- No CPI-AgSS bridge, period-key fusion, or final fused dataset was created.
+- Task 07 remains blocked while the ESS website is unavailable.
+- The new section was confirmed by the user as **works**.
+- All six app screens render with 0 exceptions in the AppTest smoke test.
+- All 19 normalizer tests pass.
+
+## 13.4 Next step
+
+The next step was a documented AgSS harmonization mapping against the
+normalized tables. That required a small, explicit normalized-table input path
+so the harmonizer reads the clean 4-column and 6-column schemas rather than the
+sparse generic-grid tables. Section 14 records the result.
+
+---
+
+# 14. POST-TASK 06 ADDENDUM: AGSS NORMALIZED-CORE HARMONIZATION
+
+This addendum documents the AgSS harmonization mapping against the separate
+normalized core crop tables. It does not change the official raw quality
+metric, CPI data or configurations, the fusion engine, or any raw AgSS
+artefact.
+
+## 14.1 What was added
+
+- `src/harmonizer.py`: a `table_source` setting with two explicit values:
+  `raw_extraction` (default, used by CPI) and `normalized_core` (used by
+  AgSS). The normalized loader reads
+  `normalized/normalization_report.json`, resolves each relative `csv_file`
+  under the same document's `normalized/` directory, and rejects missing or
+  outside-directory paths instead of falling back to raw tables.
+- `config/harmonization/AgSS.json`: two verified profiles, mapping version
+  `1.0.0`, for the normalized 4-column and 6-column core crop-table headers.
+- Harmonization reports now record `table_source`, `source_provenance`, and
+  per-table source region/title/kind. The mapping summary also states the table
+  source.
+- `src/test_harmonizer.py`: 20 tests, including normalized-source matching,
+  missing-normalized-report failure, marker preservation, and a read-only real
+  AgSS normalized-table integration test.
+- App captions in the Harmonization configuration review and saved report that
+  state when the separate normalized core tables are the input.
+- `config/harmonization/README.md`: documented normalized-source behavior, the
+  two AgSS profiles, and marker policy.
+- `data/processed/AgSS_88f51c4ca198/harmonized/`: real harmonized tables,
+  mapping log, report, and summary generated from the normalized core tables.
+
+## 14.2 Real AgSS harmonization result
+
+| Indicator | Result |
+|---|---|
+| Overall status | **Harmonized with Review Items** |
+| Input source | `normalized_core` |
+| Normalized core tables | **97 / 97 matched, 0 skipped** |
+| Data rows processed | **5,820** |
+| Target cells | 59,520 |
+| Successfully mapped cells | 44,244 |
+| Non-numeric marker cells | 14,607 |
+| Truly missing source cells | 669 |
+| Cells needing review | 15,276 |
+| Actual numeric source cells parsed | 9,324 |
+| Mapping version | `1.0.0` |
+| Official raw quality | Poor, 15.2% (unchanged) |
+| Normalized core completeness | 97.28% (separate measure, unchanged) |
+
+The 14,607 non-numeric cells are printed `-` and `*` markers, plus two malformed
+marker variants (`*.` and `. *`) preserved by the normalizer. They stay blank in
+numeric target columns and are flagged `not_numeric`; they are **not** converted
+to zero. The exact printed text remains in the `original::` columns and in
+`mapping_log.csv`.
+
+This distinction explains the apparent gap between normalized completeness
+(97.28%) and numeric harmonized coverage: normalized completeness counts a
+printed marker as a present cell, while harmonization refuses to treat a marker
+as a number. Neither measure replaces the official raw quality verdict.
+
+Aggregate rows such as `Grain Crops` and `Cereals` are preserved exactly as
+printed. The mapping does not drop, relabel, or classify them. Year `2014`,
+period label `2014 Meher`, and calendar `Ethiopian` are explicit constants tied
+to the source report, not inferred from row order.
+
+## 14.3 Boundaries and verification
+
+- Raw AgSS extraction (125 table CSVs), quality output (3 files), and normalized
+  output (100 files) were hash-checked before and after the real harmonization.
+  All were unchanged.
+- CPI remains on `raw_extraction`; its configuration was not changed.
+- No CPI-AgSS classification, unit, geography, or period bridge was created.
+- No fused dataset, fusion configuration, or authorization was created.
+- Task 07 remains blocked while the ESS website is unavailable.
+- `python src/test_harmonizer.py`: **20 / 20 passed**.
+- `python src/test_agss_normalizer.py`: **19 / 19 passed**.
+- `python src/test_screens.py`: **6 / 6 screens rendered, 0 exceptions**.
+- `python src/test_integration.py`: **63 / 63 passed**.
+- `python src/test_validator.py`: **36 / 36 passed**.
+- `python src/test_fusion.py`: **24 / 24 passed**.
+- `python -m py_compile app.py src\harmonizer.py src\test_harmonizer.py`:
+  passed.
+- An AppTest run on a temporary copy of the real registry and processed tree
+  selected the AgSS document, showed the normalized-source captions, and
+  pressed **Re-run harmonization**. It produced 97 matched tables and 5,820
+  rows with 0 exceptions. The real `harmonized/` tree remained unchanged,
+  confirming that the test run was isolated.
+- The updated Harmonization screen has not yet been confirmed by the user as
+  **works** or **not working**.
+
+## 14.4 Next step
+
+Refresh the Harmonization screen in the running app, select the AgSS document,
+and confirm the normalized-source captions, the 97/97 match count, and the
+saved report. Keep Task 07 and real CPI-AgSS fusion paused until the ESS
+website is available and a documented bridge plus explicit period keys exist.
+No commit has been made.

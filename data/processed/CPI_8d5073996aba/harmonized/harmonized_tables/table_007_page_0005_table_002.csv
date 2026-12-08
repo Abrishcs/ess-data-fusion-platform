@@ -1,0 +1,15 @@
+document_id,original_filename,dataset,source_page,source_table,source_global_table,source_csv,table_profile,mapping_version,source_row_number,source_csv_row,transformation_status,review_status,original::Month,original::General month-to-month inflation,period_label,calendar,general_month_to_month_inflation,general_month_to_month_inflation__unit
+CPI_8d5073996aba,CPI_2026-03_consumer-price-index-march-2026.pdf,CPI,5,2,7,tables/page_0005_table_002.csv,cpi_month_to_month,1.0.0,1,2,transformed,ok,March-EFY 2017,0.5,March EFY2017,Ethiopian,0.5,percent
+CPI_8d5073996aba,CPI_2026-03_consumer-price-index-march-2026.pdf,CPI,5,2,7,tables/page_0005_table_002.csv,cpi_month_to_month,1.0.0,2,3,partial,period_year_not_explicit,March,2.7,,,2.7,percent
+CPI_8d5073996aba,CPI_2026-03_consumer-price-index-march-2026.pdf,CPI,5,2,7,tables/page_0005_table_002.csv,cpi_month_to_month,1.0.0,3,4,partial,period_year_not_explicit,April,0.1,,,0.1,percent
+CPI_8d5073996aba,CPI_2026-03_consumer-price-index-march-2026.pdf,CPI,5,2,7,tables/page_0005_table_002.csv,cpi_month_to_month,1.0.0,4,5,partial,period_year_not_explicit,May,0.2,,,0.2,percent
+CPI_8d5073996aba,CPI_2026-03_consumer-price-index-march-2026.pdf,CPI,5,2,7,tables/page_0005_table_002.csv,cpi_month_to_month,1.0.0,5,6,partial,period_year_not_explicit,June,0.5,,,0.5,percent
+CPI_8d5073996aba,CPI_2026-03_consumer-price-index-march-2026.pdf,CPI,5,2,7,tables/page_0005_table_002.csv,cpi_month_to_month,1.0.0,6,7,partial,period_year_not_explicit,July,1.3,,,1.3,percent
+CPI_8d5073996aba,CPI_2026-03_consumer-price-index-march-2026.pdf,CPI,5,2,7,tables/page_0005_table_002.csv,cpi_month_to_month,1.0.0,7,8,partial,period_year_not_explicit,August,1.1,,,1.1,percent
+CPI_8d5073996aba,CPI_2026-03_consumer-price-index-march-2026.pdf,CPI,5,2,7,tables/page_0005_table_002.csv,cpi_month_to_month,1.0.0,8,9,partial,period_year_not_explicit,September,2.0,,,2,percent
+CPI_8d5073996aba,CPI_2026-03_consumer-price-index-march-2026.pdf,CPI,5,2,7,tables/page_0005_table_002.csv,cpi_month_to_month,1.0.0,9,10,partial,period_year_not_explicit,October,2.3,,,2.3,percent
+CPI_8d5073996aba,CPI_2026-03_consumer-price-index-march-2026.pdf,CPI,5,2,7,tables/page_0005_table_002.csv,cpi_month_to_month,1.0.0,10,11,partial,period_year_not_explicit,November,-1.4,,,-1.4,percent
+CPI_8d5073996aba,CPI_2026-03_consumer-price-index-march-2026.pdf,CPI,5,2,7,tables/page_0005_table_002.csv,cpi_month_to_month,1.0.0,11,12,partial,period_year_not_explicit,December,-0.3,,,-0.3,percent
+CPI_8d5073996aba,CPI_2026-03_consumer-price-index-march-2026.pdf,CPI,5,2,7,tables/page_0005_table_002.csv,cpi_month_to_month,1.0.0,12,13,partial,period_year_not_explicit,January,0.7,,,0.7,percent
+CPI_8d5073996aba,CPI_2026-03_consumer-price-index-march-2026.pdf,CPI,5,2,7,tables/page_0005_table_002.csv,cpi_month_to_month,1.0.0,13,14,partial,period_year_not_explicit,February,0.4,,,0.4,percent
+CPI_8d5073996aba,CPI_2026-03_consumer-price-index-march-2026.pdf,CPI,5,2,7,tables/page_0005_table_002.csv,cpi_month_to_month,1.0.0,14,15,partial,period_unmatched,March-EFY 2018,2.3,,,2.3,percent
